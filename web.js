@@ -15,7 +15,7 @@ function show(title,text,color,tag,link){
  let box=document.getElementById('pops');if(!box){box=document.createElement('div');box.id='pops';box.setAttribute('role','alert');document.body.append(box)}
  const el=document.createElement('div');if(tag=='zan')el.className='her';
  const b=document.createElement('div'),s=document.createElement('strong'),p=document.createElement('p'),z=document.createElement('button'),x=document.createElement('button');
- s.textContent=title;p.textContent=text;z.textContent='עוד 10 דקות';x.textContent='סגור';b.append(s,p);if(link){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent='לשלוח בוואטסאפ';b.append(a)}if(!/^f/.test(tag||'')||tag=='funny'||tag=='food'||tag=='friend')b.append(z);b.append(x);el.append(b);box.prepend(el);
+ s.textContent=title;p.textContent=text;z.textContent='עוד 10 דקות';x.textContent='סגור';b.append(s,p);if(link){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent='לשלוח בוואטסאפ';b.append(a)}if(!/^f/.test(tag||'')||tag=='funny'||tag=='food'||tag=='friend')b.append(z);b.append(x);el.append(b);box.prepend(el);if(/^f./.test(tag||'')&&!/^(food|friend|funny)$/.test(tag))setTimeout(()=>el.remove(),9e3);
  while(box.children.length>4)box.lastChild.remove();
  x.onclick=()=>el.remove();z.onclick=()=>{el.remove();setTimeout(()=>show(title,text,color,tag,link),6e5)};chime()}
 
