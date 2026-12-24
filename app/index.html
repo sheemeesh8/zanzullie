@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zanzullie</title>
+<style>
+@font-face{font-family:Hb;src:url(heebo-he.woff2);font-weight:100 900;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Raleway;src:url(raleway-la.woff2);font-weight:100 900}
+@font-face{font-family:Outfit;src:url(outfit-la.woff2);font-weight:100 900}
+/* All white, in every theme. A button is a line: a main one is outlined, a choice is underlined, and the chosen one is underlined in wine red. */
+:root{color-scheme:light;--ink:#16150f;--mute:#6b665d;--line:#16150f24;--red:#6e1f2a;--gilt:#b8975a;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:#fff}
+body{margin:0;background:#fff;color:var(--ink);font:300 17px/1.45 Raleway,Hb,sans-serif;font-feature-settings:"lnum" 1;min-height:100vh;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit;border:0;background:none;margin:0;border-radius:0}
+button{min-height:44px;cursor:pointer}
+:focus-visible{outline:2px solid var(--gilt);outline-offset:3px}input:focus-visible,textarea:focus-visible,select:focus-visible{outline:0;border-color:var(--red)!important}
+h1,h2,p{margin:0}[hidden]{display:none!important}
+h1{font:200 34px/1.12 Outfit,Hb,sans-serif}
+#app{max-width:600px;margin:auto}
+/* main buttons: outlined */
+.big,.quick button,.new button,.cmp button,.warn button,.req button,#pops button,#pops a{display:inline-grid;place-items:center;background:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:12px;padding:0 20px;font-weight:400;letter-spacing:.05em;text-decoration:none}
+.big{display:grid;width:100%;min-height:54px;font-size:16.5px}
+.alt{border-color:transparent;min-height:48px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}.del{color:var(--red)}
+/* choices: a line under the chosen one */
+.tabs button,.cats button,.when button,.zf button,.days button,nav button{flex:none;padding:0 1px;letter-spacing:.05em;font-weight:400;color:var(--mute);background:linear-gradient(var(--red),var(--red)) 100% 100%/0 2px no-repeat}
+.tabs [aria-pressed=true],.cats [aria-pressed=true],.when [aria-pressed=true],.zf [aria-pressed=true],.days [aria-pressed=true],nav [aria-current=true]{color:var(--ink);background-size:100% 2px}
+.sheet{padding:16px 20px 60px;min-height:50vh}
+/* header */
+.hd{position:sticky;top:0;z-index:6;background:#fff;display:flex;align-items:center;gap:16px;min-height:66px;padding:0 20px;border-bottom:1.5px solid transparent;transition:border-color .4s}.scrolled .hd{border-color:var(--ink)}
+.hd button{padding:0;min-width:44px;display:grid;place-items:center}.hd svg{width:24px;display:block}.hd .mn{justify-items:start;position:relative}.hd em{position:absolute;top:8px;right:-5px;width:9px;height:9px;border-radius:50%;background:var(--red)}.hd .bk{justify-items:end;margin-inline-start:auto}.hd .bk svg{width:10px}
+.hd .wm{direction:ltr;margin-inline-end:auto}.hd .wm b{display:block;width:fit-content;font:300 19px/1.2 Raleway,sans-serif;letter-spacing:.3em;margin-right:-.3em}.hd .wm small{display:block;width:fit-content;font-size:13px;letter-spacing:.1em;color:var(--mute);line-height:1.2;margin-left:auto}
+.hd h1{font:300 20px/1.2 Raleway,Hb,sans-serif;letter-spacing:.1em}.hd .x{font-weight:400;font-size:15px;color:var(--mute);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;margin-inline-start:auto}.hd .x+.bk,.hd .sw+.bk{margin-inline-start:0}.hd .sw{margin-inline-start:auto;display:block;padding:8px 0;min-width:54px}
+.hd .pf{justify-items:end}.hd .pf svg{width:23px}
+/* hero: a ping spreading over water, with three things to do */
+.hero{position:relative;overflow:hidden;padding:118px 20px 30px}
+.rip{position:absolute;left:-104px;top:-96px;width:min(100vw,520px);pointer-events:none}.rip circle{vector-effect:non-scaling-stroke;fill:none;stroke:var(--ink);transform-origin:200px 200px;transform-box:view-box}.rip .c{fill:var(--gilt);stroke:none}
+.now{position:relative}.now small{display:block;font-size:14px;letter-spacing:.12em;font-weight:400}.now b{display:block;font:200 clamp(92px,30vw,136px)/1 Outfit,Hb,sans-serif;letter-spacing:-.02em;direction:ltr;text-align:right;margin:4px 0}.now p{font-size:17px}
+.tell{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;margin-top:28px;border-bottom:1.5px solid var(--ink)}.tell:focus-within{border-color:var(--red)}.tell input{height:56px;font-size:20px;padding:0}.tell button{padding:0 2px;font-weight:400;letter-spacing:.05em}
+.zf{display:flex;flex-wrap:wrap;gap:2px 22px;align-items:center;font-size:16px}
+/* the list at home */
+.lh{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1.5px solid var(--ink);padding-bottom:12px}.lh h2{margin:0;font-size:22px}.nw,.snd{border:1.5px solid var(--ink);border-radius:12px;padding:0 16px;font-weight:400;font-size:15.5px;letter-spacing:.03em}
+.it1{display:grid;grid-template-columns:minmax(0,1fr) auto 30px;gap:12px;align-items:center;border-bottom:1px solid var(--line)}.it1 .open{text-align:right;padding:17px 0}.it1 strong{display:block;font-size:20px;font-weight:300;line-height:1.25;overflow-wrap:anywhere}.it1 small{font-size:14.5px;color:var(--mute)}.it1.off strong{color:var(--mute)}.snd{min-height:42px}.ar{padding:0;display:grid;place-items:center;justify-items:end}.ar svg{width:8px}
+/* the send card */
+#card{position:fixed;inset:0;z-index:35;background:#0003;display:grid;align-items:end}#card>form{background:#fff;border-top:1.5px solid var(--ink);border-radius:22px 22px 0 0;padding:8px 20px 24px;max-width:600px;width:100%;margin:auto auto 0;max-height:92vh;overflow-y:auto}
+#card .ch{display:flex;align-items:center;justify-content:space-between}#card h2{margin:0;font:200 28px/1.2 Outfit,Hb,sans-serif}#card .ch button{width:44px;font-size:26px;font-weight:200;padding:0}#card textarea{margin-bottom:8px}#card .lb{color:var(--mute);font-size:14px;letter-spacing:.05em;margin-top:18px}#card .big{margin-top:16px}#card .pals{margin:6px -20px 0;padding:3px 20px}
+/* side menu */
+#menu{position:fixed;inset:0;z-index:40;background:#0003}#menu>div{position:absolute;inset:0 0 0 auto;width:min(330px,86vw);background:#fff;border-left:1.5px solid var(--ink);padding:0 22px 26px;display:flex;flex-direction:column;overflow-y:auto}
+#menu .hd{padding:0;margin-bottom:10px}#menu a.it{display:flex;align-items:center;color:inherit;text-decoration:none}#menu .it em{font-style:normal;color:var(--red)}#menu .it{text-align:right;font:200 27px/1.2 Outfit,Hb,sans-serif;min-height:64px;border-bottom:1px solid var(--line);padding:0;background:linear-gradient(var(--red),var(--red)) 100% 100%/0 2px no-repeat}#menu [aria-current=true]{background-size:100% 2px}#menu p{margin-top:auto;padding-top:26px;color:var(--mute);font-size:15px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:12px;align-items:center;border-bottom:1px solid var(--line)}
+.row .open{text-align:right;padding:15px 0 2px}.row .open span{display:block}.lib .open{padding-bottom:15px}
+.nt{grid-column:1/-1;justify-self:start;text-align:right;min-height:36px;padding:0 0 12px;font-size:15px;color:var(--mute);white-space:pre-line;overflow-wrap:anywhere}.nt.has{color:var(--red)}.ni{grid-column:1/-1;margin-bottom:14px;min-height:0;font-size:17px}
+.row strong{display:block;font-size:20px;font-weight:300;line-height:1.25;overflow-wrap:anywhere}.row small{font-size:14.5px;color:var(--mute)}
+.off strong{color:var(--mute)}
+.sw{flex:none;width:54px;height:44px;padding:8px 0;min-height:0}.sw i{display:block;height:28px;border-radius:14px;border:1.5px solid #8d877c;position:relative;transition:background .4s,border-color .4s}
+.sw i::after{content:"";position:absolute;top:4.5px;right:5px;width:16px;height:16px;border-radius:50%;background:#8d877c;transition:transform .5s var(--ease),background .4s}
+.sw[aria-checked=true] i{border-color:var(--red);background:var(--red)}.sw[aria-checked=true] i::after{background:#fff;transform:translateX(-25px)}
+.warn{border-bottom:1.5px solid var(--red);padding:4px 0 16px;margin-bottom:18px;color:var(--red)}.warn button{color:var(--red);border-color:var(--red);margin-top:10px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 0}.top>button{padding:0;letter-spacing:.08em;font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+.who{text-align:center;padding:26px 18px 10px}.who input{width:100%;text-align:center;font:200 34px/1.2 Outfit,Hb,sans-serif;border-bottom:1.5px solid var(--ink);padding:4px 0 8px}
+section{padding:12px 0 26px}h2{font-size:21px;font-weight:300;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px 22px}
+.t{display:flex;align-items:center;border-bottom:1.5px solid var(--ink);direction:ltr}
+.t input{height:46px;font-size:21px;font-weight:200}.t button,.m button{width:40px;font-size:22px;color:var(--mute);line-height:1;padding:0}
+.add{padding:0;font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+.quick{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;color:var(--mute)}
+.quick input,.quick select{color:var(--ink);border-bottom:1px solid var(--mute);height:44px;background:#fff}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}.days button{font-size:20px;font-weight:300;min-height:48px;padding:0}
+.when{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin:10px 0}.when input{height:46px;border-bottom:1.5px solid var(--ink);flex:1 1 200px}.when #rep{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.pl small{color:var(--red);font-size:14px;font-weight:400}.pl button{font-size:22px;color:var(--mute);line-height:1;padding:0}.pl a{color:inherit;font-weight:400}
+.m{display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center;border-bottom:1px solid var(--line)}
+.m textarea,.m span{width:100%;resize:none;padding:12px 0;line-height:1.4;display:block;overflow:hidden}
+.new{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;margin-bottom:14px;align-items:end}.new textarea{border-bottom:1.5px solid var(--ink);padding:10px 0;resize:none;width:100%;display:block}
+textarea::placeholder,input::placeholder{color:var(--mute);opacity:1}
+.stack{display:grid;gap:10px}.note{color:var(--mute);font-size:15px;margin-top:8px}
+.tabs{display:flex;gap:24px;overflow-x:auto;margin:0 -18px 4px;padding:0 18px;border-bottom:1px solid var(--line);scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{font-size:15.5px}section .tabs{border:0}
+.cat{margin:26px 0 0;font-size:15px;font-weight:400;letter-spacing:.05em;color:var(--mute);padding-bottom:8px;border-bottom:1.5px solid var(--ink)}.none{padding:30px 0;color:var(--mute)}
+.cal{border-top:1.5px solid var(--ink);padding:20px 0 6px;margin-top:34px;display:grid;gap:16px}.cal strong{font:200 26px/1.15 Outfit,Hb,sans-serif;display:block;margin-bottom:6px}
+.get{margin:0 0 18px}.getl{color:var(--ink);text-align:center;margin-top:auto;padding:14px;font-weight:400;text-underline-offset:7px;text-decoration-thickness:1px}
+.ttl{padding:20px 20px 10px}
+.pick{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);font-size:24px;font-weight:200;line-height:1;justify-self:end;padding:0}.pick[aria-pressed=true]{border-color:var(--red);color:var(--red);font-size:18px}
+/* questions, joining */
+.qz{min-height:100vh;padding:0 22px 28px;display:flex;flex-direction:column}.qz .top{padding:14px 0 0}.qz .top small{font-size:14px;color:var(--mute)}.bar{height:2px;background:var(--line);margin:10px 0 18px}.bar i{display:block;height:100%;background:var(--red)}
+.qz h1{margin-top:14px;font-size:38px}.bar+.hi,.bar+h1{margin-top:5vh!important}.hi{margin-top:10px;color:var(--mute)}
+.opts{margin:20px 0}.two{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}.opts button{display:block;width:100%;text-align:right;border-bottom:1px solid var(--line);min-height:60px;padding:8px 0;font-size:19px;line-height:1.25;background:linear-gradient(var(--red),var(--red)) 100% 100%/0 2px no-repeat}.opts [aria-pressed=true]{font-weight:400;background-size:100% 2px}.qz>.big{margin-top:auto}.qz>.big+.big{margin-top:6px}
+.join{justify-content:center;text-align:center}.join .jw{font:300 clamp(24px,7.4vw,34px)/1.2 Raleway,sans-serif;letter-spacing:.34em;margin-right:-.34em;direction:ltr}.join .js{font-size:15px;letter-spacing:.14em;color:var(--mute);direction:ltr}.join .ln{width:56px;height:1.5px;background:var(--gilt);margin:18px auto 14px}.join h1{margin:9vh 0 0}.join .hi{max-width:32ch;margin-inline:auto}.join>.big{margin-top:5vh}.join>.note{max-width:34ch;margin:18px auto 0}
+.f{display:block;margin-top:30px}.f small{color:var(--mute);font-size:14px;letter-spacing:.05em}.f input,.f select{display:block;width:100%;border-bottom:1.5px solid var(--ink);height:56px;font:200 28px/1.2 Outfit,Hb,sans-serif;background:#fff}.pair{display:grid;grid-template-columns:1fr 1.6fr;gap:22px}
+.inp{width:100%;background:#fff;border-bottom:1.5px solid var(--ink);min-height:54px;padding:12px 0;font-size:19px;display:block;resize:vertical}
+.req{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;border-bottom:1.5px solid var(--ink);padding:6px 0 18px;margin-bottom:18px}.req strong{font-weight:500}.req div div{display:flex;gap:10px;margin-top:10px}.req button:last-child{border-color:transparent;text-decoration:underline;text-underline-offset:7px;padding:0 6px}
+.pals{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:3px 18px;scrollbar-width:none}.pals button{flex:none;width:80px;padding:8px 4px;font-size:15px;color:var(--mute)}.ini,.all{width:54px;height:54px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;border:1px solid #8d877c}.ini{font:200 24px/1 Outfit,Hb,sans-serif}.all{font-size:15px}.pals [aria-pressed=true]{color:var(--ink);font-weight:400}.pals [aria-pressed=true] :is(.ini,.all){border:2px solid var(--red)}.el1{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.log{border-right:1.5px solid var(--line);padding:4px 14px;margin:0 0 14px 34px;width:fit-content;overflow-wrap:anywhere}.log.mine{margin:0 34px 14px 0;margin-inline-start:auto;border-right:0;border-left:1.5px solid var(--red)}.log small{font-size:13px;color:var(--mute)}
+/* zanzullie */
+.orb{width:52px;height:52px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid var(--gilt)}.orb i{width:26px;height:26px;border-radius:50%;background:var(--gilt)}
+[data-v=chat] .sheet{min-height:calc(100vh - 130px)}
+#talks{display:grid;gap:14px;align-content:start}.cb{max-width:92%;overflow-wrap:anywhere}.cb>p{border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:12px 16px;width:fit-content;white-space:pre-line}.cb:not(.mine){justify-self:start}.cb.mine{justify-self:end}.cb.mine>p{border:1.5px solid var(--ink);border-radius:18px 18px 4px 18px}
+.idea{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:14px 4px}.idea strong{display:block;font-size:19px;font-weight:400;line-height:1.25}.idea small{font-size:14.5px;color:var(--red);font-weight:400}.idea em{display:block;font-style:normal;color:var(--mute);font-size:15px;line-height:1.35}.idea.in strong{color:var(--mute)}
+.alla{padding:0;margin:8px 4px 0;font-weight:400;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}.exs button{min-height:44px;color:var(--ink);background:linear-gradient(var(--ink),var(--ink)) 100% 86%/100% 1px no-repeat}
+.wait p{display:flex;gap:6px;padding:18px}.wait i{width:8px;height:8px;border-radius:50%;background:var(--gilt)}
+.cmp{position:fixed;inset:auto 0 0;max-width:600px;margin:auto;background:#fff;border-top:1px solid var(--line);padding:10px 18px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;z-index:5}.cmp textarea{border-bottom:1.5px solid var(--ink);padding:12px 0;resize:none;height:50px;line-height:1.4}
+[data-v=chat] #toast,[data-v=join] #toast,[data-v=quiz] #toast{bottom:96px}
+#toast{position:fixed;inset:auto 16px 24px;max-width:460px;margin:auto;background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 8px 30px #0002,0 0 0 1.5px var(--ink);padding:4px 18px;display:flex;justify-content:space-between;align-items:center;min-height:50px;z-index:45}#toast button{color:var(--red);font-weight:500;padding:0 6px;text-decoration:underline;text-underline-offset:6px}
+#pops{position:fixed;inset:14px 14px auto;max-width:420px;margin:auto;z-index:20;display:grid;gap:10px}#pops>div{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 14px 44px #0004,0 0 0 1.5px var(--ink)}#pops strong{font-size:15px;font-weight:500;color:var(--red)}#pops p{white-space:pre-line;font-size:19px;line-height:1.35;margin:2px 0 12px}#pops .her strong::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gilt);margin-inline-end:8px}#pops .her strong{color:var(--ink);letter-spacing:.12em}#pops a,#pops button{min-height:44px;padding:0 14px;margin-inline-end:8px}#pops a{color:var(--red);border-color:var(--red)}#pops button:last-child{border-color:transparent;text-decoration:underline;text-underline-offset:7px}
+#prog{position:fixed;inset:0 0 auto;height:2px;background:var(--gilt);transform:scaleX(var(--p,0));transform-origin:100% 0;z-index:30;pointer-events:none;opacity:.85}
+@media(min-width:900px){#app:has(.sheet){max-width:1180px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto 1fr;padding-inline:32px;column-gap:40px}#app>.sheet{grid-column:2;grid-row:2/5;min-height:100vh;border-right:1px solid var(--line);padding:36px 40px 60px}#app>:not(.sheet):not(nav){grid-column:1}#app>.hd{grid-column:1/-1;padding:0}.hero{position:sticky;top:66px;height:calc(100vh - 66px);padding:0 0 60px;display:flex;flex-direction:column;justify-content:flex-end}.rip{left:-60px;top:-30px}.now b{font-size:136px}#card{align-items:center}#card>form{margin:auto;border:1.5px solid var(--ink);border-radius:22px}#app .cmp{max-width:none;inset:auto auto 0 max(32px,calc(50vw - 558px));width:min(629px,54vw);padding-inline:40px}.qz{padding-top:4vh}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes page{from{opacity:0}}@keyframes up{from{opacity:0;translate:0 22px}}@keyframes down{from{opacity:0;translate:0 -12px}}@keyframes breathe{50%{scale:1.18}}.orb i{animation:breathe 4.5s ease-in-out infinite}.wait i{animation:breathe2 1.1s ease-in-out infinite}.wait i:nth-child(2){animation-delay:.15s}.wait i:nth-child(3){animation-delay:.3s}@keyframes breathe2{50%{scale:.4;opacity:.4}}.orb:active i{scale:.7}.say{animation:up .6s var(--ease)}@keyframes line{from{transform:scaleX(0)}}
+body{animation:page .7s ease both}
+#app.in .hd>*,.in .top{animation:down .9s var(--ease) .1s both}#app.in .hd>:last-child{animation-delay:.25s}.in .now{animation:up 1s var(--ease) .2s both}.in .tell{animation:up 1s var(--ease) .36s both}#card{animation:page .35s both}#card>form{animation:rise .6s var(--ease) both}@keyframes rise{from{translate:0 100%}}
+@keyframes spread{from{transform:scale(.12);opacity:0}12%{opacity:.7}to{transform:scale(1);opacity:0}}.rip .p{animation:spread 7.5s cubic-bezier(.2,.6,.3,1) infinite}.rip .p2{animation-delay:-2.5s}.rip .p3{animation-delay:-5s}.rip .c{animation:breathe 4.5s ease-in-out infinite;transform-origin:200px 200px}
+@keyframes side{from{translate:100% 0}}#menu{animation:page .4s both}#menu>div{animation:side .6s var(--ease) both}#menu .it{animation:up .7s var(--ease) calc(.12s + var(--i)*55ms) both}#menu .it{transition:background-size .6s var(--ease)}
+#toast{animation:up .7s var(--ease) both}#pops>div{animation:down .9s var(--ease)}.fl{animation:up .9s var(--ease) var(--fd,0ms) both}
+button,a.big{transition:scale .35s var(--ease),background-color .3s,color .3s,background-size .6s var(--ease)}button:active,a.big:active{scale:.95}.big:active,.new button:active,.cmp button:active{background:var(--ink);color:#fff}.bar i{transition:width .9s var(--ease)}
+}
+/* The opening: a ping lands, the name is written, and it all flies to its place on the page. */
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;overflow:hidden;cursor:pointer}
+#intro .bg{position:absolute;inset:0;background:#fff}
+#intro .ch{width:14px;height:14px;position:relative}
+#intro .dot,#intro .ring{position:absolute;inset:calc(50% - 7px) auto auto calc(50% - 7px);width:14px;height:14px;border-radius:50%}
+#intro .dot{background:var(--gilt);animation:fall .5s cubic-bezier(.5,0,.8,.6) both,land .5s var(--ease) .5s}#intro .ring{border:1px solid var(--gilt);animation:ring 1.1s var(--ease) .48s both}
+#intro .wm{font:300 clamp(24px,7.4vw,34px)/1.2 Raleway,sans-serif;letter-spacing:.34em;margin:30px -.34em 0 0;direction:ltr;position:relative;white-space:nowrap}#intro .wm i{display:inline-block;font-style:normal;animation:up .8s var(--ease) calc(.85s + var(--i)*55ms) both}
+#intro .ln{width:56px;height:1.5px;background:var(--gilt);margin:16px 0 12px;position:relative;animation:line .9s var(--ease) 1.35s both}
+#intro .sl{direction:ltr;font-size:15px;letter-spacing:.14em;color:var(--mute);position:relative;white-space:nowrap}#intro .sl i{font-style:normal;animation:up .7s var(--ease) calc(1.45s + var(--i)*170ms) both;display:inline-block}
+.hold body{overflow:hidden}.hold #app .hd .wm b,.hold #app .hd .wm small,.hold .jw,.hold .js{visibility:hidden;animation:none!important}
+@keyframes fall{from{transform:translateY(-62vh)}}@keyframes land{30%{transform:scale(1.7,.6)}60%{transform:scale(.85,1.2)}}@keyframes ring{from{transform:scale(.4);opacity:0}15%{opacity:1}to{transform:scale(22);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="prog"></div>
+<main id="app"></main>
+<div id="toast" role="status" hidden></div>
+<script src="brain.js"></script>
+<script src="library.js"></script>
+<script>
+{
+const N=window.Native,$=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DAYS=['א','ב','ג','ד','ה','ו','ש'],ALL=[0,1,2,3,4,5,6];
+const RED='#6e1f2a';
+const hhmm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,0)+':'+String(m%60).padStart(2,0)};
+const make=(t,a)=>({id:t.id,cat:t.cat,name:t.name,color:RED,on:true,days:t.days.slice(),msgs:t.msgs.slice(),times:[...new Set(t.times(+a.wake,+a.sleep,+a.much).map(hhmm))].sort()});
+const BASE={wake:'465',sleep:'1410',much:'2',life:[],forget:['water','move','sleep'],people:['g','f'],mood:['love','fun']};
+let S;try{S=JSON.parse(N?N.load():localStorage.dnf)}catch(e){}
+if(!S||!S.items)S={v:1,items:[],quiz:null};
+S.items=S.items.filter(x=>!x.date||x.date>=ymd(plusDays(new Date,-1)));for(const x of S.items)x.color=RED;
+// zanzullie keeps the hours of the quiz, and her own dice.
+function wakeHer(){const q=S.quiz||BASE,old=JSON.stringify(S.zan);S.zan={on:true,much:+q.much||2,seed:Math.floor(Math.random()*1e5),...S.zan,wake:+q.wake,sleep:+q.sleep,lines:ZAN};return old!=JSON.stringify(S.zan)}
+const save=keep=>{if(!keep)S.at=Date.now();const j=JSON.stringify(S);try{N?N.save(j):localStorage.dnf=j}catch(e){}};
+const picks=a=>QUIZ.filter(q=>q.multi).flatMap(q=>q.o.filter(o=>(a[q.k]||[]).includes(o[0])).flatMap(o=>o[2]));
+// Own reminders and edited texts survive a second run of the quiz.
+function apply(a){const ids=picks(a),old=S.items,own=old.filter(x=>!LIB.some(t=>t.id==x.id));
+ S.items=[...own,...LIB.filter(t=>ids.includes(t.id)).map(t=>{const n=make(t,a),o=old.find(x=>x.id==t.id);return o?{...n,name:o.name,note:o.note,cat:o.cat,msgs:o.msgs}:n})];S.quiz=a;wakeHer();save()}
+if(S.quiz&&wakeHer())save(true);
+let shown='',tm;
+// A new screen rises piece by piece, and what is below rises as it is reached. A redraw of the same screen stays still.
+let io;const FL='.f,.row,.sheet>.warn,.cal,.sheet>.big,section>*,.opts button,.qz>h1,.qz>.hi,.qz>.big,.m,.stack>*,.sheet>.tabs,.cat,.req';
+function draw(v,html,k=''){const ch=shown!=v+k;shown=v+k;app.innerHTML=html;document.body.dataset.v=v;if(io)io.disconnect();clearTimeout(tm);app.classList.toggle('in',ch);if(!ch)return;
+ tm=setTimeout(()=>app.classList.remove('in'),2400);
+ io=new IntersectionObserver(es=>{let n=0;for(const e of es)if(e.isIntersecting){io.unobserve(e.target);e.target.style.setProperty('--fd',Math.min(n++,9)*70+'ms');e.target.classList.add('fl')}});app.querySelectorAll(FL).forEach(e=>io.observe(e))}
+addEventListener('scroll',()=>{const d=document.documentElement;d.classList.toggle('scrolled',scrollY>6);$('#prog').style.setProperty('--p',scrollY/Math.max(1,d.scrollHeight-innerHeight))},{passive:true});
+let view='home',filter='all',qi=0,ans;
+let cur=null,timer;
+function toast(t,label,fn){const el=$('#toast');clearTimeout(timer);el.textContent='';const s=document.createElement('span');s.textContent=t;el.append(s);
+ if(fn){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{el.hidden=true;fn()};el.append(b)}
+ el.hidden=false;timer=setTimeout(()=>el.hidden=true,fn?6000:2500)}
+// A reminder repeats on weekdays, or belongs to one date.
+const onDay=(r,x)=>r.date?ymd(x)==r.date:r.days.includes(x.getDay());
+function next(list=S.items){const now=new Date;let best=null;
+ for(const r of list)if(r.on&&(r.msgs.some(m=>m.trim())||(r.note||'').trim()))for(const t of r.times)for(let d=0;d<(r.date?400:8);d++){
+  const[h,m]=t.split(':'),x=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d,h,m);
+  if(x>now&&onDay(r,x)){if(!best||x<best.x)best={x,r,d};break}}
+ return best}
+function until(n){const m=Math.max(1,Math.ceil((n.x-Date.now())/6e4));if(n.d>6)return`ב־${n.x.getDate()}.${n.x.getMonth()+1}`;if(n.d>1)return'ביום '+DAYS[n.x.getDay()]+'׳';if(m<60)return m==1?'ממש עוד רגע':`בעוד ${m} דקות`;
+ if(n.d==1&&m>360)return'מחר';const h=Math.floor(m/60),k=m%60;return'בעוד '+(h==1?'שעה':h==2?'שעתיים':h+' שעות')+(k?` ו־${k} דק׳`:'')}
+const dateName=s=>{const d=new Date(s+'T12:00'),k=Math.round((d-new Date(ymd(new Date)+'T12:00'))/864e5);return k==0?'היום':k==1?'מחר':k<0?'עבר':`${DAYS[d.getDay()]}׳ ${d.getDate()}.${d.getMonth()+1}`};
+const sum=r=>{const n=r.times.length,d=r.days.length;return(!n?'אין שעות עדיין':n==1?r.times[0]:n==2?'פעמיים ביום':n+' פעמים ביום')+' · '+(r.date?dateName(r.date):d==7?'כל יום':!d?'אין ימים':r.days.slice().sort().map(i=>DAYS[i]+'׳').join(' '))};
+const LEFT='<svg viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 1 1 9l8 8"/></svg>';
+const row=r=>`<div class="it1 ${r.on?'':'off'}"><button class="open" data-id="${esc(r.id)}"><strong>${esc(r.name||'בלי שם')}</strong><small>${r.on?sum(r):'כבויה'}</small></button><button class="snd" data-snd="${esc(r.id)}" aria-label="לשלוח את ${esc(r.name)} לחבר">שליחה</button><button class="ar" data-id="${esc(r.id)}" tabindex="-1" aria-hidden="true">${LEFT}</button></div>`;
+const soc=()=>{try{return JSON.parse(N?N.social():localStorage.soc||'{}')}catch(e){return{}}};
+const nav=()=>'';
+const BURGER='<svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 1h24M0 8h24M0 15h24"/></svg>',CHEV='<svg viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 1 1 9l8 8"/></svg>',ARROW='<svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M26 7H1M7 1L1 7l6 6"/></svg>';
+// The header: the menu everywhere, the name at home, and elsewhere the page's title with the way back.
+const hd=(title,extra='')=>`<header class="hd"><button class="mn" id="menub" aria-label="תפריט">${BURGER}${soc().unread?'<em></em>':''}</button>${title?`<h1>${title}</h1>${extra}<button class="bk" id="back" aria-label="חזרה">${CHEV}</button>`:`<div class="wm"><b>ZANZULLIE</b><small>do note forget</small></div><button class="pf" id="me" aria-label="הפרופיל שלי"><svg viewBox="0 0 23 25" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="11.5" cy="7" r="5.6"/><path d="M1 24c0-6 4.4-9 10.500-9s10.500 3 10.500 9"/></svg></button>`}</header>`;
+const ITEMS=[['home','ההתראות שלי'],['chat','לדבר עם zanzullie'],['friends','חברים'],['lib','מאגר ההתראות'],['quiz','השאלון'],['me','הפרופיל וההגדרות']];
+function menu(){const m=document.createElement('div');m.id='menu';m.setAttribute('role','dialog');m.setAttribute('aria-label','תפריט');m.innerHTML=`<div><div class="hd"><button class="mn" data-x aria-label="סגירה"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1l16 16M17 1L1 17"/></svg></button></div>${ITEMS.map(([k,t],i)=>`<button class="it" style="--i:${i}" data-go="${k}" aria-current="${view==k}">${t}${k=='friends'&&soc().unread?` <em>${soc().unread}</em>`:''}</button>`).join('')}${offer()?`<a class="it" style="--i:6" href="download.html">להוריד את האפליקציה</a>`:''}<p>${S.user&&S.user.name?esc(S.user.name)+', ':''}do note forget.</p></div>`;
+ m.onclick=e=>{const b=e.target.closest('button');if(e.target!=m&&!b)return;m.remove();if(b&&b.dataset.go){({home,chat,friends,lib,quiz:startQuiz,me})[b.dataset.go]();scrollTo(0,b.dataset.go=='chat'?9e9:0)}};document.body.append(m);m.querySelector('button').focus()}
+const ini=n=>`<span class="ini">${esc([...(n||'?')][0])}</span>`;
+const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);if(m<1)return'עכשיו';if(m<60)return`לפני ${m} דק׳`;const d=new Date(t);return(m<1440?'':d.getDate()+'.'+(d.getMonth()+1)+' ')+String(d.getHours()).padStart(2,0)+':'+String(d.getMinutes()).padStart(2,0)};
+const code=d=>'dnf-'+d.topic+d.key;
+const READY=['לשתות מים. עכשיו.','חשבתי עליך, זהו.','מה קורה איתך?','תזכורת: יש לך חברים מעולים.','להתקשר אליי כשאפשר','לא לשכוח להביא את מה ששכחת','לילה טוב, ולכבות את המסך','איפה הממים?'];
+let to='',busy=false;
+// Sending now or at a chosen time: `when` is '' or a local date and time.
+let when='';const pad=n=>String(n).padStart(2,0),loc=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const day=t=>{const d=new Date(t),n=new Date,k=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);return(k==0?'היום':k==1?'מחר':`${DAYS[d.getDay()]}׳ ${d.getDate()}.${d.getMonth()+1}`)+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const whenBox=()=>`<div class="when"><button data-wn="0" aria-pressed="${!when}">עכשיו</button><button data-wn="1" aria-pressed="${!!when}">לתזמן</button>${when?`<input type="datetime-local" id="at" value="${when}" min="${loc(new Date)}" aria-label="מתי לשלוח">`:''}</div>`;
+const whenAt=()=>{if(!when)return 0;const t=new Date(when).getTime();if(!(t>Date.now()+3e4)){toast('צריך לבחור שעה שעוד לא עברה');return-1}return t};
+const planned=(l,to)=>l.length?`<section><h2>מתוזמנות</h2>${l.map(x=>`<div class="pl"><div><small>${x.who?'ל'+esc(x.who)+' · ':''}${x.at>Date.now()?day(x.at):'הגיע הזמן לשלוח'}</small><p>${esc(x.text)}</p>${x.at<=Date.now()?`<a href="${wa.h(x.text)}" target="_blank" rel="noopener">לשלוח בוואטסאפ</a>`:''}</div><button data-un="${esc(x.id)}" data-ut="${esc(x.topic||'')}" aria-label="ביטול">×</button></div>`).join('')}</section>`:'';
+function wa(){const t=wa.t||READY[0];draw('friends',`${hd('לשלוח לחבר')}<div class="sheet"><section><textarea id="wmsg" class="inp" rows="3" maxlength="240" aria-label="ההודעה">${esc(t)}</textarea>${whenBox()}${when?'<button class="big" style="margin:12px 0 10px" id="wplan">לתזמן</button>':`<a class="big" style="margin:12px 0 10px" id="wgo" target="_blank" rel="noopener" href="${wa.h(t)}">לשלוח בוואטסאפ</a>`}<button class="big alt" id="wcopy">להעתיק</button></section>
+ ${planned((S.sends||[]).slice().sort((a,b)=>a.at-b.at))}<section><h2>רעיונות</h2><div class="chips cats">${READY.map((x,i)=>`<button data-w="${i}">${x}</button>`).join('')}</div></section><p class="note" style="margin-top:12px">כשמגיע הזמן של הודעה מתוזמנת קופצת כאן תזכורת עם כפתור לוואטסאפ, אם האתר פתוח. היא נכנסת גם לקובץ היומן.</p><p class="note">התראה שקופצת אצל חבר ישר מכאן עובדת באפליקציית האנדרואיד.</p></div>${nav()}`,'wa')}
+wa.h=t=>'https://wa.me/?text='+encodeURIComponent('zanzullie: '+t);
+function friends(){cur=null;view='friends';if(N&&N.inClaude)return wa();let d=soc();if(!d.name&&S.user&&S.user.name&&N){N.socialName(S.user.name);d=soc()}
+ if(!d.name){draw('friends',`${hd('חברים')}<div class="sheet"><section><p>כותבים משהו, וזה קופץ לחברים בטלפון. רק מי שאישרת יכול לשלוח לך.</p></section><section><h2><label for="myname">איך יראו אותך?</label></h2><input id="myname" class="inp" maxlength="30" placeholder="השם שלך"><button class="big" id="setname" style="margin-top:12px">יאללה</button></section></div>${nav()}`,'new');return}
+ if(N)N.socialRead();const fs=d.friends||[],ok=fs.filter(f=>f.ok),wait=fs.filter(f=>!f.ok),rs=d.reqs||[],all=(d.log||[]).slice().sort((a,b)=>b.at-a.at),plan=all.filter(l=>l.me&&l.at>Date.now()).reverse(),log=all.filter(l=>!(l.me&&l.at>Date.now())).slice(0,40),nm=t=>(fs.find(f=>f.topic==t)||{}).name||'';
+ if(to&&!ok.some(f=>f.topic==to))to='';const keep=$('#msg')?$('#msg').value:'',kf=$('#fcode')?$('#fcode').value:'';
+ draw('friends',`${hd('חברים')}<div class="sheet">
+ ${rs.map(q=>`<div class="req">${ini(q.name)}<div><strong>${esc(q.name)}</strong> רוצה לשלוח לך התראות<div><button data-ac="${q.topic}">לאשר</button><button data-rm="${q.topic}">לא תודה</button></div></div></div>`).join('')}
+ ${ok.length?`<section><div class="pals"><button data-to="" aria-pressed="${!to}"><span class="all">כולם</span>לכולם</button>${ok.map(f=>`<button data-to="${f.topic}" aria-pressed="${to==f.topic}">${ini(f.name)}<span class="el1">${esc(f.name)}</span></button>`).join('')}</div>
+ <div class="new"><textarea id="msg" rows="2" maxlength="240" placeholder="${to?'משהו ל'+esc(nm(to)):'משהו לכל החברים'}"></textarea><button id="fsend">${when?'לתזמן':'לשלוח'}</button></div>${whenBox()}
+ <div class="tabs">${READY.map((t,i)=>`<button data-r="${i}">${t}</button>`).join('')}</div></section>`:`<section><h2>עוד אין פה חברים</h2><p>שולחים את הקוד שלך לחבר, או מדביקים כאן את הקוד שלו.</p></section>`}
+ ${planned(plan.filter(l=>!to||l.topic==to).map(l=>({who:nm(l.topic),at:l.at,text:l.text,id:l.n,topic:l.topic})))}
+ ${log.length?`<section><h2>מה נשלח</h2>${log.filter(l=>!to||l.topic==to).map(l=>`<div class="log ${l.me?'mine':''}"><small>${l.me?'ל'+esc(nm(l.topic)):esc(nm(l.topic))} · ${ago(l.at)}</small><p>${esc(l.text)}</p></div>`).join('')}</section>`:''}
+ <section><h2>לצרף חברים</h2><button class="big" id="share">לשלוח את הקוד שלי</button><p class="note" style="margin-bottom:18px">כדאי לשלוח רק למי שמכירים: הקוד מאפשר לבקש ממך חברות.</p>
+ <div class="new"><textarea id="fcode" rows="2" placeholder="להדביק כאן קוד של חבר"></textarea><button id="fadd">לצרף</button></div>
+ ${wait.map(f=>`<div class="m"><span>ממתינים לאישור (קוד ${f.topic.slice(0,4)})</span><button data-rm="${f.topic}" aria-label="ביטול הבקשה">×</button></div>`).join('')}</section>
+ <div class="stack">${to?`<button class="big alt del" data-rm="${to}">להסיר את ${esc(nm(to))}</button>`:''}<button class="big alt" id="rename">לשנות את השם (${esc(d.name)})</button></div></div>${nav()}`);
+ if($('#msg'))$('#msg').value=keep;$('#fcode').value=kf}
+const ERR={code:'לא מצאתי פה קוד. צריך להדביק את ההודעה המלאה.',self:'זה הקוד שלך. גם זה חבר טוב, אבל לא.',already:'אתם כבר חברים',net:'לא הצלחתי לשלוח. כדאי לבדוק את החיבור ולנסות שוב.'};
+window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send'&&!ERR[res])closeCard();
+ if(op!='poll'&&ERR[res])toast(ERR[res]);else if(op=='add'){if($('#fcode'))$('#fcode').value='';toast('הבקשה נשלחה')}
+ else if(op=='send'){if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?`תוזמן ל${day(new Date(w))}`:res==1?'נשלח':`נשלח ל־${res} חברים`)}else if(op=='unsend')toast('בוטל');else if(op=='accept')toast('אתם חברים');
+ if(view=='friends'&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;friends();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
+const go=(op,a,b)=>{if(busy)return;if(!N)return toast('עובד רק באפליקציה');busy=true;toast('שולח…');N.socialDo(op,a||'',b||'')};
+const VER='5.1',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+// On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
+const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
+const getApp=()=>offer()?`<div class="cal get"><div><strong>להוריד את האפליקציה</strong><p>${DROID?'באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.':IOS?'בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.':'במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.'}</p></div>${IOS?'':'<a class="big" href="download.html">להוריד לאנדרואיד</a>'}${N.canInstall()?'<button class="big alt" id="inst">להתקין מהדפדפן</button>':''}</div>`:'';
+let said='';const hello=()=>{const k=new Date().getHours();return k<5?'לילה טוב':k<12?'בוקר טוב':k<17?'צהריים טובים':k<21?'ערב טוב':'לילה טוב'};
+const nextUp=n=>`<small>${hello()}${S.user&&S.user.name?', '+esc(S.user.name):''}</small>${n?`<b>${String(n.x.getHours()).padStart(2,0)}:${String(n.x.getMinutes()).padStart(2,0)}</b><p>ההתראה הבאה: ${esc(n.r.name)}, ${until(n)}</p>`:'<b>שקט</b><p>אין כרגע התראות מתוכננות</p>'}`;
+function home(){cur=null;view='home';const n=next(),ok=!N||N.allowed(),typed=$('#hq')?$('#hq').value:'',had=document.activeElement.id=='hq';
+ const when1=r=>{const q=r.on&&next([r]);return q?q.x.getTime():9e15},list=S.items.map(r=>[when1(r),r]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]);
+ draw('home',`${hd()}<div class="hero"><svg class="rip" viewBox="0 0 400 400" aria-hidden="true">${[60,105,150,195].map((q,k)=>`<circle cx="200" cy="200" r="${q}" stroke-width="1" opacity="${.26-k*.05}"/>`).join('')}<circle class="p" cx="200" cy="200" r="198" stroke-width="1.5"/><circle class="p p2" cx="200" cy="200" r="198" stroke-width="1.5"/><circle class="p p3" cx="200" cy="200" r="198" stroke-width="1.5"/><circle class="c" cx="200" cy="200" r="17"/></svg>
+ <div class="now" id="nx">${nextUp(n)}</div>
+ <form class="tell" id="tell"><input id="hq" maxlength="600" autocomplete="off" enterkeyhint="send" placeholder="לצ׳וטט עם zanzullie" aria-label="לכתוב ל־zanzullie"><button>לשלוח</button></form></div>
+ <div class="sheet">${ok?'':`<div class="warn">בלי אישור להתראות שום דבר לא יקפוץ.<br><button id="perm">לאשר התראות</button></div>`}
+ <div class="lh"><h2>ההתראות שלי</h2><button class="nw" id="lib">התראה חדשה</button></div>${list.map(row).join('')||'<p class="none">עוד אין פה התראות.</p>'}</div>`);
+ if(typed)$('#hq').value=typed;if(had)$('#hq').focus()}
+const invite=()=>{const t='בוא/י נשלח התראות אחד לשני ב־zanzullie. מעתיקים את כל ההודעה הזאת ומדביקים באפליקציה, בלשונית חברים:\n'+code(soc())+(N&&N.web?'':'\n'+SITE);if(N)N.share(t);};
+// The send card: which friend, what it says, now or at a set time. It arrives on their phone as a notification.
+let sending=null;
+function card(r){closeCard();$('#toast').hidden=true;const m=r.msgs.filter(x=>x.trim()),nt=(r.note||'').trim(),t=m.length?m[Math.floor(Math.random()*m.length)]:nt||r.name;
+ if(N&&!N.inClaude&&S.user&&S.user.name&&!soc().name)N.socialName(S.user.name);
+ sending={r,to:'',at:'',text:nt&&nt!=t?t+'\n'+nt:t};const el=document.createElement('div');el.id='card';el.setAttribute('role','dialog');el.setAttribute('aria-label','שליחת התראה');document.body.append(el);el.addEventListener('click',cardTap);el.addEventListener('submit',e=>{e.preventDefault();cardSend()});el.addEventListener('input',e=>{if(e.target.id=='ctext')sending.text=e.target.value;if(e.target.id=='cat')sending.at=e.target.value;const w=$('#cwa');if(w)w.href=wa.h(sending.text)});fillCard()}
+const closeCard=()=>{const c=$('#card');if(c)c.remove();sending=null};
+function fillCard(){const q=sending,claude=N&&N.inClaude,ok=claude?[]:(soc().friends||[]).filter(f=>f.ok);
+ $('#card').innerHTML=`<form><div class="ch"><h2>שליחת התראה</h2><button type="button" data-cx aria-label="סגירה">×</button></div>
+ <textarea class="inp" id="ctext" rows="2" maxlength="240" aria-label="מה יהיה כתוב">${esc(q.text)}</textarea>
+ ${claude?'':ok.length?`<p class="lb">למי</p><div class="pals"><button type="button" data-ct="" aria-pressed="${!q.to}"><span class="all">כולם</span>לכולם</button>${ok.map(f=>`<button type="button" data-ct="${f.topic}" aria-pressed="${q.to==f.topic}">${ini(f.name)}<span class="el1">${esc(f.name)}</span></button>`).join('')}</div>`:''}
+ ${claude||ok.length?`<p class="lb">מתי</p><div class="when"><button type="button" data-cw="0" aria-pressed="${!q.at}">עכשיו</button><button type="button" data-cw="1" aria-pressed="${!!q.at}">לתזמן</button>${q.at?`<input type="datetime-local" id="cat" value="${q.at}" min="${loc(new Date)}" aria-label="מתי לשלוח">`:''}</div>
+ ${claude&&!q.at?`<a class="big" id="cwa" target="_blank" rel="noopener" href="${wa.h(q.text)}">לשלוח בוואטסאפ</a>`:`<button class="big">${q.at?'לתזמן שליחה':'לשלוח'}</button>`}`
+ :`<p class="note">כדי שזה יקפוץ לחבר בטלפון, קודם מתחברים: שולחים לו את הקוד שלך, והוא מאשר.</p><button type="button" class="big" data-cs>לשלוח את הקוד שלי</button><button type="button" class="big alt" data-cf>קיבלתי קוד מחבר</button>`}</form>`}
+function cardTap(e){const b=e.target.closest('button,a');if(e.target.id=='card')return closeCard();if(!b)return;const d=b.dataset;
+ if('cx'in d)closeCard();else if('ct'in d){sending.to=d.ct;fillCard()}else if(d.cw){sending.at=d.cw=='1'?sending.at||loc(new Date(Date.now()+36e5)):'';fillCard()}else if('cs'in d)invite();else if('cf'in d){closeCard();friends();scrollTo(0,0)}}
+function cardSend(){const q=sending,v=q.text.trim();if(!v)return toast('צריך לכתוב משהו');when=q.at;const at=whenAt();if(at<0)return;
+ if(N&&N.inClaude){if(!at)return;S.sends=[...(S.sends||[]).slice(-50),{id:String(Date.now()),text:v,at}];when='';save();closeCard();return toast('תוזמן ל'+day(at))}
+ go('send',q.to,at+'|'+v)}
+// The chat. In Claude he answers through Claude; elsewhere guess() in brain.js reads the message on the device.
+let think=null;
+const EX=['יש לי מבחן ביום חמישי ב־10','יום עמוס היום','אני שוכח לשתות','קשה לי לקום בבוקר'];
+const viaClaude=()=>N&&N.web&&N.inClaude;
+function bubble(m,i){if(m.me)return`<div class="cb mine"><p>${esc(m.t)}</p></div>`;const left=(m.ideas||[]).filter(g=>!g.id).length;
+ return`<div class="cb"><p>${esc(m.t)}</p>${(m.ideas||[]).map((g,k)=>`<div class="idea ${g.id?'in':''}"><div><strong>${esc(g.name)}</strong><small>${g.times.join(', ')} · ${g.date?dateName(g.date):g.days.length==7?'כל יום':g.days.map(d=>DAYS[d]+'׳').join(' ')}</small><em>${esc(g.msgs[0])}</em></div><button class="pick" data-tm="${i}" data-ti="${k}" aria-pressed="${!!g.id}" aria-label="${g.id?'הסרת':'הוספת'} ${esc(g.name)}">${g.id?'✓':'+'}</button></div>`).join('')}${left>1?`<button class="alla" data-tall="${i}">להוסיף את כולן</button>`:''}</div>`}
+function chat(){cur=null;view='chat';const c=S.chat||[],keep=$('#cq')?$('#cq').value:'';
+ draw('chat',`${hd('zanzullie',c.length?'<button class="x" id="cclear">לנקות</button>':'')}<div class="sheet"><div id="talks">${c.length?c.map(bubble).join(''):`<div class="cb"><p>היי. אפשר לספר לי מה קורה היום, איך שיוצא. אני אמצא מה כדאי להזכיר, ומתי.</p></div><div class="chips cats exs">${EX.map(x=>`<button data-ex="${x}">${x}</button>`).join('')}</div>`}${think?'<div class="cb wait"><p><i></i><i></i><i></i></p></div>':''}</div>
+ <p class="note">${viaClaude()?'את התשובות כותב Claude, על חשבון השימוש שלך.':'כאן אני מזהה נושאים, ימים ושעות מתוך מה שכתבת. הכול נשאר במכשיר.'}</p></div>
+ <div class="cmp"><textarea id="cq" rows="1" maxlength="1500" placeholder="מה יש היום?" aria-label="הודעה ל־zanzullie"></textarea><button id="csend">${think?'עצירה':'לשלוח'}</button></div>`);$('#cq').value=keep}
+const RULES=()=>{const n=new Date,z=S.zan||{},q=S.quiz||BASE;return`You are zanzullie, a small character (he, masculine) who lives in a Hebrew reminders app called zanzullie. The person tells you about their day in free text. Work out what is going on: events, deadlines, habits, load, mood. Then offer reminders that would really help them run the day.
+Write in natural spoken Hebrew, at most two short sentences: warm, a little dry humour, never mean. Address the person without assuming gender (infinitives, nouns). When they did something hard, say so sincerely, for example "כל הכבוד" or "אני גאה בך על העבודה הקשה".
+Offer 1 to 4 reminders, only ones tied to what they said. If one detail is missing and matters, ask one short question and offer what you can. Put reminders before the moment they help with, not at it. Use "date" for something that happens once, "days" for something that repeats. Keep inside waking hours unless they ask. Don't repeat a reminder they already have.
+Medicines: only the reminder itself, never doses or advice. If they seem to be in real distress, or mention hurting themselves or not wanting to live: no jokes and no reminders ("ideas": []); say warmly that this matters, ask if someone is with them, and give ער״ן 1201 (phone, any hour, Israel) and 101 for immediate danger. If they describe not eating, purging or punishing themselves over food or weight: no food, weight or exercise reminders; be kind and suggest talking to a doctor or someone close.
+Now: ${ymd(n)} ${DAYNAMES[n.getDay()]} (weekday ${n.getDay()}, Sunday is 0) ${pad(n.getHours())}:${pad(n.getMinutes())}. Awake about ${hhmm(+q.wake)} to ${hhmm(+q.sleep)}. Reminders they have: ${S.items.filter(x=>x.on).map(x=>x.name+' '+x.times.join(',')).join('; ').slice(0,1500)||'none'}.
+Reply with only this JSON: {"say": string, "ideas": [{"name": string up to 30 characters, "cat": one of ${Object.keys(CATS).join('|')}, "times": ["HH:MM"], "date": "YYYY-MM-DD" or null, "days": [0-6] or null, "msgs": [1 to 3 short notification texts in Hebrew, in your voice]}]}`};
+async function send(){if(think){think.abort();think=null;return chat()}const v=$('#cq').value.trim();if(!v)return $('#cq').focus();$('#cq').value='';
+ S.chat=[...(S.chat||[]),{me:true,t:v}].slice(-40);save();const ctl=think=new AbortController,show=()=>{if(view=='chat'){chat();scrollTo(0,9e9)}};show();
+ const q=S.quiz||BASE,now=new Date;let a=null;
+ if(viaClaude())try{const s=await claude.use('sample');if(s){const past=S.chat.slice(-13).map(m=>m.me?{role:'user',content:m.t}:{role:'assistant',content:JSON.stringify({say:m.t,ideas:(m.ideas||[]).map(g=>({name:g.name,times:g.times,added:!!g.id}))})});while(past[0].role!='user')past.shift();a=await s.json([{role:'user',content:RULES()},...past],{cache:false,signal:ctl.signal})}}
+ catch(e){if(e&&e.code=='cancelled')return;if(e&&e.code=='rate_limited')a={say:'נגמר לי האוויר לרגע. אפשר לנסות שוב עוד מעט.',ideas:[]};else if(e&&e.code=='refused')a={say:'על זה אני לא יכול לענות. ננסה משהו אחר?',ideas:[]}}
+ if(!a||typeof a.say!='string'){const care=S.chat.slice(-9,-1).some(m=>m.care);await new Promise(r=>setTimeout(r,700));a=care?{say:'אני איתך. אני רק אפליקציה, אז חשוב שגם אדם אמיתי יהיה איתך עכשיו: מישהו קרוב, או ער״ן ב־1201, בכל שעה.',ideas:[],care:true}:guess(v,now,{wake:+q.wake,sleep:+q.sleep})}
+ if(think!=ctl)return;think=null;
+ const have=S.items.map(x=>x.name);S.chat=[...S.chat,{t:a.say.slice(0,900),ideas:(Array.isArray(a.ideas)?a.ideas:[]).map(x=>tidyIdea(x,CATS,now)).filter(x=>x&&!(have.includes(x.name)&&!x.date)).slice(0,4),...(a.care?{care:true}:{})}].slice(-40);save();show()}
+function lib(){cur=null;view='lib';
+ draw('lib',`${hd('הוספת התראה')}<div class="sheet"><button class="big" id="add">לכתוב התראה משלי</button><button class="big alt" id="talk" style="margin-top:10px">לספר ל־zanzullie ושהוא יציע</button>
+ ${Object.keys(CATS).map(c=>`<div><h2 class="cat">${CATS[c]}</h2>${LIB.filter(t=>t.cat==c).map(t=>{const on=S.items.some(x=>x.id==t.id);return`<div class="row lib"><div class="open"><span><strong>${t.name}</strong><small>${t.msgs[0]}</small></span></div><button class="pick" data-l="${t.id}" aria-pressed="${on}" aria-label="${on?'הסרת':'הוספת'} ${t.name}">${on?'✓':'+'}</button></div>`}).join('')}</div>`).join('')}</div>`)}
+// Joining: hello, a name, a birthday, the habits quiz, permission, done. Nothing leaves the device.
+let js=0,joining=false;const MON=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'],STEPS=()=>3+QUIZ.length;
+const bdayPick=v=>{const[m,d]=(v||'-').split('-').map(Number);return`<div class="pair"><label class="f"><small>יום</small><select id="bd"><option value="">–</option>${Array.from({length:31},(_,i)=>`<option ${i+1==d?'selected':''}>${i+1}</option>`).join('')}</select></label><label class="f"><small>חודש</small><select id="bm"><option value="">–</option>${MON.map((t,i)=>`<option value="${i+1}" ${i+1==m?'selected':''}>${t}</option>`).join('')}</select></label></div>`};
+const readBday=()=>{const d=+$('#bd').value,m=+$('#bm').value;return d&&m&&d<=new Date(2024,m,0).getDate()?pad2(m)+'-'+pad2(d):null};
+// The birthday is a one-day reminder, set again each year.
+function party(){S.items=S.items.filter(x=>x.id!='bday');const u=S.user;if(!u||!u.bday)return;const[m,d]=u.bday.split('-').map(Number),n=new Date;let x=new Date(n.getFullYear(),m-1,d);if(ymd(x)<ymd(n))x=new Date(n.getFullYear()+1,m-1,d);
+ S.items.push({id:'bday',cat:'love',name:'יום ההולדת שלי',color:RED,on:true,date:ymd(x),days:[],times:[hhmm(+(S.quiz||BASE).wake+20)],msgs:[`יום הולדת שמח, ${u.name}! היום הכול מותר. גם עוד פרוסה.`,`${u.name}, מזל טוב! אני גאה בך על כל השנה הזאת.`]})}
+const jtop=(k,skip)=>`<div class="top"><button id="jback">חזרה</button>${skip?`<button id="jskip">${skip}</button>`:`<small>${k} מתוך ${STEPS()}</small>`}</div><div class="bar"><i style="width:${k/STEPS()*100}%"></i></div>`;
+function join(k){js=k;joining=true;cur=null;view='join';const u=S.user||{},nm=esc(u.name||'');
+ if(k==3&&(!N||N.allowed()))k=js=4;
+ draw('join',k==0?`<div class="qz join"><div class="jw">ZANZULLIE</div><div class="ln"></div><div class="js">do note forget</div><h1>נעים להכיר</h1><p class="hi">התראות מצחיקות, פירגונים ודברים שחשוב לזכור, בשעות שמתאימות לך.</p><button class="big" id="jgo">להרשמה</button><p class="note">לוקח דקה. בלי מייל ובלי סיסמה: הפרטים נשמרים ${N&&N.inClaude?'בחשבון שלך':'רק במכשיר הזה'}.</p>${offer()&&DROID?'<a class="getl" style="margin-top:22px" href="download.html">להוריד את האפליקציה לאנדרואיד</a>':''}</div>`
+ :k==1?`<div class="qz">${jtop(1)}<h1>איך קוראים לך?</h1><p class="hi">ככה zanzullie יפנה אליך, וככה יראו אותך חברים.</p><label class="f"><small>שם</small><input id="jname" maxlength="30" autocomplete="given-name" value="${nm}"></label><button class="big" id="jgo">הלאה</button></div>`
+ :k==2?`<div class="qz">${jtop(2,'לדלג')}<h1>מתי יום ההולדת שלך, ${nm}?</h1><p class="hi">רק יום וחודש. מישהו פה מתכנן להתרגש.</p>${bdayPick(u.bday)}<button class="big" id="jgo">הלאה</button></div>`
+ :k==3?`<div class="qz">${jtop(STEPS(),'אחר כך')}<h1>אפשר לקפוץ לפעמים?</h1><p class="hi">בלי אישור להתראות אני רק אפליקציה שקטה מאוד. אפשר לשנות את זה מתי שרוצים.</p><button class="big" id="jgo">לאשר התראות</button></div>`
+ :`<div class="qz join"><span class="orb" style="margin:0 auto"><i></i></span><h1 style="margin-top:26px">זהו, ${nm}. הכול מוכן.</h1><p class="hi">${S.items.filter(x=>x.on).length} התראות מחכות לך, ואני אקפוץ לבקר גם בלי תיאום.</p><button class="big" id="jgo">להיכנס</button></div>`,k);
+ if(k==1&&matchMedia('(pointer:fine)').matches)$('#jname').focus()}
+function jnext(){if(js==0)return join(1);
+ if(js==1){const v=$('#jname').value.trim();if(!v){toast('צריך שם, אפילו כינוי');return $('#jname').focus()}S.user={...(S.user||{since:ymd(new Date)}),name:v};save();$('#toast').hidden=true;return join(2)}
+ if(js==2){const d=$('#bd').value,m=$('#bm').value,b=readBday();if((d||m)&&!b)return toast('חסר יום או חודש');S.user.bday=b;save();return afterBday()}
+ if(js==3){N.askPermission();return}
+ joining=false;home();scrollTo(0,0)}
+function afterBday(){if(S.quiz){party();save();return join(3)}startQuiz()}
+// The profile: the same details, open to change.
+function me(){cur=null;view='me';const u=S.user||{};
+ draw('me',`${hd('הפרופיל וההגדרות')}<div class="sheet"><label class="f" style="margin-top:6px"><small>שם</small><input id="uname" maxlength="30" value="${esc(u.name||'')}"></label><p class="note" style="margin-top:26px">יום הולדת</p>${bdayPick(u.bday)}
+ <section style="margin-top:34px"><p class="note">${S.items.filter(x=>x.on).length} התראות פעילות${u.since?` · כאן מאז ${u.since.split('-').reverse().join('.')}`:''} · גרסה ${VER}</p><p class="note">${N&&N.web?'האתר מתעדכן לבד בכל פתיחה.':'האפליקציה מתעדכנת לבד, בלי להתקין שוב.'}</p></section>
+ <section><h2>zanzullie קופץ לבד</h2><div class="zf">${[['0','לא'],['1','קצת'],['2','מדי פעם'],['3','הרבה']].map(([k,t])=>`<button data-zm="${k}" aria-pressed="${k==(S.zan&&S.zan.on?S.zan.much:0)}">${t}</button>`).join('')}</div></section>
+ ${N&&N.web?`<section><h2>שיקפוץ גם כשהאתר סגור</h2><p class="note" style="margin:0 0 14px">הדפדפן מתריע רק כשהאתר פתוח. קובץ יומן מעביר את ההתראות הפעילות ליומן של הטלפון או המחשב, לחודשיים קדימה.</p><button class="big" id="cal">להוסיף ליומן</button></section>`:''}${getApp()}
+ <div class="stack" style="margin-top:20px"><button class="big" id="quiz">למלא שוב את השאלון</button><button class="big alt del" id="wipe">למחוק את הפרופיל וההתראות</button></div><p class="note">הפרטים נשמרים ${N&&N.inClaude?'בחשבון שלך':'רק במכשיר הזה. במכשיר אחר צריך להירשם מחדש'}.</p></div>${nav()}`)}
+function quiz(){cur=null;view='quiz';const q=QUIZ[qi],v=ans[q.k];
+ draw('quiz',`<div class="qz">${joining?jtop(3+qi).replace('id="jback"','id="qback"'):`<div class="top"><button id="qback">חזרה</button><small>${qi+1} מתוך ${QUIZ.length}</small></div><div class="bar"><i style="width:${(qi+1)/QUIZ.length*100}%"></i></div>`}
+ <h1>${q.q}</h1>${q.multi?'<p class="hi">אפשר לבחור כמה, או כלום</p>':''}
+ <div class="opts ${q.multi?'two':''}">${q.o.map(o=>`<button data-o="${o[0]}" aria-pressed="${q.multi?(v||[]).includes(o[0]):v==o[0]}">${o[1]}</button>`).join('')}</div>${q.multi?`<button class="big" id="qnext">${qi==QUIZ.length-1?'סיימנו':'הלאה'}</button>`:''}</div>`,qi)}
+const startQuiz=()=>{qi=0;ans=JSON.parse(JSON.stringify(S.quiz||{}));quiz();scrollTo(0,0)};
+function qnext(){if(++qi<QUIZ.length){quiz();return scrollTo(0,0)}const old=JSON.stringify(S),had=!!S.quiz;apply(ans);party();save();filter='all';if(joining)return join(3);home();scrollTo(0,0);
+ if(N&&!N.allowed())N.askPermission();toast(`${S.items.length} התראות מוכנות`,had?'ביטול':'',had?()=>{S=JSON.parse(old);save();home()}:null)}
+function edit(r){cur=r;view='edit';const y=scrollY;
+ draw('edit',`${hd('עריכה',`<button class="sw" role="switch" aria-checked="${r.on}" aria-label="פעיל" data-sw="${esc(r.id)}"><i></i></button>`)}
+ <div class="who"><input id="name" value="${esc(r.name)}" placeholder="איך קוראים לזה?" maxlength="40" aria-label="שם"></div>
+ <div class="sheet"><button class="big" id="snd1">לשלוח לחבר</button><section><h2>באילו שעות</h2><div class="chips">${r.times.map((t,i)=>`<span class="t"><input type="time" id="t${i}" data-t="${i}" value="${t}" aria-label="שעה"><button data-dt="${i}" aria-label="מחיקת ${t}">×</button></span>`).join('')}<button class="add" id="addt">הוספת שעה</button></div>
+ <div class="quick"><span>כל</span><select id="qn" aria-label="מרווח"><option value="30">חצי שעה</option><option value="60">שעה</option><option value="90">שעה וחצי</option><option value="120" selected>שעתיים</option><option value="180">3 שעות</option><option value="240">4 שעות</option></select><span>מ־</span><input type="time" id="qa" value="09:00" aria-label="משעה"><span>עד</span><input type="time" id="qb" value="21:00" aria-label="עד שעה"><button id="fill">למלא</button></div></section>
+ ${r.date?`<section><h2>באיזה תאריך</h2><div class="when"><input type="date" id="dt" value="${r.date}" min="${ymd(new Date)}" aria-label="תאריך"><button id="rep">לחזור כל שבוע</button></div></section>`:`<section><h2>באילו ימים</h2><div class="days">${DAYS.map((d,i)=>`<button data-d="${i}" aria-pressed="${r.days.includes(i)}">${d}</button>`).join('')}</div><button class="add" id="once" style="margin-top:10px">רק פעם אחת, בתאריך מסוים</button></section>`}
+ <section><h2>טקסט קבוע משלי</h2><textarea class="inp" id="note" rows="2" maxlength="160" placeholder="יופיע תמיד בתוך ההתראה">${esc(r.note||'')}</textarea></section>
+ <section><h2>מה יהיה כתוב</h2><div class="new"><textarea id="nm" rows="2" maxlength="240" placeholder="לכתוב כאן התראה משלך"></textarea><button id="addm">להוסיף</button></div>
+ ${r.msgs.map((m,i)=>`<div class="m"><textarea rows="1" id="m${i}" data-m="${i}" maxlength="240" aria-label="הודעה">${esc(m)}</textarea><button data-dm="${i}" aria-label="מחיקת הודעה">×</button></div>`).join('')}
+ <p class="note">${r.msgs.length>1?'בכל פעם תקפוץ אחת מהן באקראי.':r.msgs.length?'':'צריך לפחות הודעה אחת כדי שמשהו יקפוץ.'}</p></section>
+ <section><h2>קטגוריה</h2><div class="chips cats">${Object.keys(CATS).map(c=>`<button data-k="${c}" aria-pressed="${c==r.cat}">${CATS[c]}</button>`).join('')}</div></section>
+ <div class="stack"><button class="big" id="test">לשלוח אחת עכשיו לדוגמה</button><button class="big alt del" id="del">מחיקת ההתראה</button></div></div>`,r.id);
+ document.querySelectorAll('.m textarea').forEach(grow);scrollTo(0,y)}
+const grow=e=>{e.style.height='auto';e.style.height=e.scrollHeight+'px'};
+const open=r=>{edit(r);scrollTo(0,0)};
+const redo=()=>{save();edit(cur)};
+const norm=r=>r.times=[...new Set(r.times)].sort();
+function addMsg(){const v=$('#nm').value.trim();if(!v)return $('#nm').focus();cur.msgs.unshift(v);redo();toast('נוסף')}
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,r=cur;
+ if(d.wn){when=d.wn=='1'?when||loc(new Date(Date.now()+36e5)):'';const y=scrollY;friends();return scrollTo(0,y)}
+ if(d.un){if(d.ut)return go('unsend',d.ut,d.un);S.sends=S.sends.filter(x=>x.id!=d.un);save();return wa()}
+ if(d.w){wa.t=READY[d.w];return wa()}
+ if(b.id=='wcopy')return void navigator.clipboard.writeText($('#wmsg').value).then(()=>toast('הועתק'),()=>toast('ההעתקה נחסמה'));
+ if('to' in d){to=d.to;return friends()}
+ if(d.ac)return go('accept',d.ac);
+ if(d.rm){if(b.dataset.sure||b.closest('.req,.m')){if(N)N.socialRemove(d.rm);to='';friends();return toast('הוסר')}b.dataset.sure=1;b.textContent='בטוח? לחיצה נוספת מסירה';return}
+ if(d.r){$('#msg').value=READY[d.r];return}
+ if(d.c){filter=d.c;return home()}
+ if(d.k){r.cat=d.k;return redo()}
+ if(d.l){const i=S.items.findIndex(x=>x.id==d.l),y=scrollY;if(i<0)S.items.push(make(LIB.find(t=>t.id==d.l),S.quiz||BASE));else{const x=S.items.splice(i,1)[0];toast('ההתראה הוסרה','ביטול',()=>{S.items.push(x);save();if(view=='lib')lib();else if(view=='home')home()})}save();lib();return scrollTo(0,y)}
+ if(d.o){const q=QUIZ[qi];if(!q.multi){ans[q.k]=d.o;return qnext()}const a=ans[q.k]||[];ans[q.k]=a.includes(d.o)?a.filter(x=>x!=d.o):[...a,d.o];return quiz()}
+ if(d.id)return open(S.items.find(x=>x.id==d.id));
+ if(d.zm){S.zan.on=d.zm!='0';if(S.zan.on)S.zan.much=+d.zm;save();const y=scrollY;me();return scrollTo(0,y)}
+ if(d.ti!=null){const g=S.chat[+d.tm].ideas[+d.ti];if(g.id){S.items=S.items.filter(x=>x.id!=g.id);delete g.id}else{g.id='r'+Date.now()+d.ti;const{id,...v}=g;S.items.push({color:RED,on:true,days:[],...v,id,times:g.times.slice(),msgs:g.msgs.slice()})}save();const y=scrollY;chat();return scrollTo(0,y)}
+ if(d.tall!=null){S.chat[+d.tall].ideas.forEach((g,i)=>{if(!g.id){g.id='r'+Date.now()+i;const{id,...v}=g;S.items.push({color:RED,on:true,days:[],...v,id,times:g.times.slice(),msgs:g.msgs.slice()})}});save();const y=scrollY;chat();toast('הכול נוסף לרשימה');return scrollTo(0,y)}
+ if(d.ex){$('#cq').value=d.ex;return send()}
+ if(d.snd)return card(S.items.find(x=>x.id==d.snd));
+ if(d.nt){const x=S.items.find(x=>x.id==d.nt),i=document.createElement('textarea');i.className='inp ni';i.dataset.ni=x.id;i.rows=2;i.maxLength=160;i.placeholder='למשל: לשאול מה שלום הברך';i.value=x.note||'';i.setAttribute('aria-label','טקסט משלי');b.replaceWith(i);i.focus();return}
+ if(d.sw){const x=S.items.find(x=>x.id==d.sw);x.on=!x.on;save();if(r)b.setAttribute('aria-checked',x.on);else home();return}
+ if(d.dt){r.times.splice(d.dt,1);return redo()}
+ if(d.dm){const i=+d.dm,m=r.msgs.splice(i,1)[0];redo();return toast('ההודעה נמחקה','ביטול',()=>{r.msgs.splice(i,0,m);save();if(cur==r)edit(r)})}
+ if(d.d){const k=+d.d;r.days=r.days.includes(k)?r.days.filter(x=>x!=k):[...r.days,k];return redo()}
+ switch(b.id){
+ case'perm':N.askPermission();break;
+ case'add':{const x={id:'r'+Date.now(),cat:filter=='all'?'daily':filter,name:'',color:RED,on:true,times:['10:00'],days:[...EV],msgs:[]};S.items.push(x);save();open(x);$('#name').focus();break}
+ case'back':home();scrollTo(0,0);break;
+ case'tabme':home();scrollTo(0,0);break;
+ case'tabfr':friends();scrollTo(0,0);break;
+ case'setname':{const v=$('#myname').value.trim();if(!v){$('#myname').focus();break}if(N)N.socialName(v);friends();scrollTo(0,0);break}
+ case'rename':{const s=soc();b.outerHTML=`<input id="myname" class="inp" maxlength="30" value="${esc(s.name)}" aria-label="השם שלך"><button class="big" id="setname">לשמור שם</button>`;break}
+ case'share':invite();break;
+ case'fadd':go('add',$('#fcode').value);break;
+ case'wplan':{const v=$('#wmsg').value.trim(),at=whenAt();if(!v){$('#wmsg').focus();break}if(at<0)break;S.sends=[...(S.sends||[]).slice(-50),{id:String(Date.now()),text:v,at}];when='';save();wa();toast('תוזמן ל'+day(at));break}
+ case'fsend':{const v=$('#msg').value.trim(),at=whenAt();if(at<0)break;if(v)go('send',to,at+'|'+v);else $('#msg').focus();break}
+ case'lib':lib();scrollTo(0,0);break;
+ case'once':r.date=ymd(plusDays(new Date,1));redo();break;
+ case'rep':r.days=[new Date(r.date+'T12:00').getDay()];delete r.date;redo();break;
+ case'talk':chat();scrollTo(0,9e9);break;
+ case'csend':send();break;
+ case'cclear':S.chat=[];save();chat();break;
+ case'inst':N.install().then(()=>home());break;
+ case'cal':N.calendar().then(r=>toast({'':'הקובץ ירד. פותחים אותו ומאשרים הוספה.',empty:'אין כרגע התראות פעילות',none:'כאן אי אפשר להוריד. כדאי לפתוח את האתר בדפדפן.',no:'ההורדה בוטלה'}[r]));break;
+ case'quiz':startQuiz();break;
+ case'qnext':qnext();break;
+ case'qback':onBack();break;
+ case'jgo':jnext();scrollTo(0,0);break;
+ case'jback':join(js==3?2:Math.max(0,js-1));break;
+ case'jskip':if(js==2){S.user.bday=null;save();afterBday()}else join(4);break;
+ case'menub':menu();break;
+ case'me':me();scrollTo(0,0);break;
+ case'wipe':if(!b.dataset.sure){b.dataset.sure=1;b.textContent='בטוח? לחיצה נוספת מוחקת הכול';break}{const s=soc();if(N)[...(s.friends||[]),...(s.reqs||[])].forEach(f=>N.socialRemove(f.topic));S={v:1,items:[],quiz:null};save();join(0);scrollTo(0,0)}break;
+ case'addt':{const l=r.times[r.times.length-1]||'09:00',h=(+l.slice(0,2)+1)%24,t=String(h).padStart(2,0)+l.slice(2);r.times.push(t);norm(r);redo();const el=$('#t'+r.times.indexOf(t));try{el.showPicker()}catch(_){el.focus()}break}
+ case'fill':{const p=s=>+s.slice(0,2)*60+ +s.slice(3),a=$('#qa').value,z=$('#qb').value;if(!a||!z)break;let A=p(a),Z=p(z);if(Z<A)Z+=1440;const o=[],old=r.times;for(let m=A;m<=Z;m+=+$('#qn').value)o.push(String(Math.floor(m/60)%24).padStart(2,0)+':'+String(m%60).padStart(2,0));r.times=o;norm(r);redo();toast(o.length+' שעות נקבעו','ביטול',()=>{r.times=old;save();if(cur==r)edit(r)});break}
+ case'addm':addMsg();break;
+ case'snd1':card(r);break;
+ case'test':{const nt=(r.note||'').trim(),m=r.msgs.filter(x=>x.trim());if(!m.length&&nt)m.push(nt);if(!m.length){toast('קודם צריך לכתוב הודעה');break}if(N&&!N.allowed()){N.askPermission();break}const t0=m[Math.floor(Math.random()*m.length)],t=nt&&nt!=t0?t0+'\n'+nt:t0;if(N)N.test(r.name||'zanzullie',t,r.color);else toast(t);break}
+ case'del':{const i=S.items.indexOf(r);S.items.splice(i,1);save();home();toast('נמחק','ביטול',()=>{S.items.splice(i,0,r);save();if(view=='home')home()})}}});
+app.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id=='uname'){S.user={...(S.user||{since:ymd(new Date)}),name:t.value.trim()};party();save();return}if(t.id=='wmsg'){wa.t=t.value;if($('#wgo'))$('#wgo').href=wa.h(t.value);return}if(d.ni){S.items.find(x=>x.id==d.ni).note=t.value;save();return}if(t.id=='note'){cur.note=t.value;save();return}if(t.id=='name')cur.name=t.value;else if(d.m){cur.msgs[d.m]=t.value;grow(t)}else return;save()});
+app.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(t.id=='bd'||t.id=='bm'){if(view!='me')return;const v=readBday();if(v||!($('#bd').value&&$('#bm').value)){S.user={...(S.user||{since:ymd(new Date)}),bday:v};party();save();if(v)toast('נשמר')}return}if(t.id=='dt'){if(t.value){cur.date=t.value;redo()}return}if(t.id=='at'){if(t.value)when=t.value;return}if(d.t){if(t.value)cur.times[d.t]=t.value;norm(cur);redo()}else if(d.m&&!t.value.trim()){cur.msgs.splice(d.m,1);redo()}});
+app.addEventListener('focusout',e=>{if(e.target.dataset.ni&&view=='home')setTimeout(()=>{if(view=='home'&&!document.activeElement.dataset.ni){const y=scrollY;home();scrollTo(0,y)}},150)});
+app.addEventListener('submit',e=>{e.preventDefault();const v=$('#hq').value.trim();chat();if(v){$('#cq').value=v;send()}else $('#cq').focus();scrollTo(0,9e9)});
+app.addEventListener('keydown',e=>{if(e.target.id=='cq'&&e.key=='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();send()}});
+window.onBack=()=>{if($('#card')){closeCard();return true}const mm=$('#menu');if(mm){mm.remove();return true}if(view=='home'||(view=='join'&&(!js||js>3)))return false;if(view=='join'){join(js==3?2:js-1);return true}if(view=='quiz'&&!qi&&joining){join(2);return true}if(view=='quiz'&&qi){qi--;quiz();scrollTo(0,0);return true}home();scrollTo(0,0);return true};
+window.say=t=>toast(t);window.adopt=()=>{try{const n=JSON.parse(N.load());if(n&&n.items){S=n;if(S.quiz)wakeHer();if(view=='friends'&&N.inClaude)wa();else if(joining&&S.user&&S.quiz){joining=false;home()}else if(!joining&&view!='friends'&&view!='lib'&&view!='chat')home();else window.refresh()}}catch(e){}};
+// The Android app fetches newer screens by itself and says so here.
+window.fresh=()=>toast('יש גרסה חדשה','לרענן',()=>N.reload());window.needShell=()=>toast('יש עדכון גדול יותר, שצריך להתקין','להורדה',()=>N.getShell());
+window.refresh=()=>{if(view=='home')home();else if(view=='join'&&js==3&&N.allowed())join(4)};
+const ready=()=>S.user&&S.quiz;if(ready()){const y=S.items.find(x=>x.id=='bday');if(S.user.bday&&(!y||y.date<ymd(new Date))){party();save(true)}}
+const begin=()=>ready()?home():join(0);
+function intro(){const root=document.documentElement,el=document.createElement('div'),sp=(t,s)=>[...t.split(s)].map((c,i)=>`<i style="--i:${i}">${c}</i>`).join(s||'');
+ el.id='intro';el.setAttribute('aria-hidden','true');el.innerHTML=`<div class="bg"></div><div class="ch"><span class="ring"></span><span class="dot"></span></div><div class="wm">${sp('ZANZULLIE','')}</div><div class="ln"></div><div class="sl">${sp('do note forget',' ')}</div>`;
+ document.body.append(el);root.classList.add('hold');begin();let gone=false;
+ const done=()=>{el.remove();root.classList.remove('hold')};
+ const box=e=>{const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect()};
+ const fly=()=>{if(gone)return;gone=true;clearTimeout(t);removeEventListener('keydown',fly);shown='';begin();scrollTo(0,0);
+  const o={duration:950,easing:'cubic-bezier(.6,0,.16,1)',fill:'both'},to=(a,b)=>{if(!a.width||!b.width)return null;const s=b.width/a.width;return`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(${s})`};
+  const wm=$('#intro .wm'),sl=$('#intro .sl'),T=[[wm,$('#app .hd .wm b,.jw')],[sl,$('#app .hd .wm small,.js')]];
+  for(const[a,b]of T){const m=b&&to(box(a),box(b));a.animate(m?[{transform:'none'},{transform:m}]:[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-24px)'}],m?o:{...o,duration:450})}
+  for(const q of['.ln','.dot'])$('#intro '+q).animate([{opacity:1},{opacity:0}],{duration:250,fill:'both'});$('#intro .bg').animate([{opacity:1},{opacity:0}],{duration:800,easing:'ease',fill:'both'});
+  setTimeout(done,960)};
+ const t=setTimeout(fly,2500);el.addEventListener('pointerdown',fly);addEventListener('keydown',fly)}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)begin();else try{intro()}catch(e){document.documentElement.classList.remove('hold');const i=$('#intro');if(i)i.remove();begin()}
+setInterval(()=>{if(view=='home')$('#nx').innerHTML=nextUp(next())},20000);
+}
+</script></body></html>

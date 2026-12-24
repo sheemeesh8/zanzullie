@@ -1,0 +1,12 @@
+{
+ "v": 51,
+ "shell": 12,
+ "files": {
+  "index.html": "65a43809b84631b1065f4d55aad9a9055a9c41e2ea0791599b68e86a3c270e41",
+  "library.js": "add77c09e3c0cccc05d1f99be5c71862d342781c8a521b175fe02086125c4782",
+  "brain.js": "9d8c3dc6b91a9c5d404bdd5e0148f2362f8e178bdec51f7f78a7697300d7a136",
+  "heebo-he.woff2": "f1f7cfaef59431c7b391df81fb05520273303840bbe917213a2ab9f41b839675",
+  "outfit-la.woff2": "6c18d579fd87c3776be068b762cbc83fde3acb543d49eabd3ade842eb987e887",
+  "raleway-la.woff2": "b1bef1f03a77a36fc257c5525e32a1dd621bb6f935b743a419da7ed0b18dc8f5"
+ }
+}

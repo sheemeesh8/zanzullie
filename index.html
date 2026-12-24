@@ -221,7 +221,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?`תוזמן ל${day(new Date(w))}`:res==1?'נשלח':`נשלח ל־${res} חברים`)}else if(op=='unsend')toast('בוטל');else if(op=='accept')toast('אתם חברים');
  if(view=='friends'&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;friends();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast('עובד רק באפליקציה');busy=true;toast('שולח…');N.socialDo(op,a||'',b||'')};
-const SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='5.1',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>להוריד את האפליקציה</strong><p>${DROID?'באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.':IOS?'בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.':'במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.'}</p></div>${IOS?'':'<a class="big" href="download.html">להוריד לאנדרואיד</a>'}${N.canInstall()?'<button class="big alt" id="inst">להתקין מהדפדפן</button>':''}</div>`:'';
@@ -306,7 +306,7 @@ function afterBday(){if(S.quiz){party();save();return join(3)}startQuiz()}
 // The profile: the same details, open to change.
 function me(){cur=null;view='me';const u=S.user||{};
  draw('me',`${hd('הפרופיל וההגדרות')}<div class="sheet"><label class="f" style="margin-top:6px"><small>שם</small><input id="uname" maxlength="30" value="${esc(u.name||'')}"></label><p class="note" style="margin-top:26px">יום הולדת</p>${bdayPick(u.bday)}
- <section style="margin-top:34px"><p class="note">${S.items.filter(x=>x.on).length} התראות פעילות${u.since?` · כאן מאז ${u.since.split('-').reverse().join('.')}`:''}</p></section>
+ <section style="margin-top:34px"><p class="note">${S.items.filter(x=>x.on).length} התראות פעילות${u.since?` · כאן מאז ${u.since.split('-').reverse().join('.')}`:''} · גרסה ${VER}</p><p class="note">${N&&N.web?'האתר מתעדכן לבד בכל פתיחה.':'האפליקציה מתעדכנת לבד, בלי להתקין שוב.'}</p></section>
  <section><h2>zanzullie קופץ לבד</h2><div class="zf">${[['0','לא'],['1','קצת'],['2','מדי פעם'],['3','הרבה']].map(([k,t])=>`<button data-zm="${k}" aria-pressed="${k==(S.zan&&S.zan.on?S.zan.much:0)}">${t}</button>`).join('')}</div></section>
  ${N&&N.web?`<section><h2>שיקפוץ גם כשהאתר סגור</h2><p class="note" style="margin:0 0 14px">הדפדפן מתריע רק כשהאתר פתוח. קובץ יומן מעביר את ההתראות הפעילות ליומן של הטלפון או המחשב, לחודשיים קדימה.</p><button class="big" id="cal">להוסיף ליומן</button></section>`:''}${getApp()}
  <div class="stack" style="margin-top:20px"><button class="big" id="quiz">למלא שוב את השאלון</button><button class="big alt del" id="wipe">למחוק את הפרופיל וההתראות</button></div><p class="note">הפרטים נשמרים ${N&&N.inClaude?'בחשבון שלך':'רק במכשיר הזה. במכשיר אחר צריך להירשם מחדש'}.</p></div>${nav()}`)}
@@ -401,6 +401,8 @@ app.addEventListener('submit',e=>{e.preventDefault();const v=$('#hq').value.trim
 app.addEventListener('keydown',e=>{if(e.target.id=='cq'&&e.key=='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();send()}});
 window.onBack=()=>{if($('#card')){closeCard();return true}const mm=$('#menu');if(mm){mm.remove();return true}if(view=='home'||(view=='join'&&(!js||js>3)))return false;if(view=='join'){join(js==3?2:js-1);return true}if(view=='quiz'&&!qi&&joining){join(2);return true}if(view=='quiz'&&qi){qi--;quiz();scrollTo(0,0);return true}home();scrollTo(0,0);return true};
 window.say=t=>toast(t);window.adopt=()=>{try{const n=JSON.parse(N.load());if(n&&n.items){S=n;if(S.quiz)wakeHer();if(view=='friends'&&N.inClaude)wa();else if(joining&&S.user&&S.quiz){joining=false;home()}else if(!joining&&view!='friends'&&view!='lib'&&view!='chat')home();else window.refresh()}}catch(e){}};
+// The Android app fetches newer screens by itself and says so here.
+window.fresh=()=>toast('יש גרסה חדשה','לרענן',()=>N.reload());window.needShell=()=>toast('יש עדכון גדול יותר, שצריך להתקין','להורדה',()=>N.getShell());
 window.refresh=()=>{if(view=='home')home();else if(view=='join'&&js==3&&N.allowed())join(4)};
 const ready=()=>S.user&&S.quiz;if(ready()){const y=S.items.find(x=>x.id=='bday');if(S.user.bday&&(!y||y.date<ymd(new Date))){party();save(true)}}
 const begin=()=>ready()?home():join(0);
