@@ -18,13 +18,13 @@ let W=0,H=0,BY=0,HY=0,tall=0,P=[],skin=null,sheet=null,dark=false,raf=0,last=0,n
 const al=o=>`rgba(${AC},${o})`;
 // The drawings are black and white; far people are painted pale, near ones a little stronger, and whoever zanzullie looks at in full.
 function paint(){if(!sheet)return;const c=document.createElement('canvas');c.width=sheet.naturalWidth;c.height=sheet.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(sheet,0,0);const src=x.getImageData(0,0,c.width,c.height).data;
- skin=(dark?[[[38,35,30],[84,79,71]],[[28,26,22],[112,106,96]],[[22,21,15],[242,238,230]]]:[[[186,173,156],[243,237,228]],[[139,126,111],[251,248,242]],[[22,21,15],[255,255,255]]]).map(([a,b])=>{const k=document.createElement('canvas');k.width=c.width;k.height=c.height;const y=k.getContext('2d'),im=y.createImageData(c.width,c.height),d=im.data;for(let i=0;i<d.length;i+=4){const A=src[i+3];if(!A)continue;const L=src[i]/255;for(let j=0;j<3;j++)d[i+j]=a[j]+(b[j]-a[j])*L;d[i+3]=A}y.putImageData(im,0,0);return k});
+ skin=(dark?[[[38,35,30],[84,79,71]],[[28,26,22],[112,106,96]],[[22,21,15],[242,238,230]]]:[[[199,194,189],[249,248,247]],[[146,140,134],[255,255,255]],[[22,21,15],[255,255,255]]]).map(([a,b])=>{const k=document.createElement('canvas');k.width=c.width;k.height=c.height;const y=k.getContext('2d'),im=y.createImageData(c.width,c.height),d=im.data;for(let i=0;i<d.length;i+=4){const A=src[i+3];if(!A)continue;const L=src[i]/255;for(let j=0;j<3;j++)d[i+j]=a[j]+(b[j]-a[j])*L;d[i+3]=A}y.putImageData(im,0,0);return k});
  AC=dark?'208,173,107':'110,31,42'}
 function size(){const hero=el.parentElement;if(!hero||!el.clientHeight)return;const t=hero.querySelector('.tell'),dpr=Math.min(devicePixelRatio||1,2);W=el.clientWidth;H=el.clientHeight;const base=t.offsetTop+t.offsetHeight;
- cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);HY=Math.min(base+166,Math.max(base+112,H-215));BY=base+(HY-base)*.25;tall=Math.min(H+8-HY,440);HY=H+8-tall;bcn.style.top=BY+'px';cps.style.top=BY+31+'px';
- const n=Math.max(12,Math.min(30,Math.round(W/27)));while(P.length<n)P.push(place({},true));P.length=n;for(const p of P)fit(p)}
-// Heads stay near one line, as they do on a street: the nearer the person, the taller, and the lower the feet.
-function fit(p){p.h=tall*(.66+.34*p.t);p.head=HY+(1-p.t)*tall*.05;p.foot=p.head+p.h;p.px=p.x/100*W}
+ cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);tall=Math.max(270,Math.min((H-base-166)/.75,420));HY=H-.75*tall;BY=base+(HY-base)*.25;bcn.style.top=BY+'px';cps.style.top=BY+31+'px';
+ const n=Math.max(9,Math.min(26,Math.round(W/38)));while(P.length<n)P.push(place({},true));P.length=n;for(const p of P)fit(p)}
+// Three quarters of everyone can be seen: the edge between the hero and the page below cuts the rest.
+function fit(p){p.h=tall*(.84+.16*p.t);p.head=H-.75*p.h;p.foot=p.head+p.h;p.px=p.x/100*W}
 function place(p,any){p.t=rnd();p.b=BOX[Math.floor(rnd()*BOX.length)];p.dir=rnd()<.5?1:-1;p.speed=108/(14+rnd()*26);p.x=any?-4+rnd()*108:p.dir>0?-18:118;p.v=1;p.state='walk';p.done=false;p.lit=0;p.ok=0;p.ph=rnd()*TAU;p.f=1.3+p.speed*.2;p.bob=0;fit(p);return p}
 const headAt=p=>[p.px+p.dir*(p.b[4]-.5)*p.h*p.b[2]/p.b[3],p.head+p.h*.085+p.bob];
 const S=[0,1,2].map(()=>{const tip=document.createElement('div');tip.className='tip';tip.innerHTML='<div class="tbox"></div>';el.append(tip);return{tip,box:tip.firstChild,p:null}});

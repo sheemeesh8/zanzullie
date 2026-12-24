@@ -1,5 +1,5 @@
 // Opens without a connection, and brings the app forward when a notification is tapped.
-const C='zanzullie-10',F=['./','index.html','web.js','library.js','brain.js','noto-he.woff2','poppins-num.woff2','words.js','crowd.js','crowd.webp','hero.webp','hero.mp4','outfit-la.woff2','raleway-la.woff2','manifest.webmanifest','icon-192.png','icon.png'];
+const C='zanzullie-11',F=['./','index.html','web.js','library.js','brain.js','noto-he.woff2','poppins-num.woff2','words.js','crowd.js','crowd.webp','outfit-la.woff2','raleway-la.woff2','manifest.webmanifest','icon-192.png','icon.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('zanzullie-')&&x!=C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin||u.pathname.endsWith('.apk'))return;
