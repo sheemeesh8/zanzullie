@@ -1,20 +1,24 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>zanzullie</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#6e1f2a"><meta name="apple-mobile-web-app-title" content="zanzullie"><meta name="description" content="התראות מצחיקות, פירגונים ותזכורות חשובות, בשעות שבוחרים."><meta property="og:title" content="zanzullie"><meta property="og:description" content="do note forget: התראות מצחיקות, פירגונים ותזכורות חשובות."><meta property="og:image" content="https://sheemeesh8.github.io/zanzullie/icon.png">
-<meta name="claude:search" content="zanzullie, tagline do note forget: a Hebrew reminders web app. A short habits quiz picks ready-made funny, kind and practical notifications by category; people edit times, days and texts, write their own, and export them to a calendar. All white, very light type, outlined buttons and a wine red underline. Also: habit reminder app, water reminder.">
+<meta name="claude:search" content="zanzullie, tagline do note forget: a reminders web app in Hebrew, English, French and Spanish. A short habits quiz picks ready-made funny, kind and practical notifications by category; people edit times, days and texts, write their own, and export them to a calendar. White with a night mode, very light type and a wine red underline. Also: habit reminder app, water reminder.">
+<script>try{(e=>{const d=JSON.parse((window.Native&&Native.load?Native.load():localStorage.dnf)||"{}");e.toggleAttribute("data-night",!!d.night);if(d.lang&&d.lang!="he"){e.lang=d.lang;e.dir="ltr"}})(document.documentElement)}catch(e){}</script>
 <style>
 @font-face{font-family:Hb;src:url(noto-he.woff2);font-weight:100 900;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:Num;src:url(poppins-num.woff2);unicode-range:U+0025,U+0030-0039}
 @font-face{font-family:Raleway;src:url(raleway-la.woff2);font-weight:100 900}
 @font-face{font-family:Outfit;src:url(outfit-la.woff2);font-weight:100 900}
-/* All white, in every theme. Moravchick's own forms: a button is spaced words over a short line, a link sits on a fine one,
-   and a choice is grey until it is made; then it turns wine red and its line draws itself in. */
-:root{color-scheme:light;--ink:#16150f;--mute:#6b665d;--line:#16150f24;--red:#6e1f2a;--gilt:#b8975a;--ease:cubic-bezier(.22,.8,.24,1);--mo:cubic-bezier(.22,1,.36,1);--grey:#8a857c;--hair:rgba(22,21,15,.14)}
+/* White, or dark at night. Moravchick's own forms: a button is spaced words over a short line, a link sits on a fine one,
+   and a choice is grey until it is made; then it is coloured and its line draws itself in.
+   --d, --s and --e turn the movement round for left-to-right languages; --st and --sb are the phone's bars, which the app draws under. */
+:root{color-scheme:light;--ink:#16150f;--mute:#6b665d;--line:#16150f24;--red:#6e1f2a;--gilt:#b8975a;--ease:cubic-bezier(.22,.8,.24,1);--mo:cubic-bezier(.22,1,.36,1);--grey:#8a857c;--hair:rgba(22,21,15,.14);--bg:#fff;--soft:rgba(22,21,15,.35);--field:#cfccc4;--pill:#d9d6cf;--veil:rgba(28,26,22,.22);--ring:rgba(22,21,15,.07);--track:#e6e6e6;--del:#6e1f2a;--strip:#6e1f2a;--on:#16150f;--onl:rgba(22,21,15,.5);--d:1;--s:right;--e:left;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--hh:calc(66px + var(--st))}
+[dir=ltr]{--d:-1;--s:left;--e:right}
+[data-night]{color-scheme:dark;--ink:#f2eee6;--mute:#aaa398;--line:#f2eee624;--red:#d0ad6b;--grey:#958f83;--hair:rgba(242,238,230,.16);--bg:#141310;--soft:rgba(242,238,230,.4);--field:#4d493f;--pill:#4d493f;--veil:rgba(8,8,6,.5);--ring:rgba(242,238,230,.14);--track:#3b382f;--del:#e39098;--strip:#45141b;--on:#f2eee6;--onl:rgba(242,238,230,.55)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{background:#fff}
-body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 Num,Raleway,Hb,sans-serif;font-feature-settings:"lnum" 1;min-height:100vh;overflow-x:clip}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Num,Raleway,Hb,sans-serif;font-feature-settings:"lnum" 1;min-height:100vh;overflow-x:clip}
 button,input,textarea,select{font:inherit;color:inherit;border:0;background:none;margin:0;border-radius:0}
 button{min-height:44px;cursor:pointer}
 :focus-visible{outline:2px solid var(--gilt);outline-offset:3px}input:focus-visible,textarea:focus-visible,select:focus-visible{outline:0}
@@ -24,68 +28,77 @@ h1{font:200 34px/1.12 Num,Outfit,Hb,sans-serif}
 /* buttons: spaced words, a short line centred under them */
 .big{position:relative;display:grid;place-items:center;width:100%;min-height:56px;background:none;border:0;color:var(--ink);padding:14px 4px;font-weight:500;font-size:14px;line-height:1.4;letter-spacing:.2em;text-decoration:none}
 .big::after{content:"";position:absolute;left:30%;right:30%;bottom:10px;height:1.5px;background:currentColor;transition:transform .4s var(--mo)}.big:active::after{transform:scaleX(1.7)}
-.alt{color:var(--grey)}.del{color:var(--red)}
+.alt{color:var(--grey)}.del{color:var(--del)}
 /* the small ones, beside a field or in a notice: the same spaced words, the line under the word itself */
-.quick button,.new button,.cmp button,.warn button,.req button,#pops button,#pops a,.tell button{position:relative;display:inline-block;align-self:end;margin-bottom:10px;min-height:0;padding:5px 0;background:none;border:0;border-bottom:1px solid rgba(22,21,15,.32);color:var(--ink);font-weight:500;font-size:13.5px;line-height:1.4;letter-spacing:.14em;text-decoration:none;white-space:nowrap}
+.quick button,.new button,.cmp button,.warn button,.req button,#pops button,#pops a,.tell button{position:relative;display:inline-block;align-self:end;margin-bottom:10px;min-height:0;padding:5px 0;background:none;border:0;border-bottom:1px solid var(--soft);color:var(--ink);font-weight:500;font-size:13.5px;line-height:1.4;letter-spacing:.14em;text-decoration:none;white-space:nowrap}
 :is(.quick,.new,.cmp,.warn,.req,#pops,.tell) button::before,#pops a::before{content:"";position:absolute;inset:-10px -8px}:is(.quick,.new,.cmp,.warn,.req,#pops,.tell) button:active,#pops a:active{opacity:.5}
 /* links: a fine line under the words */
-.snd,.nw,.add,#rep,.hd .x,.top>button,.getl,.alla,.exs button,#toast button{position:relative;display:inline-block;width:auto;min-height:0;padding:6px 0;border:0;border-bottom:1px solid rgba(22,21,15,.35);background:none;color:var(--ink);font-weight:400;font-size:14.5px;line-height:1.4;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.snd,.nw,.add,#rep,.hd .x,.top>button,.getl,.alla,.exs button,#toast button{position:relative;display:inline-block;width:auto;min-height:0;padding:6px 0;border:0;border-bottom:1px solid var(--soft);background:none;color:var(--ink);font-weight:400;font-size:14.5px;line-height:1.4;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
 .snd::before,.nw::before,.add::before,#rep::before,.hd .x::before,.top>button::before,.alla::before,.exs button::before,#toast button::before{content:"";position:absolute;inset:-7px -8px}
 :is(.snd,.nw,.add,#rep,.x,.top>button,.getl,.alla,.exs button,#toast button):active{opacity:.5}@media(hover:hover){:is(.snd,.nw,.add,#rep,.x,.top>button,.getl,.alla,.exs button):hover{border-bottom-color:var(--ink)}}
 /* choices: grey words; the chosen one is wine red, over a line that draws in from the start and leaves by the end */
 .tabs button,.cats:not(.exs) button,.when [data-wn],.when [data-cw],.zf button,.days button,.opts button,.pick{position:relative;flex:none;background:none;padding:8px 2px;min-height:44px;font-weight:500;font-size:14px;letter-spacing:.14em;color:var(--grey);white-space:nowrap}
-.tabs button::after,.cats:not(.exs) button::after,.when [data-wn]::after,.when [data-cw]::after,.zf button::after,.days button::after,.opts button::after,.pick::after,#menu .it::after{content:"";position:absolute;left:2px;right:2px;bottom:5px;height:1.5px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--mo)}
+.tabs button::after,.cats:not(.exs) button::after,.when [data-wn]::after,.when [data-cw]::after,.zf button::after,.days button::after,.opts button::after,.pick::after,#menu .it::after{content:"";position:absolute;left:2px;right:2px;bottom:5px;height:1.5px;background:var(--red);transform:scaleX(0);transform-origin:var(--e);transition:transform .4s var(--mo)}
 .tabs [aria-pressed=true],.cats [aria-pressed=true],.when [aria-pressed=true],.zf [aria-pressed=true],.days [aria-pressed=true],.opts [aria-pressed=true],.pick[aria-pressed=true]{color:var(--red)}
-.tabs [aria-pressed=true]::after,.cats [aria-pressed=true]::after,.when [aria-pressed=true]::after,.zf [aria-pressed=true]::after,.days [aria-pressed=true]::after,.opts [aria-pressed=true]::after,.pick[aria-pressed=true]::after,#menu [aria-current=true]::after{transform:none;transform-origin:right}
+.tabs [aria-pressed=true]::after,.cats [aria-pressed=true]::after,.when [aria-pressed=true]::after,.zf [aria-pressed=true]::after,.days [aria-pressed=true]::after,.opts [aria-pressed=true]::after,.pick[aria-pressed=true]::after,#menu [aria-current=true]::after{transform:none;transform-origin:var(--s)}
 /* fields: a pale line, and a dark one that runs along it while writing */
-.inp,.f input,.f select,.who input,.when input,.new textarea,.cmp textarea,.t,.quick input,.quick select{border:0;border-bottom:1px solid #cfccc4;background:linear-gradient(var(--ink),var(--ink)) 100% 100%/0 1.5px no-repeat}
+.inp,.f input,.f select,.who input,.when input,.new textarea,.cmp textarea,.t,.quick input,.quick select{border:0;border-bottom:1px solid var(--field);background:linear-gradient(var(--ink),var(--ink)) var(--s) 100%/0 1.5px no-repeat}
 :is(.inp,.f input,.f select,.who input,.when input,.new textarea,.cmp textarea,.quick input,.quick select):focus,.t:focus-within{background-size:100% 1.5px}
 /* the tabs between the app's pages: they hold still while the pages slide under them, and one line moves between them */
-.tb{position:sticky;top:66px;z-index:5;background:#fff;display:flex;gap:26px;overflow-x:auto;border-bottom:1px solid var(--hair);padding:0 20px;scrollbar-width:none}.tb::-webkit-scrollbar{display:none}
+.tb{position:sticky;top:var(--hh);z-index:5;background:var(--bg);display:flex;gap:26px;overflow-x:auto;border-bottom:1px solid var(--hair);padding:0 20px;scrollbar-width:none}.tb::-webkit-scrollbar{display:none}
 .tb button{flex:none;padding:0 3px;min-height:46px;font-weight:500;font-size:14.5px;letter-spacing:.01em;color:var(--grey);white-space:nowrap}.tb [aria-current=true]{color:var(--red)}.tb em{font-style:normal;color:var(--red);margin-inline-start:5px}
 .tb .tl{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--red);pointer-events:none}[data-v=home] .tb{margin:0 -20px}[data-v=home] .sheet{padding-top:0}
 /* rows that open in place: a title, a small outlined figure, a chevron */
 .acc{border-bottom:1px solid var(--hair)}.acc summary{display:flex;align-items:center;gap:14px;min-height:62px;cursor:pointer;list-style:none;font:300 18px/1.3 Num,Outfit,Hb,sans-serif}.acc summary::-webkit-details-marker{display:none}.acc summary span{flex:1}.acc svg{width:13px;flex:none;margin:0 4px;color:var(--grey);transition:rotate .35s var(--mo),color .2s}.acc[open] summary svg{rotate:180deg;color:var(--ink)}.acc>div{padding:2px 0 28px}.acc summary:active{opacity:.55}
-.pill{font:400 13.5px/1 Num,Raleway,Hb,sans-serif;border:1px solid #d9d6cf;border-radius:20px;padding:6px 13px;white-space:nowrap;color:var(--ink)}
-.sheet{padding:16px 20px 60px;min-height:50vh}
+.pill{font:400 13.5px/1 Num,Raleway,Hb,sans-serif;border:1px solid var(--pill);border-radius:20px;padding:6px 13px;white-space:nowrap;color:var(--ink)}
+.sheet{padding:16px 20px calc(60px + var(--sb));min-height:50vh}
 /* header */
-.hd{position:sticky;top:0;z-index:6;background:#fff;display:flex;align-items:center;gap:16px;min-height:66px;padding:0 20px;border-bottom:1px solid transparent;transition:border-color .4s,background-color .35s,color .35s}.scrolled .hd:not(:has(+.tb)){border-color:var(--hair)}[data-v=home] .hd{border-color:transparent!important}
+.hd{position:sticky;top:0;z-index:6;background:var(--bg);display:flex;align-items:center;gap:16px;min-height:var(--hh);padding:var(--st) 20px 0;border-bottom:1px solid transparent;transition:border-color .4s,background-color .35s,color .35s}.scrolled .hd:not(:has(+.tb)){border-color:var(--hair)}[data-v=home] .hd{border-color:transparent!important}
 .hd button{padding:0;min-width:44px;display:grid;place-items:center}.hd svg{width:24px;display:block}.hd .mn{justify-items:start;position:relative}.hd em{position:absolute;top:8px;right:-5px;width:9px;height:9px;border-radius:50%;background:var(--red)}.hd .bk{justify-items:end;margin-inline-start:auto}.hd .bk svg{width:10px}
 .hd .wm{direction:ltr;margin-inline-end:auto}.hd .wm b{display:block;width:fit-content;font:300 18px/1.2 Outfit,sans-serif;letter-spacing:.36em;margin-right:-.36em}.hd .wm small{display:block;width:fit-content;font-size:13px;letter-spacing:.1em;color:var(--mute);line-height:1.2;margin-left:auto}
 .hd h1{font:300 18px/1.2 Num,Outfit,Hb,sans-serif;letter-spacing:.2em}.hd .x{margin-inline-start:auto}.hd .x+.bk,.hd .sw+.bk{margin-inline-start:0}.hd .sw{margin-inline-start:auto;display:block;width:46px;min-width:46px;padding:9px 0}
 .hd .pf{justify-items:end}.hd .pf svg{width:23px}
 /* hero: a ping spreading over water, with three things to do */
-.hero{position:relative;overflow:hidden;height:100vh;height:100svh;min-height:560px;padding:0 20px 96px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#0f1a26}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 50%}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,#0000 20%,#0000 42%,#0009 78%,#000a)}.hero>*{z-index:1}.hero>img{z-index:0}
-.edge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:46px;display:block}
-.now{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:14px}.now small{display:block;font-size:14px;letter-spacing:.12em;font-weight:500}.now b{display:block;font:200 clamp(84px,26vw,124px)/1 Num,Outfit,Hb,sans-serif;letter-spacing:-.03em;direction:ltr;text-align:right;margin:4px 0}.now p{font-size:16px}
-.go{width:76px;height:46px;border:1px solid rgba(255,255,255,.55);border-radius:12px;display:grid;place-items:center;padding:0;margin-bottom:6px}.go svg{width:16px}
+.hero{position:relative;overflow:hidden;height:100vh;height:100svh;min-height:600px;padding:calc(var(--hh) + 12px) 20px 0;display:flex;flex-direction:column;color:var(--on);background:#d8d0c3}[data-night] .hero{background:#1c1a16}
+.film{position:absolute;inset:0;z-index:0}.film video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}.hero>*{z-index:1}.hero>.film,.hero>.street{z-index:0}[data-night] .film::after{content:"";position:absolute;inset:0;background:rgba(16,14,11,.66)}
+.now{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:14px}.now small{display:block;font-size:14px;letter-spacing:.12em;font-weight:500}.now b{display:block;font:200 clamp(72px,21.5vw,104px)/1 Num,Outfit,Hb,sans-serif;letter-spacing:-.03em;direction:ltr;text-align:var(--s);margin:4px 0}.now p{font-size:16px}
+.go{width:76px;height:46px;border:1px solid var(--onl);border-radius:12px;display:grid;place-items:center;padding:0;margin-bottom:6px}.go svg{width:16px}
+/* the street: pale people, a gold dot, and the words between them */
+.street{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s ease}.street.on{opacity:1}.street canvas{position:absolute;inset:0;width:100%;height:100%}
+.bcn{position:absolute;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 1px var(--gilt),0 0 0 6px rgba(184,151,90,.16),0 14px 26px -12px rgba(60,45,25,.55);display:grid;place-items:center}.bcn i{width:15px;height:15px;border-radius:50%;background:var(--gilt)}
+.cps{position:absolute;left:0;right:0;display:grid;justify-items:center}.cbox,.tbox{display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 24px);background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--ring),0 14px 30px -14px rgba(40,30,15,.5);font-size:13.5px;line-height:1.25;white-space:nowrap;scale:0}
+.cbox{height:30px;padding:0 13px 0 13px;border-radius:30px;transform-origin:50% 0}.cbox .lab{font:400 12px/1 Outfit,sans-serif;letter-spacing:.06em;color:var(--gilt)}.caret{width:1.5px;height:14px;margin-inline-start:-5px;background:var(--red);animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.tip{position:absolute;left:0;top:0;width:0;height:0;z-index:2}.tbox{position:absolute;bottom:0;left:0;translate:-50% 0;height:36px;padding-inline:7px 13px;border-radius:12px;transform-origin:calc(50% + var(--ax,0px)) 100%}.tbox::after{content:"";position:absolute;left:calc(50% + var(--ax,0px));bottom:-4px;width:9px;height:9px;margin-left:-4.5px;background:var(--bg);rotate:45deg;box-shadow:1px 1px 0 var(--ring)}
+.tg{display:inline-flex;align-items:center;height:23px;padding:0 8px;border-radius:7px;font-weight:500;font-size:12.5px;background:#f0eeea;color:#4b4a47}.tg.b{background:#f6eedd;color:#735622}.tg.r{background:#f5e7e9;color:#6e1f2a}[data-night] .tg{background:#2c2a24;color:#d8d2c6}[data-night] .tg.b{background:#3a2f1b;color:#e3c48a}[data-night] .tg.r{background:#43202a;color:#f0b9c1}
 /* over the picture the header is only its lettering; past it, the header is white again */
-[data-v=home] .hd{margin-bottom:-66px}[data-v=home]:not(.past) #app>.hd{background:none;border-color:transparent;color:#fff}[data-v=home]:not(.past) #app>.hd small{color:#fffd}
-.tell{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;margin-top:28px;border-bottom:1px solid rgba(255,255,255,.7);background:linear-gradient(var(--gilt),var(--gilt)) 100% 100%/0 1.5px no-repeat}.tell:focus-within{background-size:100% 1.5px}.tell input{height:54px;font-size:18px;padding:0}.tell input::placeholder{color:#fffd}.tell button{color:#fff;border-color:transparent;margin-bottom:12px}
+[data-v=home] .hd{margin-bottom:calc(-1*var(--hh))}
+/* behind the clock and the battery: wine red on a page, and nothing over the picture, which runs to every edge */
+#st,#sb{position:fixed;inset:0 0 auto;height:var(--st);background:var(--strip);z-index:60;pointer-events:none;transition:opacity .35s}#sb{inset:auto 0 0;height:var(--sb);background:var(--bg);z-index:34}
+html:not(.hold) [data-v=home]:not(.past):not(:has(#menu:not([data-out]))) #st,html:not(.hold) [data-v=home]:not(.low) #sb{opacity:0}[data-v=home]:not(.past) #app>.hd{background:none;border-color:transparent;color:var(--on)}[data-v=home]:not(.past) #app>.hd small{color:var(--on)}
+.tell{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;margin-top:10px;border-bottom:1px solid var(--onl);background:linear-gradient(var(--red),var(--red)) var(--s) 100%/0 1.5px no-repeat}.tell:focus-within{background-size:100% 1.5px}.tell input{height:54px;font-size:18px;padding:0}.tell input::placeholder{color:var(--on);opacity:.86}.tell button{color:var(--on);border-color:transparent;margin-bottom:12px}
 .zf{display:flex;flex-wrap:wrap;gap:2px 24px;align-items:center;font-size:16px}
 /* the list at home */
 .lh{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--hair);padding-bottom:14px;margin-top:28px}.lh h2{margin:0;font:200 28px/1.2 Num,Outfit,Hb,sans-serif}
-.it1{display:grid;grid-template-columns:minmax(0,1fr) auto auto 18px;gap:14px;align-items:center;border-bottom:1px solid var(--hair)}.it1 .open{text-align:right;padding:19px 0}.it1 strong{display:block;font:300 18px/1.3 Num,Outfit,Hb,sans-serif;overflow-wrap:anywhere}.it1.off .pill{color:var(--mute)}.it1 small{font-size:14.5px;color:var(--mute)}.it1.off strong{color:var(--mute)}.it1 strong{width:fit-content;background:linear-gradient(var(--gilt),var(--gilt)) 100% 100%/0 1px no-repeat}.it1 .open:active strong,.it1:has(.ar:active) strong{background-size:100% 1px}.ar{padding:0;display:grid;place-items:center;justify-items:end}.ar svg{width:8px;transition:transform .25s var(--mo)}.it1:has(.open:active,.ar:active) .ar svg{transform:translateX(-4px)}
+.it1{display:grid;grid-template-columns:minmax(0,1fr) auto auto 18px;gap:14px;align-items:center;border-bottom:1px solid var(--hair)}.it1 .open{text-align:start;padding:19px 0}.it1 strong{display:block;font:300 18px/1.3 Num,Outfit,Hb,sans-serif;overflow-wrap:anywhere}.it1.off .pill{color:var(--mute)}.it1 small{font-size:14.5px;color:var(--mute)}.it1.off strong{color:var(--mute)}.it1 strong{width:fit-content;background:linear-gradient(var(--gilt),var(--gilt)) var(--s) 100%/0 1px no-repeat}.it1 .open:active strong,.it1:has(.ar:active) strong{background-size:100% 1px}.ar{padding:0;display:grid;place-items:center;justify-items:end}.ar svg{width:8px;transition:transform .25s var(--mo)}.it1:has(.open:active,.ar:active) .ar svg{transform:translateX(-4px)}
 /* the send card */
-#card,#menu{background:rgba(28,26,22,.22);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}[data-out]{pointer-events:none}
-#card{position:fixed;inset:0;z-index:35;display:grid;align-items:end}#card>form{background:#fff;border-radius:22px 22px 0 0;padding:8px 20px 24px;max-width:600px;width:100%;margin:auto auto 0;max-height:92vh;overflow-y:auto}
+#card,#menu{background:var(--veil);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}[data-out]{pointer-events:none}
+#card{position:fixed;inset:0;z-index:35;display:grid;align-items:end}#card>form{background:var(--bg);border-radius:22px 22px 0 0;padding:8px 20px calc(24px + var(--sb));max-width:600px;width:100%;margin:auto auto 0;max-height:92vh;overflow-y:auto}
 #card .ch{display:flex;align-items:center;justify-content:space-between}#card h2{margin:0;font:200 28px/1.2 Num,Outfit,Hb,sans-serif}#card .ch button{width:44px;font-size:26px;font-weight:200;padding:0}#card textarea{margin-bottom:8px}#card .lb{color:var(--mute);font-size:14px;letter-spacing:.05em;margin-top:18px}#card .big{margin-top:16px}#card .pals{margin:6px -20px 0;padding:3px 20px}
 /* side menu */
-#menu{position:fixed;inset:0;z-index:40}#menu>div{position:absolute;inset:0 0 0 auto;width:min(330px,86vw);background:#fff;padding:0 22px 26px;display:flex;flex-direction:column;overflow-y:auto}
-#menu .hd{padding:0;margin-bottom:10px}#menu .it em{font-style:normal;color:var(--red)}#menu .it{position:relative;display:block;width:fit-content;text-align:right;color:inherit;text-decoration:none;font:200 26px/1.2 Num,Outfit,Hb,sans-serif;min-height:0;padding:14px 2px 12px;margin-bottom:6px}#menu [aria-current=true]{color:var(--red)}#menu p{margin-top:auto;padding-top:26px;color:var(--mute);font-size:15px}
+#menu{position:fixed;inset:0;z-index:40}#menu>div{position:absolute;inset-block:0;inset-inline:0 auto;width:min(330px,86vw);background:var(--bg);padding:0 22px calc(26px + var(--sb));display:flex;flex-direction:column;overflow-y:auto}
+#menu .hd{padding:var(--st) 0 0;margin-bottom:10px}#menu .it em{font-style:normal;color:var(--red)}#menu .it{position:relative;display:block;width:fit-content;text-align:start;color:inherit;text-decoration:none;font:200 26px/1.2 Num,Outfit,Hb,sans-serif;min-height:0;padding:14px 2px 12px;margin-bottom:6px}#menu [aria-current=true]{color:var(--red)}#menu p{margin-top:auto;padding-top:26px;color:var(--mute);font-size:15px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:12px;align-items:center;border-bottom:1px solid var(--hair)}.row:last-child{border:0}
-.row .open{text-align:right;padding:15px 0 2px}.row .open span{display:block}.lib .open{padding-bottom:15px}
-.nt{grid-column:1/-1;justify-self:start;text-align:right;min-height:36px;padding:0 0 12px;font-size:15px;color:var(--mute);white-space:pre-line;overflow-wrap:anywhere}.nt.has{color:var(--red)}.ni{grid-column:1/-1;margin-bottom:14px;min-height:0;font-size:17px}
+.row .open{text-align:start;padding:15px 0 2px}.row .open span{display:block}.lib .open{padding-bottom:15px}
+.nt{grid-column:1/-1;justify-self:start;text-align:start;min-height:36px;padding:0 0 12px;font-size:15px;color:var(--mute);white-space:pre-line;overflow-wrap:anywhere}.nt.has{color:var(--red)}.ni{grid-column:1/-1;margin-bottom:14px;min-height:0;font-size:17px}
 .row strong{display:block;font:300 18px/1.3 Num,Outfit,Hb,sans-serif;line-height:1.25;overflow-wrap:anywhere}.row small{font-size:14.5px;color:var(--mute)}
 .off strong{color:var(--mute)}
 /* the switch: a pill that slides over its mark */
-.sw{flex:none;width:46px;height:44px;padding:9px 0;min-height:0}.sw i{display:block;width:46px;height:26px;border-radius:99px;background:#e6e6e6;position:relative;transition:background-color .2s ease-out}
-.sw i::before{content:"";position:absolute;z-index:1;top:2px;right:2px;width:27px;height:22px;border-radius:99px;background:linear-gradient(#fff,#fafafa 45%,#f1f1f1);box-shadow:0 4px 12px #00000026,0 1px 3px #0000001a,inset 0 -4px 8px #0000000f;transition:transform .28s cubic-bezier(.3,1.25,.5,1)}
-.sw i::after{content:"";position:absolute;top:10px;left:9px;width:6px;height:6px;border-radius:50%;border:1.5px solid #0000004d;box-sizing:border-box}
-.sw[aria-checked=true] i{background:#26bf4d}.sw[aria-checked=true] i::before{transform:translateX(-15px)}.sw[aria-checked=true] i::after{left:auto;right:9px;top:9px;width:2px;height:8px;border:0;border-radius:9px;background:#fff}
+.sw{flex:none;width:46px;height:44px;padding:9px 0;min-height:0}.sw i{display:block;width:46px;height:26px;border-radius:99px;background:var(--track);position:relative;transition:background-color .2s ease-out}
+.sw i::before{content:"";position:absolute;z-index:1;top:2px;inset-inline-start:2px;width:27px;height:22px;border-radius:99px;background:linear-gradient(#fff,#fafafa 45%,#f1f1f1);box-shadow:0 4px 12px #00000026,0 1px 3px #0000001a,inset 0 -4px 8px #0000000f;transition:transform .28s cubic-bezier(.3,1.25,.5,1)}
+.sw i::after{content:"";position:absolute;top:10px;inset-inline-end:9px;width:6px;height:6px;border-radius:50%;border:1.5px solid #0000004d;box-sizing:border-box}
+.sw[aria-checked=true] i{background:#26bf4d}.sw[aria-checked=true] i::before{transform:translateX(calc(var(--d)*-15px))}.sw[aria-checked=true] i::after{inset-inline-end:auto;inset-inline-start:9px;top:9px;width:2px;height:8px;border:0;border-radius:9px;background:#fff}
 .warn{border-bottom:1px solid var(--hair);padding:22px 0 8px;color:var(--red)}.warn button{color:var(--red);border-color:var(--red);margin:10px 0 12px}
-.top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 0}
+.top{display:flex;align-items:center;justify-content:space-between;padding:calc(14px + var(--st)) 20px 0}
 .who{text-align:center;padding:26px 18px 10px}.who input{width:100%;text-align:center;font:200 34px/1.2 Num,Outfit,Hb,sans-serif;padding:4px 0 8px}
 section{padding:12px 0 26px}h2{font:300 19px/1.3 Num,Outfit,Hb,sans-serif;margin-bottom:12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px 22px}
@@ -109,33 +122,33 @@ textarea::placeholder,input::placeholder{color:var(--mute);opacity:1}
 .ttl{padding:20px 20px 10px}
 .pick{width:44px;font-size:28px;font-weight:200;letter-spacing:0;line-height:1;justify-self:end;color:var(--ink);padding:0}.pick::after{left:13px;right:13px}.pick[aria-pressed=true]{font-size:19px;font-weight:400}
 /* questions, joining */
-.qz{min-height:100vh;padding:0 22px 28px;display:flex;flex-direction:column}.qz .top{padding:14px 0 0}.qz .top small{font-size:14px;color:var(--mute)}.bar{height:2px;background:var(--hair);margin:12px 0 18px}.bar i{display:block;height:100%;background:var(--ink)}
+.qz{min-height:100vh;padding:0 22px calc(28px + var(--sb));display:flex;flex-direction:column}.qz .top{padding:calc(14px + var(--st)) 0 0}.qz .top small{font-size:14px;color:var(--mute)}.bar{height:2px;background:var(--hair);margin:12px 0 18px}.bar i{display:block;height:100%;background:var(--ink)}
 .qz h1{margin-top:14px;font-size:38px}.bar+.hi,.bar+h1{margin-top:5vh!important}.hi{margin-top:10px;color:var(--mute)}
-.opts{margin:26px 0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.two{flex-flow:row wrap;gap:12px 30px}.opts button{text-align:right;min-height:48px;font-size:17px;letter-spacing:.08em;white-space:normal}.qz>.big{margin-top:auto}.qz>.big+.big{margin-top:6px}
+.opts{margin:26px 0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.two{flex-flow:row wrap;gap:12px 30px}.opts button{text-align:start;min-height:48px;font-size:17px;letter-spacing:.08em;white-space:normal}.qz>.big{margin-top:auto}.qz>.big+.big{margin-top:6px}
 .join{justify-content:center;text-align:center}.join .jw{font:300 clamp(24px,7.4vw,34px)/1.2 Outfit,sans-serif;letter-spacing:.36em;margin-right:-.36em;direction:ltr}.join .js{font-size:15px;letter-spacing:.14em;color:var(--mute);direction:ltr}.join .ln{width:56px;height:1.5px;background:var(--gilt);margin:18px auto 14px}.join h1{margin:9vh 0 0}.join .hi{max-width:32ch;margin-inline:auto}.join>.big{margin-top:5vh}.join>.note{max-width:34ch;margin:18px auto 0}
 .f{display:block;margin-top:30px}.f small{color:var(--mute);font-size:14px;letter-spacing:.05em}.f input,.f select{display:block;width:100%;height:56px;font:200 28px/1.2 Num,Outfit,Hb,sans-serif}.pair{display:grid;grid-template-columns:1fr 1.6fr;gap:22px}
 .inp{width:100%;min-height:54px;padding:12px 0;font-size:19px;display:block;resize:vertical}
 .req{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;border-bottom:1px solid var(--hair);padding:18px 0 8px;margin-bottom:10px}.req strong{font-weight:500}.req div div{display:flex;gap:26px;margin-top:8px}.req button:last-child{color:var(--grey)}
 .pals{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:3px 18px;scrollbar-width:none}.pals button{flex:none;width:80px;padding:8px 4px;font-size:15px;color:var(--mute)}.ini,.all{width:54px;height:54px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;border:1px solid #8d877c}.ini{font:200 24px/1 Num,Outfit,Hb,sans-serif}.all{font-size:15px}.pals [aria-pressed=true]{color:var(--ink);font-weight:400}.pals [aria-pressed=true] :is(.ini,.all){border:2px solid var(--red)}.el1{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.log{border-right:1.5px solid var(--line);padding:4px 14px;margin:0 0 14px 34px;width:fit-content;overflow-wrap:anywhere}.log.mine{margin:0 34px 14px 0;margin-inline-start:auto;border-right:0;border-left:1.5px solid var(--red)}.log small{font-size:13px;color:var(--mute)}
+.log{border-inline-start:1.5px solid var(--line);padding:4px 14px;margin:0 0 14px;margin-inline-end:34px;width:fit-content;overflow-wrap:anywhere}.log.mine{margin-inline:auto 0;border-inline-start:0;border-inline-end:1.5px solid var(--red)}.log small{font-size:13px;color:var(--mute)}
 /* zanzullie */
 .orb{width:52px;height:52px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid var(--gilt)}.orb i{width:26px;height:26px;border-radius:50%;background:var(--gilt)}
-[data-v=chat] .sheet{min-height:calc(100vh - 130px)}
-#talks{display:grid;gap:14px;align-content:start}.cb{max-width:92%;overflow-wrap:anywhere}.cb>p{border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:12px 16px;width:fit-content;white-space:pre-line}.cb:not(.mine){justify-self:start}.cb.mine{justify-self:end}.cb.mine>p{border:1.5px solid var(--ink);border-radius:18px 18px 4px 18px}
+[data-v=chat] .sheet{min-height:calc(100vh - 130px - var(--st))}
+#talks{display:grid;gap:14px;align-content:start}.cb{max-width:92%;overflow-wrap:anywhere}.cb>p{border:1px solid var(--line);border-radius:18px;border-end-end-radius:4px;padding:12px 16px;width:fit-content;white-space:pre-line}.cb:not(.mine){justify-self:start}.cb.mine{justify-self:end}.cb.mine>p{border:1.5px solid var(--ink);border-end-end-radius:18px;border-end-start-radius:4px}
 .idea{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:14px 4px}.idea strong{display:block;font-size:19px;font-weight:400;line-height:1.25}.idea small{font-size:14.5px;color:var(--red);font-weight:400}.idea em{display:block;font-style:normal;color:var(--mute);font-size:15px;line-height:1.35}.idea.in strong{color:var(--mute)}
 .alla{margin:12px 4px 0}.exs{gap:18px 24px}
 .wait p{display:flex;gap:6px;padding:18px}.wait i{width:8px;height:8px;border-radius:50%;background:var(--gilt)}
-.cmp{position:fixed;inset:auto 0 0;max-width:600px;margin:auto;background:#fff;border-top:1px solid var(--hair);padding:10px 18px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;z-index:5}.cmp textarea{padding:12px 0;resize:none;height:50px;line-height:1.4}
-[data-v=chat] #toast,[data-v=join] #toast,[data-v=quiz] #toast{bottom:96px}
-#toast{position:fixed;inset:auto 16px 24px;max-width:460px;margin:auto;background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 10px 30px -8px rgba(0,0,0,.28),0 0 0 1px rgba(22,21,15,.07);padding:4px 18px;display:flex;justify-content:space-between;align-items:center;min-height:50px;z-index:45}#toast button{color:var(--red);border-color:var(--red)}
-#pops{position:fixed;inset:14px 14px auto;max-width:420px;margin:auto;z-index:20;display:grid;gap:10px}#pops>div{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 14px 44px #0003,0 0 0 1px rgba(22,21,15,.07)}#pops strong{font-size:15px;font-weight:500;color:var(--red)}#pops p{white-space:pre-line;font-size:19px;line-height:1.35;margin:2px 0 12px}#pops .her strong::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gilt);margin-inline-end:8px}#pops .her strong{color:var(--ink);letter-spacing:.12em}#pops a,#pops button{margin:0;margin-inline-end:26px}#pops a{color:var(--red)}#pops button:last-child:not(:only-of-type){color:var(--grey)}
-#prog{position:fixed;inset:0 0 auto;height:2px;background:var(--gilt);transform:scaleX(var(--p,0));transform-origin:100% 0;z-index:30;pointer-events:none;opacity:.85}
-@media(min-width:900px){#app:has(.sheet){max-width:1180px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto 1fr;padding-inline:32px;column-gap:40px}#app>.sheet{grid-column:2;grid-row:2/5;min-height:100vh;border-right:1px solid var(--line);padding:36px 40px 60px}#app>:not(.sheet):not(nav){grid-column:1}#app>.hd{grid-column:1/-1;padding:0}.hero{position:sticky;top:66px;height:calc(100vh - 66px);padding:0 28px 60px}.edge{display:none}[data-v=home] #app>.hd{margin:0;background:#fff!important;color:var(--ink)!important}[data-v=home] #app>.hd small{color:var(--mute)!important}.now b{font-size:128px}.go{visibility:hidden}[data-v=home] .tb{margin:0;padding:0}[data-v=home] #app>.sheet{padding-top:14px}#card{align-items:center}#card>form{margin:auto;border-radius:22px}#app:has(>.tb){display:block;max-width:760px}#app:has(>.tb)>.hd{padding:0 20px}#app:has(>.tb)>.sheet{border:0;padding:24px 20px 60px}#app .cmp{max-width:760px}.qz{padding-top:4vh}}
+.cmp{position:fixed;inset:auto 0 0;max-width:600px;margin:auto;background:var(--bg);border-top:1px solid var(--hair);padding:10px 18px calc(14px + var(--sb));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;z-index:5}.cmp textarea{padding:12px 0;resize:none;height:50px;line-height:1.4}
+[data-v=chat] #toast,[data-v=join] #toast,[data-v=quiz] #toast{bottom:calc(96px + var(--sb))}
+#toast{position:fixed;inset:auto 16px calc(24px + var(--sb));max-width:460px;margin:auto;background:var(--bg);color:var(--ink);border-radius:12px;box-shadow:0 10px 30px -8px rgba(0,0,0,.28),0 0 0 1px var(--ring);padding:4px 18px;display:flex;justify-content:space-between;align-items:center;min-height:50px;z-index:45}#toast button{color:var(--red);border-color:var(--red)}
+#pops{position:fixed;inset:calc(14px + var(--st)) 14px auto;max-width:420px;margin:auto;z-index:20;display:grid;gap:10px}#pops>div{background:var(--bg);border-radius:18px;padding:16px 18px;box-shadow:0 14px 44px #0003,0 0 0 1px var(--ring)}#pops strong{font-size:15px;font-weight:500;color:var(--red)}#pops p{white-space:pre-line;font-size:19px;line-height:1.35;margin:2px 0 12px}#pops .her strong::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gilt);margin-inline-end:8px}#pops .her strong{color:var(--ink);letter-spacing:.12em}#pops a,#pops button{margin:0;margin-inline-end:26px}#pops a{color:var(--red)}#pops button:last-child:not(:only-of-type){color:var(--grey)}
+#prog{position:fixed;inset:var(--st) 0 auto;height:2px;background:var(--gilt);transform:scaleX(var(--p,0));transform-origin:var(--s);z-index:30;pointer-events:none;opacity:.85}
+@media(min-width:900px){#app:has(.sheet){max-width:1180px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto 1fr;padding-inline:32px;column-gap:40px}#app>.sheet{grid-column:2;grid-row:2/5;min-height:100vh;border-inline-start:1px solid var(--line);padding:36px 40px 60px}#app>:not(.sheet):not(nav){grid-column:1}#app>.hd{grid-column:1/-1;padding:0}.hero{position:sticky;top:66px;height:calc(100vh - 66px);padding:30px 28px 0}[data-v=home] #app>.hd{margin:0;background:var(--bg)!important;color:var(--ink)!important}[data-v=home] #app>.hd small{color:var(--mute)!important}.now b{font-size:112px}.go{visibility:hidden}[data-v=home] .tb{margin:0;padding:0}[data-v=home] #app>.sheet{padding-top:14px}#card{align-items:center}#card>form{margin:auto;border-radius:22px}#app:has(>.tb){display:block;max-width:760px}#app:has(>.tb)>.hd{padding:0 20px}#app:has(>.tb)>.sheet{border:0;padding:24px 20px 60px}#app .cmp{max-width:760px}.qz{padding-top:4vh}}
 @media(prefers-reduced-motion:no-preference){
 @keyframes page{from{opacity:0}}@keyframes up{from{opacity:0;translate:0 22px}}@keyframes down{from{opacity:0;translate:0 -12px}}@keyframes breathe{50%{scale:1.18}}.orb i{animation:breathe 4.5s ease-in-out infinite}.wait i{animation:breathe2 1.1s ease-in-out infinite}.wait i:nth-child(2){animation-delay:.15s}.wait i:nth-child(3){animation-delay:.3s}@keyframes breathe2{50%{scale:.4;opacity:.4}}.orb:active i{scale:.7}.say{animation:up .6s var(--ease)}@keyframes line{from{transform:scaleX(0)}}
 body{animation:page .7s ease both}
 #app.in .hd>*,.in .top{animation:down .9s var(--ease) .1s both}#app.in .hd>:last-child{animation-delay:.25s}.in .now{animation:up 1s var(--ease) .2s both}.in .tell{animation:up 1s var(--ease) .36s both}#card{animation:page .3s both}#card>form{animation:rise .4s var(--mo) both}@keyframes rise{from{translate:0 100%}}
-@keyframes drift{from{scale:1.08}to{scale:1.15}}.hero>img{translate:0 var(--py,0);animation:drift 18s ease-in-out var(--dr,0s) infinite alternate}.in .hero>img{animation:page 1.2s ease,drift 18s ease-in-out var(--dr,0s) infinite alternate}.in .hero .edge{animation:page 1s .2s both}@keyframes side{from{translate:100% 0}}#menu{animation:page .3s both}#menu>div{animation:side .45s var(--mo) both}#menu .it{animation:up .7s var(--ease) calc(.12s + var(--i)*55ms) both}
+.in .film{animation:page 1.2s ease}@keyframes side{from{translate:calc(var(--d)*100%) 0}}#menu{animation:page .3s both}#menu>div{animation:side .45s var(--mo) both}#menu .it{animation:up .7s var(--ease) calc(.12s + var(--i)*55ms) both}
 #toast{animation:up .7s var(--ease) both}#pops>div{animation:down .9s var(--ease)}.fl{animation:up .9s var(--ease) var(--fd,0ms) both}
 button,a{transition:color .3s ease,opacity .2s,border-color .2s}.inp,.f :is(input,select),.who input,.when input,.new textarea,.cmp textarea,.t,.quick :is(input,select),.tell{transition:background-size .5s var(--mo)}.it1 strong{transition:background-size .6s var(--ease)}
 /* a new screen's lines draw themselves from the middle */
@@ -143,18 +156,18 @@ button,a{transition:color .3s ease,opacity .2s,border-color .2s}.inp,.f :is(inpu
 /* rows unfold by their own height */
 @supports selector(::details-content){.acc{interpolate-size:allow-keywords}.acc::details-content{height:0;opacity:0;overflow-x:visible;overflow-y:clip;transition:height .42s var(--mo),opacity .3s ease,content-visibility .42s allow-discrete}.acc[open]::details-content{height:auto;opacity:1}}
 /* changing pages. Between tabs the page slides sideways whole; into a page and out of it, the old one drifts away and the new one glides in. The header and the tabs hold still. (Hebrew reads the other way, so forward comes from the left.) */
-.vt .hd{view-transition-name:vt-hd}.vt .tb{view-transition-name:vt-tb}.vt #toast{view-transition-name:vt-toast}.vt #menu>div{view-transition-name:vt-menu}.vt .cmp{view-transition-name:vt-cmp}.vt .top{view-transition-name:vt-top}.vt .bar{view-transition-name:vt-bar}
-::view-transition{pointer-events:none}::view-transition-group(vt-hd),::view-transition-group(vt-tb),::view-transition-group(vt-top),::view-transition-group(vt-bar){z-index:5;animation-duration:.4s;animation-timing-function:var(--mo)}::view-transition-group(vt-cmp){z-index:4}::view-transition-group(vt-toast){z-index:7}::view-transition-group(vt-menu){z-index:6}
-.vt.slide::view-transition-old(vt-tb),.vt.page::view-transition-old(vt-bar){display:none}.vt.slide::view-transition-new(vt-tb),.vt.page::view-transition-new(vt-bar){animation:none}::view-transition-old(vt-menu){animation:vtMenu .4s var(--mo) both}@keyframes vtMenu{to{transform:translateX(100%)}}
+.vt .hd{view-transition-name:vt-hd}.vt .tb{view-transition-name:vt-tb}.vt #toast{view-transition-name:vt-toast}.vt #menu>div{view-transition-name:vt-menu}.vt .cmp{view-transition-name:vt-cmp}.vt .top{view-transition-name:vt-top}.vt .bar{view-transition-name:vt-bar}.vt #st{view-transition-name:vt-st}.vt #sb{view-transition-name:vt-sb}
+::view-transition{pointer-events:none}::view-transition-group(vt-hd),::view-transition-group(vt-tb),::view-transition-group(vt-top),::view-transition-group(vt-bar){z-index:5;animation-duration:.4s;animation-timing-function:var(--mo)}::view-transition-group(vt-cmp){z-index:4}::view-transition-group(vt-toast){z-index:7}::view-transition-group(vt-menu){z-index:6}::view-transition-group(vt-st){z-index:9}::view-transition-group(vt-sb){z-index:3}
+.vt.slide::view-transition-old(vt-tb),.vt.page::view-transition-old(vt-bar){display:none}.vt.slide::view-transition-new(vt-tb),.vt.page::view-transition-new(vt-bar){animation:none}::view-transition-old(vt-menu){animation:vtMenu .4s var(--mo) both}@keyframes vtMenu{to{transform:translateX(calc(var(--d)*100%))}}
 .vt.slide::view-transition-old(root),.vt.slide::view-transition-new(root){mix-blend-mode:normal;opacity:1;animation:.46s cubic-bezier(.32,.72,.18,1) both}
 .vt.slide.fwd::view-transition-old(root){animation-name:vtR}.vt.slide.fwd::view-transition-new(root){animation-name:vtFromL}.vt.slide.bak::view-transition-old(root){animation-name:vtL}.vt.slide.bak::view-transition-new(root){animation-name:vtFromR}
-@keyframes vtR{to{transform:translateX(100%)}}@keyframes vtL{to{transform:translateX(-100%)}}@keyframes vtFromL{from{transform:translateX(-100%)}}@keyframes vtFromR{from{transform:translateX(100%)}}
+@keyframes vtR{to{transform:translateX(calc(var(--d)*100%))}}@keyframes vtL{to{transform:translateX(calc(var(--d)*-100%))}}@keyframes vtFromL{from{transform:translateX(calc(var(--d)*-100%))}}@keyframes vtFromR{from{transform:translateX(calc(var(--d)*100%))}}
 .vt.page::view-transition-old(root){animation:vtOut .34s cubic-bezier(.4,0,1,1) both}.vt.page::view-transition-new(root){animation:vtIn .56s var(--mo) .06s both}.vt.page.bak::view-transition-old(root){animation-name:vtOutB}.vt.page.bak::view-transition-new(root){animation-name:vtInB}
-@keyframes vtOut{to{opacity:0;transform:translateX(7%) scale(.985)}}@keyframes vtIn{from{opacity:0;transform:translateX(-9%)}}@keyframes vtOutB{to{opacity:0;transform:translateX(-7%) scale(.985)}}@keyframes vtInB{from{opacity:0;transform:translateX(9%)}}
+@keyframes vtOut{to{opacity:0;transform:translateX(calc(var(--d)*7%)) scale(.985)}}@keyframes vtIn{from{opacity:0;transform:translateX(calc(var(--d)*-9%))}}@keyframes vtOutB{to{opacity:0;transform:translateX(calc(var(--d)*-7%)) scale(.985)}}@keyframes vtInB{from{opacity:0;transform:translateX(calc(var(--d)*9%))}}
 }
 /* The opening: a ping lands, the name is written, and it all flies to its place on the page. */
 #intro{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;overflow:hidden;cursor:pointer}
-#intro .bg{position:absolute;inset:0;background:#fff}
+#intro .bg{position:absolute;inset:0;background:var(--bg)}
 #intro .ch{width:14px;height:14px;position:relative}
 #intro .dot,#intro .ring{position:absolute;inset:calc(50% - 7px) auto auto calc(50% - 7px);width:14px;height:14px;border-radius:50%}
 #intro .dot{background:var(--gilt);animation:fall .5s cubic-bezier(.5,0,.8,.6) both,land .5s var(--ease) .5s}#intro .ring{border:1px solid var(--gilt);animation:ring 1.1s var(--ease) .48s both}
@@ -164,27 +177,37 @@ button,a{transition:color .3s ease,opacity .2s,border-color .2s}.inp,.f :is(inpu
 .hold body{overflow:hidden}.hold #app .hd .wm b,.hold #app .hd .wm small,.hold .jw,.hold .js{visibility:hidden;animation:none!important}
 @keyframes fall{from{transform:translateY(-62vh)}}@keyframes land{30%{transform:scale(1.7,.6)}60%{transform:scale(.85,1.2)}}@keyframes ring{from{transform:scale(.4);opacity:0}15%{opacity:1}to{transform:scale(22);opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* left to right */
+[dir=ltr] .ar svg{scale:-1 1}[dir=ltr] .tb{gap:19px}[dir=ltr] .tb button{font-size:14px;letter-spacing:0;padding:0 2px}[dir=ltr] .hd .wm{margin:0 0 0 auto}[dir=ltr] .hd .wm small{margin-left:0}[dir=ltr] .big{letter-spacing:.14em}[dir=ltr] .hd h1{letter-spacing:.14em}
+.srow{display:flex;align-items:center;justify-content:space-between;min-height:62px;font:300 18px/1.3 Num,Outfit,Hb,sans-serif}.srow:first-child{border-bottom:1px solid var(--hair)}.srow .sw{flex:none}
+.langs{padding-bottom:20px;border-bottom:1px solid var(--hair);margin-top:-8px}.langs button{letter-spacing:.04em!important}.langs.mid{justify-content:center;border:0;margin-top:20px;padding:0}
 </style></head><body>
-<div id="prog"></div>
+<div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
 <div id="toast" role="status" hidden></div>
+<script src="words.js"></script>
 <script src="web.js"></script>
 <script src="brain.js"></script>
+<script src="crowd.js"></script>
 <script src="library.js"></script>
 <script>
 {
 const N=window.Native,$=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const DAYS=['א','ב','ג','ד','ה','ו','ש'],ALL=[0,1,2,3,4,5,6];
+// Words that follow the language: each list is made again when it changes.
+const LIVE=[],live=f=>{LIVE.push(f);f()};
+let DAYS,DAYN;live(()=>{DAYS=[$t('א'),$t('ב'),$t('ג'),$t('ד'),$t('ה'),$t('ו'),$t('ש')];DAYN=[$t('א׳'),$t('ב׳'),$t('ג׳'),$t('ד׳'),$t('ה׳'),$t('ו׳'),$t('ש׳')]});const ALL=[0,1,2,3,4,5,6];
+const dm=d=>LANG=='he'?d.getDate()+'.'+(d.getMonth()+1):d.toLocaleDateString(LANG=='en'?'en-GB':LANG,{day:'numeric',month:'short'});
 const RED='#6e1f2a';
 const hhmm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,0)+':'+String(m%60).padStart(2,0)};
-const make=(t,a)=>({id:t.id,cat:t.cat,name:t.name,color:RED,on:true,days:t.days.slice(),msgs:t.msgs.slice(),times:[...new Set(t.times(+a.wake,+a.sleep,+a.much).map(hhmm))].sort()});
+const make=(t,a)=>({id:t.id,cat:t.cat,name:$t(t.name),color:RED,on:true,days:t.days.slice(),msgs:t.msgs.map(m=>$t(m)),times:[...new Set(t.times(+a.wake,+a.sleep,+a.much).map(hhmm))].sort()});
 const BASE={wake:'465',sleep:'1410',much:'2',life:[],forget:['water','move','sleep'],people:['g','f'],mood:['love','fun']};
 let S;try{S=JSON.parse(N?N.load():localStorage.dnf)}catch(e){}
 if(!S||!S.items)S={v:1,items:[],quiz:null};
+const ROOT=document.documentElement;if(S.lang&&LANGS[S.lang])setLang(S.lang);ROOT.lang=LANG;ROOT.dir=LANG=='he'?'rtl':'ltr';ROOT.toggleAttribute('data-night',!!S.night);Crowd.theme(!!S.night);LIVE.forEach(f=>f());
 S.items=S.items.filter(x=>!x.date||x.date>=ymd(plusDays(new Date,-1)));for(const x of S.items)x.color=RED;
 // zanzullie keeps the hours of the quiz, and her own dice.
-function wakeHer(){const q=S.quiz||BASE,old=JSON.stringify(S.zan);S.zan={on:true,much:+q.much||2,seed:Math.floor(Math.random()*1e5),...S.zan,wake:+q.wake,sleep:+q.sleep,lines:ZAN};return old!=JSON.stringify(S.zan)}
+function wakeHer(){const q=S.quiz||BASE,old=JSON.stringify(S.zan);S.zan={on:true,much:+q.much||2,seed:Math.floor(Math.random()*1e5),...S.zan,wake:+q.wake,sleep:+q.sleep,lines:ZAN.map(l=>[l[0],l[1],$t(l[2]),...l.slice(3)])};return old!=JSON.stringify(S.zan)}
 const save=keep=>{if(!keep)S.at=Date.now();const j=JSON.stringify(S);try{N?N.save(j):localStorage.dnf=j}catch(e){}};
 const picks=a=>QUIZ.filter(q=>q.multi).flatMap(q=>q.o.filter(o=>(a[q.k]||[]).includes(o[0])).flatMap(o=>o[2]));
 // Own reminders and edited texts survive a second run of the quiz.
@@ -192,7 +215,7 @@ function apply(a){const ids=picks(a),old=S.items,own=old.filter(x=>!LIB.some(t=>
  S.items=[...own,...LIB.filter(t=>ids.includes(t.id)).map(t=>{const n=make(t,a),o=old.find(x=>x.id==t.id);return o?{...n,name:o.name,note:o.note,cat:o.cat,msgs:o.msgs}:n})];S.quiz=a;wakeHer();save()}
 if(S.quiz&&wakeHer())save(true);
 let shown='',tm;
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,MO='cubic-bezier(.22,1,.36,1)',ROOT=document.documentElement;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,MO='cubic-bezier(.22,1,.36,1)';
 // New markup in place of the old: a choice that changed is first put back as it was, so its line can draw in or out.
 function swap(el,html){const id=b=>JSON.stringify(b.dataset),was=new Map([...el.querySelectorAll('[aria-pressed]')].map(b=>[id(b),b.getAttribute('aria-pressed')]));el.innerHTML=html;const ch=[];if(calm)return;
  for(const b of el.querySelectorAll('[aria-pressed]')){const w=was.get(id(b)),n=b.getAttribute('aria-pressed');if(w&&w!=n){b.setAttribute('aria-pressed',w);ch.push([b,n])}}
@@ -200,8 +223,8 @@ function swap(el,html){const id=b=>JSON.stringify(b.dataset),was=new Map([...el.
 // Changing pages: kind is 'slide' (between tabs) or 'page' (into one and out), dir 1 or -1. Without View Transitions the page simply changes.
 let turns=0,pend=false,slid=false;
 function turn(kind,dir,change){if(!dir||calm||!document.startViewTransition||document.hidden||ROOT.classList.contains('hold'))return change();
- const me=++turns;ROOT.classList.remove('slide','page','fwd','bak');ROOT.classList.add('vt',kind,dir>0?'fwd':'bak');pend=true;
- const t=document.startViewTransition(()=>{pend=false;slid=true;try{change()}finally{slid=false}});t.ready.catch(()=>{});t.finished.catch(()=>{}).then(()=>{if(me==turns)ROOT.classList.remove('vt','slide','page','fwd','bak')})}
+ const me=++turns;ROOT.classList.remove('slide','page','fade','fwd','bak');ROOT.classList.add('vt',kind,dir>0?'fwd':'bak');pend=true;
+ const t=document.startViewTransition(()=>{pend=false;slid=true;try{change()}finally{slid=false}});t.ready.catch(()=>{});t.finished.catch(()=>{}).then(()=>{if(me==turns)ROOT.classList.remove('vt','slide','page','fade','fwd','bak')})}
 // The line under the tabs travels from the last one to this one, and the line of steps grows on from where it was.
 let lineAt=null,stepAt='';
 function tabLine(){const s=$('.bar i');if(s){const w=s.style.width;if(stepAt&&stepAt!=w&&!calm)s.animate([{width:stepAt},{width:w}],{duration:600,easing:MO});stepAt=w}else stepAt='';
@@ -210,18 +233,25 @@ function tabLine(){const s=$('.bar i');if(s){const w=s.style.width;if(stepAt&&st
  if(p&&!calm&&p.x!=x)l.animate([{width:p.w+'px',transform:`translateX(${p.x}px)`},{width:w+'px',transform:`translateX(${x}px)`}],{duration:450,easing:MO})}
 addEventListener('resize',tabLine);if(document.fonts)document.fonts.ready.then(tabLine);
 // A sheet or the menu goes out the way it came in.
-function leave(el,to){if(calm)return el.remove();el.dataset.out='';const o={duration:300,easing:'cubic-bezier(.4,0,.8,.4)',fill:'forwards'};el.firstElementChild.animate([{},{translate:to}],o);el.animate([{},{opacity:0}],o).finished.then(()=>el.remove(),()=>el.remove())}
+const SIDE=()=>ROOT.dir=='ltr'?'-100% 0':'100% 0';
+function leave(el,to){if(calm){el.remove();return past()}el.dataset.out='';past();const o={duration:300,easing:'cubic-bezier(.4,0,.8,.4)',fill:'forwards'};el.firstElementChild.animate([{},{translate:to}],o);el.animate([{},{opacity:0}],o).finished.then(()=>el.remove(),()=>el.remove())}
 // A soft press, by size: big things move less, and all return calmly.
 if(!calm&&app.animate){let held=null;const rel=()=>{const e=held;held=null;if(!e)return;const a=e.moP;e.animate([{scale:getComputedStyle(e).scale=='none'?'1':getComputedStyle(e).scale},{scale:'1'}],{duration:320,easing:MO});a.cancel()};
  addEventListener('pointerdown',e=>{const b=e.button===0&&e.target.closest('button,a,.acc summary');if(!b||b.matches('.sw,.tb button'))return;const w=b.getBoundingClientRect().width;b.moP=b.animate([{scale:'1'},{scale:w>300?'.985':w>120?'.97':'.93'}],{duration:140,easing:'ease-out',fill:'forwards'});held=b},{passive:true,capture:true});
  for(const t of['pointerup','pointercancel'])addEventListener(t,rel,{passive:true,capture:true});addEventListener('scroll',()=>{if(held)rel()},{passive:true,capture:true})}
 // A new screen rises piece by piece, and what is below rises as it is reached. One that slid in is already in place, and a redraw stays still.
-const past=()=>document.body.classList.toggle('past',view!='home'||scrollY>innerHeight-110);
+// Where the picture ends: the header, the strip behind the clock and the buttons at the bottom each change as it passes them.
+const css=k=>parseFloat(ROOT.style.getPropertyValue(k))||0;let barNow='';
+function past(){const b=document.body.classList,pic=view=='home'&&innerWidth<900;b.toggle('past',view!='home'||scrollY>innerHeight-110-css('--st'));b.toggle('low',!pic||scrollY>css('--sb')/2);
+ const over=pic&&!ROOT.classList.contains('hold')&&!$('#menu:not([data-out])'),top=over&&!b.contains('past')&&!S.night,low=!S.night,k=top+'|'+low;if(N&&N.icons&&k!=barNow){barNow=k;N.icons(top,low)}
+ const m=$('meta[name=theme-color]');if(m){const v=over&&!b.contains('past')?S.night?'#413b33':'#a19182':S.night?'#45141b':RED;if(m.content!=v)m.content=v}}
+// The app draws behind the phone's bars and says how tall they are; a browser says so itself.
+window.bars=(t,b)=>{ROOT.style.setProperty('--st',t+'px');ROOT.style.setProperty('--sb',b+'px');past()};
 let io;const FL='.it1,.acc,.f,.row,.sheet>.warn,.cal,.sheet>.big,section>*,.opts button,.qz>h1,.qz>.hi,.qz>.big,.m,.stack>*,.sheet>.tabs,.cat,.req';
-function draw(v,html,k=''){const ch=shown!=v+k,still=slid;shown=v+k;if(ch)app.innerHTML=html;else swap(app,html);document.body.dataset.v=v;past();tabLine();if(io)io.disconnect();clearTimeout(tm);app.classList.toggle('in',ch&&!still);if(!ch)return;
+function draw(v,html,k=''){const ch=shown!=v+k,still=slid;shown=v+k;if(ch)app.innerHTML=html;else if(v=='home'){const t=document.createElement('div');t.innerHTML=html;swap($('.sheet'),t.querySelector('.sheet').innerHTML);for(const q of['#nx','.hd'])app.querySelector(q).innerHTML=t.querySelector(q).innerHTML}else swap(app,html);if(v=='home'&&!film.isConnected){$('.film').append(film);$('.hero').append(Crowd.el);Crowd.fit();roll()}document.body.dataset.v=v;past();tabLine();if(io)io.disconnect();clearTimeout(tm);app.classList.toggle('in',ch&&!still);if(!ch)return;
  tm=setTimeout(()=>app.classList.remove('in'),2400);let first=still;
  io=new IntersectionObserver(es=>{let n=0;for(const e of es)if(e.isIntersecting){io.unobserve(e.target);if(first)continue;e.target.style.setProperty('--fd',Math.min(n++,5)*90+'ms');e.target.classList.add('fl')}first=false});app.querySelectorAll(FL).forEach(e=>io.observe(e))}
-addEventListener('scroll',()=>{const d=document.documentElement;d.classList.toggle('scrolled',scrollY>6);past();const im=$('.hero>img');if(im)im.style.setProperty('--py',Math.min(24,Math.max(0,scrollY*.12)).toFixed(1)+'px');$('#prog').style.setProperty('--p',scrollY/Math.max(1,d.scrollHeight-innerHeight))},{passive:true});
+addEventListener('scroll',()=>{const d=document.documentElement;d.classList.toggle('scrolled',scrollY>6);past();roll();$('#prog').style.setProperty('--p',scrollY/Math.max(1,d.scrollHeight-innerHeight))},{passive:true});
 let view='home',filter='all',qi=0,ans;
 let cur=null,timer;
 function toast(t,label,fn){const el=$('#toast');clearTimeout(timer);el.textContent='';const s=document.createElement('span');s.textContent=t;el.append(s);
@@ -234,219 +264,233 @@ function next(list=S.items){const now=new Date;let best=null;
   const[h,m]=t.split(':'),x=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d,h,m);
   if(x>now&&onDay(r,x)){if(!best||x<best.x)best={x,r,d};break}}
  return best}
-function until(n){const m=Math.max(1,Math.ceil((n.x-Date.now())/6e4));if(n.d>6)return`ב־${n.x.getDate()}.${n.x.getMonth()+1}`;if(n.d>1)return'ביום '+DAYS[n.x.getDay()]+'׳';if(m<60)return m==1?'ממש עוד רגע':`בעוד ${m} דקות`;
- if(n.d==1&&m>360)return'מחר';const h=Math.floor(m/60),k=m%60;return'בעוד '+(h==1?'שעה':h==2?'שעתיים':h+' שעות')+(k?` ו־${k} דק׳`:'')}
-const dateName=s=>{const d=new Date(s+'T12:00'),k=Math.round((d-new Date(ymd(new Date)+'T12:00'))/864e5);return k==0?'היום':k==1?'מחר':k<0?'עבר':`${DAYS[d.getDay()]}׳ ${d.getDate()}.${d.getMonth()+1}`};
-const sum=r=>{const n=r.times.length,d=r.days.length;return(!n?'אין שעות עדיין':n==1?r.times[0]:n==2?'פעמיים ביום':n+' פעמים ביום')+' · '+(r.date?dateName(r.date):d==7?'כל יום':!d?'אין ימים':r.days.slice().sort().map(i=>DAYS[i]+'׳').join(' '))};
+function until(n){const m=Math.max(1,Math.ceil((n.x-Date.now())/6e4));if(n.d>6)return $t('ב־{0}',dm(n.x));if(n.d>1)return $t('ביום {0}',DAYN[n.x.getDay()]);if(m<60)return m==1?$t('ממש עוד רגע'):$t('בעוד {0} דקות',m);
+ if(n.d==1&&m>360)return $t('מחר');const h=Math.floor(m/60),k=m%60;const H=h==1?$t('בעוד שעה'):h==2?$t('בעוד שעתיים'):$t('בעוד {0} שעות',h);return k?$t('{0} ו־{1} דק׳',H,k):H}
+const dateName=s=>{const d=new Date(s+'T12:00'),k=Math.round((d-new Date(ymd(new Date)+'T12:00'))/864e5);return k==0?$t('היום'):k==1?$t('מחר'):k<0?$t('עבר'):`${DAYN[d.getDay()]} ${dm(d)}`};
+const sum=r=>{const n=r.times.length,d=r.days.length;return(!n?$t('אין שעות עדיין'):n==1?r.times[0]:n==2?$t('פעמיים ביום'):$t('{0} פעמים ביום',n))+' · '+(r.date?dateName(r.date):d==7?$t('כל יום'):!d?$t('אין ימים'):r.days.slice().sort().map(i=>DAYN[i]).join(' '))};
 const LEFT='<svg viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 1 1 9l8 8"/></svg>';
-const brief=r=>!r.on?'כבויה':r.date?dateName(r.date):r.times.length==1?r.times[0]:r.times.length?r.times.length+' ביום':'בלי שעה';
-const row=r=>`<div class="it1 ${r.on?'':'off'}"><button class="open" data-id="${esc(r.id)}"><strong>${esc(r.name||'בלי שם')}</strong></button><span class="pill">${brief(r)}</span><button class="snd" data-snd="${esc(r.id)}" aria-label="לשלוח את ${esc(r.name)} לחבר">שליחה</button><button class="ar" data-id="${esc(r.id)}" tabindex="-1" aria-hidden="true">${LEFT}</button></div>`;
+const brief=r=>!r.on?$t('כבויה'):r.date?dateName(r.date):r.times.length==1?r.times[0]:r.times.length?$t('{0} ביום',r.times.length):$t('בלי שעה');
+const row=r=>`<div class="it1 ${r.on?'':'off'}"><button class="open" data-id="${esc(r.id)}"><strong>${esc(r.name||$t('בלי שם'))}</strong></button><span class="pill">${brief(r)}</span><button class="snd" data-snd="${esc(r.id)}" aria-label="${$t('לשלוח את {0} לחבר',esc(r.name))}">${$t('שליחה')}</button><button class="ar" data-id="${esc(r.id)}" tabindex="-1" aria-hidden="true">${LEFT}</button></div>`;
 const soc=()=>{try{return JSON.parse(N?N.social():localStorage.soc||'{}')}catch(e){return{}}};
 const nav=()=>'';
 const BURGER='<svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 1h24M0 8h24M0 15h24"/></svg>',CHEV='<svg viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 1 1 9l8 8"/></svg>',ARROW='<svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M26 7H1M7 1L1 7l6 6"/></svg>';
 // The header: the menu everywhere, the name at home, and elsewhere the page's title with the way back.
-const hd=(title,extra='')=>`<header class="hd"><button class="mn" id="menub" aria-label="תפריט">${BURGER}${soc().unread?'<em></em>':''}</button>${title?`<h1>${title}</h1>${extra}<button class="bk" id="back" aria-label="חזרה">${CHEV}</button>`:`<div class="wm"><b>ZANZULLIE</b><small>do note forget</small></div><button class="pf" id="me" aria-label="הפרופיל שלי"><svg viewBox="0 0 23 25" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="11.5" cy="7" r="5.6"/><path d="M1 24c0-6 4.4-9 10.500-9s10.500 3 10.500 9"/></svg></button>`}</header>`;
+const hd=(title,extra='')=>`<header class="hd"><button class="mn" id="menub" aria-label="${$t('תפריט')}">${BURGER}${soc().unread?'<em></em>':''}</button>${title?`<h1>${title}</h1>${extra}<button class="bk" id="back" aria-label="${$t('חזרה')}">${CHEV}</button>`:`<div class="wm"><b>ZANZULLIE</b><small>do note forget</small></div><button class="pf" id="me" aria-label="${$t('הגדרות')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M9.7 3.7L10.1 1.2L13.9 1.2L14.3 3.7L16.2 4.5L18.4 3.0L21.0 5.6L19.5 7.8L20.3 9.7L22.8 10.1L22.8 13.9L20.3 14.3L19.5 16.2L21.0 18.4L18.4 21.0L16.2 19.5L14.3 20.3L13.9 22.8L10.1 22.8L9.7 20.3L7.8 19.5L5.6 21.0L3.0 18.4L4.5 16.2L3.7 14.3L1.2 13.9L1.2 10.1L3.7 9.7L4.5 7.8L3.0 5.6L5.6 3.0L7.8 4.5Z"/><circle cx="12" cy="12" r="3.6"/></svg></button>`}</header>`;
 // The app's pages, as tabs under the header.
-const TABS=[['home','התראות'],['chat','צ׳אט'],['friends','חברים'],['lib','מאגר'],['me','פרופיל']];
-const tabs=()=>`<nav class="tb" aria-label="דפי האפליקציה">${TABS.map(([k,t])=>`<button data-go="${k}" aria-current="${view==k}">${t}${k=='friends'&&soc().unread?`<em>${soc().unread}</em>`:''}</button>`).join('')}<i class="tl"></i></nav>`;
+let TABS;live(()=>TABS=[['home',$t('התראות')],['chat',$t('צ׳אט')],['friends',$t('חברים')],['lib',$t('מאגר')],['me',$t('הגדרות')]]);
+const tabs=()=>`<nav class="tb" aria-label="${$t('דפי האפליקציה')}">${TABS.map(([k,t])=>`<button data-go="${k}" aria-current="${view==k}">${t}${k=='friends'&&soc().unread?`<em>${soc().unread}</em>`:''}</button>`).join('')}<i class="tl"></i></nav>`;
 // Where the list was left, to come back to it. The tab goes to the list itself, under the picture.
-let homeY=0;const leaving=()=>{if(view=='home')homeY=scrollY},toList=()=>scrollTo(0,innerWidth<900?Math.max(0,$('.sheet').offsetTop-65):0);
+let homeY=0;const leaving=()=>{if(view=='home')homeY=scrollY},toList=()=>scrollTo(0,innerWidth<900?Math.max(0,$('.sheet').offsetTop-$('.hd').offsetHeight+1):0);
 const goTo=(k,first)=>{leaving();const at=x=>TABS.findIndex(t=>t[0]==x),a=at(view),b=at(k),same=view==k;turn(a>=0&&b>=0?'slide':'page',same?0:a<0?(b<0?1:-1):b<0?1:Math.sign(b-a),()=>{if(first)first();({home,chat,friends,lib,quiz:startQuiz,me})[k]();if(k=='home')toList();else scrollTo(0,k=='chat'?9e9:0)})};
 const back=()=>{const y=homeY,a=TABS.findIndex(t=>t[0]==view);turn(a>0?'slide':'page',-1,()=>{home();y<0?toList():scrollTo(0,y)})};
 // A row that opens in place. Which ones are open survives a redraw.
 const DOWN='<svg viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg>',opened=new Set;
 const acc=(k,title,pill,body)=>`<details class="acc" data-acc="${k}" ${opened.has(k)?'open':''}><summary><span>${title}</span>${pill!==''?`<i class="pill" style="font-style:normal">${pill}</i>`:''}${DOWN}</summary><div>${body}</div></details>`;
-const ITEMS=[['home','ההתראות שלי'],['chat','לדבר עם zanzullie'],['friends','חברים'],['lib','מאגר ההתראות'],['quiz','השאלון'],['me','הפרופיל וההגדרות']];
-function menu(){const m=document.createElement('div');m.id='menu';m.setAttribute('role','dialog');m.setAttribute('aria-label','תפריט');m.innerHTML=`<div><div class="hd"><button class="mn" data-x aria-label="סגירה"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1l16 16M17 1L1 17"/></svg></button></div>${ITEMS.map(([k,t],i)=>`<button class="it" style="--i:${i}" data-go="${k}" aria-current="${view==k}">${t}${k=='friends'&&soc().unread?` <em>${soc().unread}</em>`:''}</button>`).join('')}${offer()?`<a class="it" style="--i:6" href="download.html">להוריד את האפליקציה</a>`:''}<p>${S.user&&S.user.name?esc(S.user.name)+', ':''}do note forget.</p></div>`;
- m.onclick=e=>{const b=e.target.closest('button');if(e.target!=m&&!b)return;if(b&&b.dataset.go&&b.dataset.go!=view)goTo(b.dataset.go,()=>m.remove());else leave(m,'100% 0')};document.body.append(m);m.querySelector('button').focus()}
+let ITEMS;live(()=>ITEMS=[['home',$t('ההתראות שלי')],['chat',$t('לדבר עם zanzullie')],['friends',$t('חברים')],['lib',$t('מאגר ההתראות')],['quiz',$t('השאלון')],['me',$t('הגדרות')]]);
+function menu(){const m=document.createElement('div');m.id='menu';m.setAttribute('role','dialog');m.setAttribute('aria-label',$t('תפריט'));m.innerHTML=`<div><div class="hd"><button class="mn" data-x aria-label="${$t('סגירה')}"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1l16 16M17 1L1 17"/></svg></button></div>${ITEMS.map(([k,t],i)=>`<button class="it" style="--i:${i}" data-go="${k}" aria-current="${view==k}">${t}${k=='friends'&&soc().unread?` <em>${soc().unread}</em>`:''}</button>`).join('')}${offer()?`<a class="it" style="--i:6" href="download.html">${$t('להוריד את האפליקציה')}</a>`:''}<p>${S.user&&S.user.name?esc(S.user.name)+', ':''}do note forget.</p></div>`;
+ m.onclick=e=>{const b=e.target.closest('button');if(e.target!=m&&!b)return;if(b&&b.dataset.go&&b.dataset.go!=view)goTo(b.dataset.go,()=>m.remove());else leave(m,SIDE())};document.body.append(m);past();m.querySelector('button').focus()}
 const ini=n=>`<span class="ini">${esc([...(n||'?')][0])}</span>`;
-const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);if(m<1)return'עכשיו';if(m<60)return`לפני ${m} דק׳`;const d=new Date(t);return(m<1440?'':d.getDate()+'.'+(d.getMonth()+1)+' ')+String(d.getHours()).padStart(2,0)+':'+String(d.getMinutes()).padStart(2,0)};
+const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);if(m<1)return $t('עכשיו');if(m<60)return $t('לפני {0} דק׳',m);const d=new Date(t);return(m<1440?'':dm(d)+' ')+String(d.getHours()).padStart(2,0)+':'+String(d.getMinutes()).padStart(2,0)};
 const code=d=>'dnf-'+d.topic+d.key;
-const READY=['לשתות מים. עכשיו.','חשבתי עליך, זהו.','מה קורה איתך?','תזכורת: יש לך חברים מעולים.','להתקשר אליי כשאפשר','לא לשכוח להביא את מה ששכחת','לילה טוב, ולכבות את המסך','איפה הממים?'];
+let READY;live(()=>READY=[$t('לשתות מים. עכשיו.'),$t('חשבתי עליך, זהו.'),$t('מה קורה איתך?'),$t('תזכורת: יש לך חברים מעולים.'),$t('להתקשר אליי כשאפשר'),$t('לא לשכוח להביא את מה ששכחת'),$t('לילה טוב, ולכבות את המסך'),$t('איפה הממים?')]);
 let to='',busy=false;
 // Sending now or at a chosen time: `when` is '' or a local date and time.
 let when='';const pad=n=>String(n).padStart(2,0),loc=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-const day=t=>{const d=new Date(t),n=new Date,k=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);return(k==0?'היום':k==1?'מחר':`${DAYS[d.getDay()]}׳ ${d.getDate()}.${d.getMonth()+1}`)+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
-const whenBox=()=>`<div class="when"><button data-wn="0" aria-pressed="${!when}">עכשיו</button><button data-wn="1" aria-pressed="${!!when}">לתזמן</button>${when?`<input type="datetime-local" id="at" value="${when}" min="${loc(new Date)}" aria-label="מתי לשלוח">`:''}</div>`;
-const whenAt=()=>{if(!when)return 0;const t=new Date(when).getTime();if(!(t>Date.now()+3e4)){toast('צריך לבחור שעה שעוד לא עברה');return-1}return t};
-const planned=(l,to)=>l.length?`<section><h2>מתוזמנות</h2>${l.map(x=>`<div class="pl"><div><small>${x.who?'ל'+esc(x.who)+' · ':''}${x.at>Date.now()?day(x.at):'הגיע הזמן לשלוח'}</small><p>${esc(x.text)}</p>${x.at<=Date.now()?`<a href="${wa.h(x.text)}" target="_blank" rel="noopener">לשלוח בוואטסאפ</a>`:''}</div><button data-un="${esc(x.id)}" data-ut="${esc(x.topic||'')}" aria-label="ביטול">×</button></div>`).join('')}</section>`:'';
-function wa(){const t=wa.t||READY[0];draw('friends',`${hd('חברים')}${tabs()}<div class="sheet"><section><textarea id="wmsg" class="inp" rows="3" maxlength="240" aria-label="ההודעה">${esc(t)}</textarea>${whenBox()}${when?'<button class="big" style="margin:12px 0 10px" id="wplan">לתזמן</button>':`<a class="big" style="margin:12px 0 10px" id="wgo" target="_blank" rel="noopener" href="${wa.h(t)}">לשלוח בוואטסאפ</a>`}<button class="big alt" id="wcopy">להעתיק</button></section>
- ${planned((S.sends||[]).slice().sort((a,b)=>a.at-b.at))}<section><h2>רעיונות</h2><div class="chips cats">${READY.map((x,i)=>`<button data-w="${i}">${x}</button>`).join('')}</div></section><p class="note" style="margin-top:12px">כשמגיע הזמן של הודעה מתוזמנת קופצת כאן תזכורת עם כפתור לוואטסאפ, אם האתר פתוח. היא נכנסת גם לקובץ היומן.</p><p class="note">התראה שקופצת אצל חבר ישר מכאן עובדת באפליקציית האנדרואיד.</p></div>${nav()}`,'wa')}
+const day=t=>{const d=new Date(t),n=new Date,k=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);return(k==0?$t('היום'):k==1?$t('מחר'):`${DAYN[d.getDay()]} ${dm(d)}`)+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const whenBox=()=>`<div class="when"><button data-wn="0" aria-pressed="${!when}">${$t('עכשיו')}</button><button data-wn="1" aria-pressed="${!!when}">${$t('לתזמן')}</button>${when?`<input type="datetime-local" id="at" value="${when}" min="${loc(new Date)}" aria-label="${$t('מתי לשלוח')}">`:''}</div>`;
+const whenAt=()=>{if(!when)return 0;const t=new Date(when).getTime();if(!(t>Date.now()+3e4)){toast($t('צריך לבחור שעה שעוד לא עברה'));return-1}return t};
+const planned=(l,to)=>l.length?`<section><h2>${$t('מתוזמנות')}</h2>${l.map(x=>`<div class="pl"><div><small>${x.who?$t('ל{0}',esc(x.who))+' · ':''}${x.at>Date.now()?day(x.at):$t('הגיע הזמן לשלוח')}</small><p>${esc(x.text)}</p>${x.at<=Date.now()?`<a href="${wa.h(x.text)}" target="_blank" rel="noopener">${$t('לשלוח בוואטסאפ')}</a>`:''}</div><button data-un="${esc(x.id)}" data-ut="${esc(x.topic||'')}" aria-label="${$t('ביטול')}">×</button></div>`).join('')}</section>`:'';
+function wa(){const t=wa.t||READY[0];draw('friends',`${hd($t('חברים'))}${tabs()}<div class="sheet"><section><textarea id="wmsg" class="inp" rows="3" maxlength="240" aria-label="${$t('ההודעה')}">${esc(t)}</textarea>${whenBox()}${when?`<button class="big" style="margin:12px 0 10px" id="wplan">${$t('לתזמן')}</button>`:`<a class="big" style="margin:12px 0 10px" id="wgo" target="_blank" rel="noopener" href="${wa.h(t)}">${$t('לשלוח בוואטסאפ')}</a>`}<button class="big alt" id="wcopy">${$t('להעתיק')}</button></section>
+ ${planned((S.sends||[]).slice().sort((a,b)=>a.at-b.at))}<section><h2>${$t('רעיונות')}</h2><div class="chips cats">${READY.map((x,i)=>`<button data-w="${i}">${x}</button>`).join('')}</div></section><p class="note" style="margin-top:12px">${$t('כשמגיע הזמן של הודעה מתוזמנת קופצת כאן תזכורת עם כפתור לוואטסאפ, אם האתר פתוח. היא נכנסת גם לקובץ היומן.')}</p><p class="note">${$t('התראה שקופצת אצל חבר ישר מכאן עובדת באפליקציית האנדרואיד.')}</p></div>${nav()}`,'wa')}
 wa.h=t=>'https://wa.me/?text='+encodeURIComponent('zanzullie: '+t);
 function friends(){cur=null;view='friends';if(N&&N.inClaude)return wa();let d=soc();if(!d.name&&S.user&&S.user.name&&N){N.socialName(S.user.name);d=soc()}
- if(!d.name){draw('friends',`${hd('חברים')}${tabs()}<div class="sheet"><section><p>כותבים משהו, וזה קופץ לחברים בטלפון. רק מי שאישרת יכול לשלוח לך.</p></section><section><h2><label for="myname">איך יראו אותך?</label></h2><input id="myname" class="inp" maxlength="30" placeholder="השם שלך"><button class="big" id="setname" style="margin-top:12px">יאללה</button></section></div>${nav()}`,'new');return}
+ if(!d.name){draw('friends',`${hd($t('חברים'))}${tabs()}<div class="sheet"><section><p>${$t('כותבים משהו, וזה קופץ לחברים בטלפון. רק מי שאישרת יכול לשלוח לך.')}</p></section><section><h2><label for="myname">${$t('איך יראו אותך?')}</label></h2><input id="myname" class="inp" maxlength="30" placeholder="${$t('השם שלך')}"><button class="big" id="setname" style="margin-top:12px">${$t('יאללה')}</button></section></div>${nav()}`,'new');return}
  if(N)N.socialRead();const fs=d.friends||[],ok=fs.filter(f=>f.ok),wait=fs.filter(f=>!f.ok),rs=d.reqs||[],all=(d.log||[]).slice().sort((a,b)=>b.at-a.at),plan=all.filter(l=>l.me&&l.at>Date.now()).reverse(),log=all.filter(l=>!(l.me&&l.at>Date.now())).slice(0,40),nm=t=>(fs.find(f=>f.topic==t)||{}).name||'';
  if(to&&!ok.some(f=>f.topic==to))to='';const keep=$('#msg')?$('#msg').value:'',kf=$('#fcode')?$('#fcode').value:'';
- draw('friends',`${hd('חברים')}${tabs()}<div class="sheet">
- ${rs.map(q=>`<div class="req">${ini(q.name)}<div><strong>${esc(q.name)}</strong> רוצה לשלוח לך התראות<div><button data-ac="${q.topic}">לאשר</button><button data-rm="${q.topic}">לא תודה</button></div></div></div>`).join('')}
- ${ok.length?`<section><div class="pals"><button data-to="" aria-pressed="${!to}"><span class="all">כולם</span>לכולם</button>${ok.map(f=>`<button data-to="${f.topic}" aria-pressed="${to==f.topic}">${ini(f.name)}<span class="el1">${esc(f.name)}</span></button>`).join('')}</div>
- <div class="new"><textarea id="msg" rows="2" maxlength="240" placeholder="${to?'משהו ל'+esc(nm(to)):'משהו לכל החברים'}"></textarea><button id="fsend">${when?'לתזמן':'לשלוח'}</button></div>${whenBox()}
- <div class="tabs">${READY.map((t,i)=>`<button data-r="${i}">${t}</button>`).join('')}</div></section>`:`<section><h2>עוד אין פה חברים</h2><p>שולחים את הקוד שלך לחבר, או מדביקים כאן את הקוד שלו.</p></section>`}
+ draw('friends',`${hd($t('חברים'))}${tabs()}<div class="sheet">
+ ${rs.map(q=>`<div class="req">${ini(q.name)}<div><strong>${esc(q.name)}</strong> ${$t('רוצה לשלוח לך התראות')}<div><button data-ac="${q.topic}">${$t('לאשר')}</button><button data-rm="${q.topic}">${$t('לא תודה')}</button></div></div></div>`).join('')}
+ ${ok.length?`<section><div class="pals"><button data-to="" aria-pressed="${!to}"><span class="all">${$t('כולם')}</span>${$t('לכולם')}</button>${ok.map(f=>`<button data-to="${f.topic}" aria-pressed="${to==f.topic}">${ini(f.name)}<span class="el1">${esc(f.name)}</span></button>`).join('')}</div>
+ <div class="new"><textarea id="msg" rows="2" maxlength="240" placeholder="${to?$t('משהו ל{0}',esc(nm(to))):$t('משהו לכל החברים')}"></textarea><button id="fsend">${when?$t('לתזמן'):$t('לשלוח')}</button></div>${whenBox()}
+ <div class="tabs">${READY.map((t,i)=>`<button data-r="${i}">${t}</button>`).join('')}</div></section>`:`<section><h2>${$t('עוד אין פה חברים')}</h2><p>${$t('שולחים את הקוד שלך לחבר, או מדביקים כאן את הקוד שלו.')}</p></section>`}
  ${planned(plan.filter(l=>!to||l.topic==to).map(l=>({who:nm(l.topic),at:l.at,text:l.text,id:l.n,topic:l.topic})))}
- ${log.length?`<section><h2>מה נשלח</h2>${log.filter(l=>!to||l.topic==to).map(l=>`<div class="log ${l.me?'mine':''}"><small>${l.me?'ל'+esc(nm(l.topic)):esc(nm(l.topic))} · ${ago(l.at)}</small><p>${esc(l.text)}</p></div>`).join('')}</section>`:''}
- <section><h2>לצרף חברים</h2><button class="big" id="share">לשלוח את הקוד שלי</button><p class="note" style="margin-bottom:18px">כדאי לשלוח רק למי שמכירים: הקוד מאפשר לבקש ממך חברות.</p>
- <div class="new"><textarea id="fcode" rows="2" placeholder="להדביק כאן קוד של חבר"></textarea><button id="fadd">לצרף</button></div>
- ${wait.map(f=>`<div class="m"><span>ממתינים לאישור (קוד ${f.topic.slice(0,4)})</span><button data-rm="${f.topic}" aria-label="ביטול הבקשה">×</button></div>`).join('')}</section>
- <div class="stack">${to?`<button class="big alt del" data-rm="${to}">להסיר את ${esc(nm(to))}</button>`:''}<button class="big alt" id="rename">לשנות את השם (${esc(d.name)})</button></div></div>${nav()}`);
+ ${log.length?`<section><h2>${$t('מה נשלח')}</h2>${log.filter(l=>!to||l.topic==to).map(l=>`<div class="log ${l.me?'mine':''}"><small>${l.me?$t('ל{0}',esc(nm(l.topic))):esc(nm(l.topic))} · ${ago(l.at)}</small><p>${esc(l.text)}</p></div>`).join('')}</section>`:''}
+ <section><h2>${$t('לצרף חברים')}</h2><button class="big" id="share">${$t('לשלוח את הקוד שלי')}</button><p class="note" style="margin-bottom:18px">${$t('כדאי לשלוח רק למי שמכירים: הקוד מאפשר לבקש ממך חברות.')}</p>
+ <div class="new"><textarea id="fcode" rows="2" placeholder="${$t('להדביק כאן קוד של חבר')}"></textarea><button id="fadd">${$t('לצרף')}</button></div>
+ ${wait.map(f=>`<div class="m"><span>${$t('ממתינים לאישור (קוד {0})',f.topic.slice(0,4))}</span><button data-rm="${f.topic}" aria-label="${$t('ביטול הבקשה')}">×</button></div>`).join('')}</section>
+ <div class="stack">${to?`<button class="big alt del" data-rm="${to}">${$t('להסיר את {0}',esc(nm(to)))}</button>`:''}<button class="big alt" id="rename">${$t('לשנות את השם ({0})',esc(d.name))}</button></div></div>${nav()}`);
  if($('#msg'))$('#msg').value=keep;$('#fcode').value=kf}
-const ERR={code:'לא מצאתי פה קוד. צריך להדביק את ההודעה המלאה.',self:'זה הקוד שלך. גם זה חבר טוב, אבל לא.',already:'אתם כבר חברים',net:'לא הצלחתי לשלוח. כדאי לבדוק את החיבור ולנסות שוב.'};
+const ERR={code:$t('לא מצאתי פה קוד. צריך להדביק את ההודעה המלאה.'),self:$t('זה הקוד שלך. גם זה חבר טוב, אבל לא.'),already:$t('אתם כבר חברים'),net:$t('לא הצלחתי לשלוח. כדאי לבדוק את החיבור ולנסות שוב.')};
 window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send'&&!ERR[res])closeCard();
- if(op!='poll'&&ERR[res])toast(ERR[res]);else if(op=='add'){if($('#fcode'))$('#fcode').value='';toast('הבקשה נשלחה')}
- else if(op=='send'){if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?`תוזמן ל${day(new Date(w))}`:res==1?'נשלח':`נשלח ל־${res} חברים`)}else if(op=='unsend')toast('בוטל');else if(op=='accept')toast('אתם חברים');
+ if(op!='poll'&&ERR[res])toast(ERR[res]);else if(op=='add'){if($('#fcode'))$('#fcode').value='';toast($t('הבקשה נשלחה'))}
+ else if(op=='send'){if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if(view=='friends'&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;friends();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
-const go=(op,a,b)=>{if(busy)return;if(!N)return toast('עובד רק באפליקציה');busy=true;toast('שולח…');N.socialDo(op,a||'',b||'')};
-const VER='5.2',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
+const VER='5.3',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
-const getApp=()=>offer()?`<div class="cal get"><div><strong>להוריד את האפליקציה</strong><p>${DROID?'באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.':IOS?'בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.':'במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.'}</p></div>${IOS?'':'<a class="big" href="download.html">להוריד לאנדרואיד</a>'}${N.canInstall()?'<button class="big alt" id="inst">להתקין מהדפדפן</button>':''}</div>`:'';
-let said='';const hello=()=>{const k=new Date().getHours();return k<5?'לילה טוב':k<12?'בוקר טוב':k<17?'צהריים טובים':k<21?'ערב טוב':'לילה טוב'};
-const nextUp=n=>`<small>${hello()}${S.user&&S.user.name?', '+esc(S.user.name):''}</small>${n?`<b>${String(n.x.getHours()).padStart(2,0)}:${String(n.x.getMinutes()).padStart(2,0)}</b><p>ההתראה הבאה: ${esc(n.r.name)}, ${until(n)}</p>`:'<b>שקט</b><p>אין כרגע התראות מתוכננות</p>'}`;
-// The painting follows the hour.
-const sky=()=>{const k=new Date().getHours();return k<5||k>=19?'night':k<8||k>=16?'dawn':'day'};
+const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
+let said='';const hello=()=>{const k=new Date().getHours();return k<5?$t('לילה טוב'):k<12?$t('בוקר טוב'):k<17?$t('צהריים טובים'):k<21?$t('ערב טוב'):$t('לילה טוב')};
+const nextUp=n=>`<small>${hello()}${S.user&&S.user.name?', '+esc(S.user.name):''}</small>${n?`<b>${String(n.x.getHours()).padStart(2,0)}:${String(n.x.getMinutes()).padStart(2,0)}</b><p>${$t('ההתראה הבאה: {0}, {1}',esc(n.r.name),until(n))}</p>`:`<b>${$t('שקט')}</b><p>${$t('אין כרגע התראות מתוכננות')}</p>`}`;
+// The film behind the hour. One element for the whole visit, so it never starts over; it is read whole, because the app can't serve it in pieces, and rests when it is out of sight.
+const film=document.createElement('video');for(const k of['muted','loop','playsinline','disablepictureinpicture'])film.setAttribute(k,'');film.muted=true;film.poster='hero.webp';film.tabIndex=-1;film.setAttribute('aria-hidden','true');
+let reel=null;function roll(){const see=film.isConnected&&scrollY<innerHeight&&!document.hidden;Crowd.run(see);if(!see){if(!film.paused)film.pause();return}if(calm||!film.paused)return;
+ if(!reel)reel=fetch('hero.mp4').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{film.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}))}).catch(()=>{reel=null});
+ reel.then(()=>{if(film.isConnected&&film.paused)film.play().catch(()=>{})})}
+document.addEventListener('visibilitychange',roll);addEventListener('pointerdown',roll,{passive:true});
 function home(){cur=null;view='home';const n=next(),ok=!N||N.allowed(),typed=$('#hq')?$('#hq').value:'',had=document.activeElement.id=='hq';
  const when1=r=>{const q=r.on&&next([r]);return q?q.x.getTime():9e15},list=S.items.map(r=>[when1(r),r]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]);
- draw('home',`${hd()}<div class="hero"><img src="${sky()}.webp" alt="" style="--dr:-${Date.now()%36000}ms">
- <div class="now"><div id="nx">${nextUp(n)}</div><button class="go" id="down" aria-label="לרשימת ההתראות">${DOWN}</button></div>
- <form class="tell" id="tell"><input id="hq" maxlength="600" autocomplete="off" enterkeyhint="send" placeholder="לצ׳וטט עם zanzullie" aria-label="לכתוב ל־zanzullie"><button>לשלוח</button></form><svg class="edge" viewBox="0 0 390 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16C60 42 110 36 180 24S310 0 390 20V46H0Z" fill="#fff" opacity=".45"/><path d="M0 26C70 48 130 40 200 30S320 12 390 30V46H0Z" fill="#fff"/></svg></div>
- <div class="sheet">${tabs()}${ok?'':`<div class="warn">בלי אישור להתראות שום דבר לא יקפוץ.<br><button id="perm">לאשר התראות</button></div>`}
- <div class="lh"><h2>ההתראות שלי</h2><button class="nw" id="lib">התראה חדשה</button></div>${list.map(row).join('')||'<p class="none">עוד אין פה התראות.</p>'}</div>`);
+ draw('home',`${hd()}<div class="hero"><div class="film"></div>
+ <div class="now"><div id="nx">${nextUp(n)}</div><button class="go" id="down" aria-label="${$t('לרשימת ההתראות')}">${DOWN}</button></div>
+ <form class="tell" id="tell"><input id="hq" maxlength="600" autocomplete="off" enterkeyhint="send" placeholder="${$t('לצ׳וטט עם zanzullie')}" aria-label="${$t('לכתוב ל־zanzullie')}"><button>${$t('לשלוח')}</button></form></div>
+ <div class="sheet">${tabs()}${ok?'':`<div class="warn">${$t('בלי אישור להתראות שום דבר לא יקפוץ.')}<br><button id="perm">${$t('לאשר התראות')}</button></div>`}
+ <div class="lh"><h2>${$t('ההתראות שלי')}</h2><button class="nw" id="lib">${$t('התראה חדשה')}</button></div>${list.map(row).join('')||`<p class="none">${$t('עוד אין פה התראות.')}</p>`}</div>`);
  if(typed)$('#hq').value=typed;if(had)$('#hq').focus()}
-const invite=()=>{const t='בוא/י נשלח התראות אחד לשני ב־zanzullie. מעתיקים את כל ההודעה הזאת ומדביקים באפליקציה, בלשונית חברים:\n'+code(soc())+(N&&N.web?'':'\n'+SITE);if(N)N.share(t);};
+const invite=()=>{const t=$t('בוא/י נשלח התראות אחד לשני ב־zanzullie. מעתיקים את כל ההודעה הזאת ומדביקים באפליקציה, בלשונית חברים:\n')+code(soc())+(N&&N.web?'':'\n'+SITE);if(N)N.share(t);};
 // The send card: which friend, what it says, now or at a set time. It arrives on their phone as a notification.
 let sending=null;
 function card(r){closeCard();$('#toast').hidden=true;const m=r.msgs.filter(x=>x.trim()),nt=(r.note||'').trim(),t=m.length?m[Math.floor(Math.random()*m.length)]:nt||r.name;
  if(N&&!N.inClaude&&S.user&&S.user.name&&!soc().name)N.socialName(S.user.name);
- sending={r,to:'',at:'',text:nt&&nt!=t?t+'\n'+nt:t};const el=document.createElement('div');el.id='card';el.setAttribute('role','dialog');el.setAttribute('aria-label','שליחת התראה');document.body.append(el);el.addEventListener('click',cardTap);el.addEventListener('submit',e=>{e.preventDefault();cardSend()});el.addEventListener('input',e=>{if(e.target.id=='ctext')sending.text=e.target.value;if(e.target.id=='cat')sending.at=e.target.value;const w=$('#cwa');if(w)w.href=wa.h(sending.text)});fillCard()}
+ sending={r,to:'',at:'',text:nt&&nt!=t?t+'\n'+nt:t};const el=document.createElement('div');el.id='card';el.setAttribute('role','dialog');el.setAttribute('aria-label',$t('שליחת התראה'));document.body.append(el);el.addEventListener('click',cardTap);el.addEventListener('submit',e=>{e.preventDefault();cardSend()});el.addEventListener('input',e=>{if(e.target.id=='ctext')sending.text=e.target.value;if(e.target.id=='cat')sending.at=e.target.value;const w=$('#cwa');if(w)w.href=wa.h(sending.text)});fillCard()}
 const CARD='#card:not([data-out])',closeCard=()=>{const c=$(CARD);if(c)leave(c,'0 100%');sending=null};
 function fillCard(){const q=sending,claude=N&&N.inClaude,ok=claude?[]:(soc().friends||[]).filter(f=>f.ok);
- const html=`<form><div class="ch"><h2>שליחת התראה</h2><button type="button" data-cx aria-label="סגירה">×</button></div>
- <textarea class="inp" id="ctext" rows="2" maxlength="240" aria-label="מה יהיה כתוב">${esc(q.text)}</textarea>
- ${claude?'':ok.length?`<p class="lb">למי</p><div class="pals"><button type="button" data-ct="" aria-pressed="${!q.to}"><span class="all">כולם</span>לכולם</button>${ok.map(f=>`<button type="button" data-ct="${f.topic}" aria-pressed="${q.to==f.topic}">${ini(f.name)}<span class="el1">${esc(f.name)}</span></button>`).join('')}</div>`:''}
- ${claude||ok.length?`<p class="lb">מתי</p><div class="when"><button type="button" data-cw="0" aria-pressed="${!q.at}">עכשיו</button><button type="button" data-cw="1" aria-pressed="${!!q.at}">לתזמן</button>${q.at?`<input type="datetime-local" id="cat" value="${q.at}" min="${loc(new Date)}" aria-label="מתי לשלוח">`:''}</div>
- ${claude&&!q.at?`<a class="big" id="cwa" target="_blank" rel="noopener" href="${wa.h(q.text)}">לשלוח בוואטסאפ</a>`:`<button class="big">${q.at?'לתזמן שליחה':'לשלוח'}</button>`}`
- :`<p class="note">כדי שזה יקפוץ לחבר בטלפון, קודם מתחברים: שולחים לו את הקוד שלך, והוא מאשר.</p><button type="button" class="big" data-cs>לשלוח את הקוד שלי</button><button type="button" class="big alt" data-cf>קיבלתי קוד מחבר</button>`}</form>`,c=$(CARD),f=c.firstElementChild;if(f)swap(f,html.slice(6,-7));else c.innerHTML=html}
+ const html=`<form><div class="ch"><h2>${$t('שליחת התראה')}</h2><button type="button" data-cx aria-label="${$t('סגירה')}">×</button></div>
+ <textarea class="inp" id="ctext" rows="2" maxlength="240" aria-label="${$t('מה יהיה כתוב')}">${esc(q.text)}</textarea>
+ ${claude?'':ok.length?`<p class="lb">${$t('למי')}</p><div class="pals"><button type="button" data-ct="" aria-pressed="${!q.to}"><span class="all">${$t('כולם')}</span>${$t('לכולם')}</button>${ok.map(f=>`<button type="button" data-ct="${f.topic}" aria-pressed="${q.to==f.topic}">${ini(f.name)}<span class="el1">${esc(f.name)}</span></button>`).join('')}</div>`:''}
+ ${claude||ok.length?`<p class="lb">${$t('מתי')}</p><div class="when"><button type="button" data-cw="0" aria-pressed="${!q.at}">${$t('עכשיו')}</button><button type="button" data-cw="1" aria-pressed="${!!q.at}">${$t('לתזמן')}</button>${q.at?`<input type="datetime-local" id="cat" value="${q.at}" min="${loc(new Date)}" aria-label="${$t('מתי לשלוח')}">`:''}</div>
+ ${claude&&!q.at?`<a class="big" id="cwa" target="_blank" rel="noopener" href="${wa.h(q.text)}">${$t('לשלוח בוואטסאפ')}</a>`:`<button class="big">${q.at?$t('לתזמן שליחה'):$t('לשלוח')}</button>`}`
+ :`<p class="note">${$t('כדי שזה יקפוץ לחבר בטלפון, קודם מתחברים: שולחים לו את הקוד שלך, והוא מאשר.')}</p><button type="button" class="big" data-cs>${$t('לשלוח את הקוד שלי')}</button><button type="button" class="big alt" data-cf>${$t('קיבלתי קוד מחבר')}</button>`}</form>`,c=$(CARD),f=c.firstElementChild;if(f)swap(f,html.slice(6,-7));else c.innerHTML=html}
 function cardTap(e){const b=e.target.closest('button,a');if(e.target.id=='card')return closeCard();if(!b)return;const d=b.dataset;
  if('cx'in d)closeCard();else if('ct'in d){sending.to=d.ct;fillCard()}else if(d.cw){sending.at=d.cw=='1'?sending.at||loc(new Date(Date.now()+36e5)):'';fillCard()}else if('cs'in d)invite();else if('cf'in d){closeCard();goTo('friends')}}
-function cardSend(){const q=sending,v=q.text.trim();if(!v)return toast('צריך לכתוב משהו');when=q.at;const at=whenAt();if(at<0)return;
- if(N&&N.inClaude){if(!at)return;S.sends=[...(S.sends||[]).slice(-50),{id:String(Date.now()),text:v,at}];when='';save();closeCard();return toast('תוזמן ל'+day(at))}
+function cardSend(){const q=sending,v=q.text.trim();if(!v)return toast($t('צריך לכתוב משהו'));when=q.at;const at=whenAt();if(at<0)return;
+ if(N&&N.inClaude){if(!at)return;S.sends=[...(S.sends||[]).slice(-50),{id:String(Date.now()),text:v,at}];when='';save();closeCard();return toast($t('תוזמן ל{0}',day(at)))}
  go('send',q.to,at+'|'+v)}
 // The chat. In Claude he answers through Claude; elsewhere guess() in brain.js reads the message on the device.
 let think=null;
-const EX=['יש לי מבחן ביום חמישי ב־10','יום עמוס היום','אני שוכח לשתות','קשה לי לקום בבוקר'];
+let EX;live(()=>EX=[$t('יש לי מבחן ביום חמישי ב־10'),$t('יום עמוס היום'),$t('אני שוכח לשתות'),$t('קשה לי לקום בבוקר')]);
 const viaClaude=()=>N&&N.web&&N.inClaude;
 function bubble(m,i){if(m.me)return`<div class="cb mine"><p>${esc(m.t)}</p></div>`;const left=(m.ideas||[]).filter(g=>!g.id).length;
- return`<div class="cb"><p>${esc(m.t)}</p>${(m.ideas||[]).map((g,k)=>`<div class="idea ${g.id?'in':''}"><div><strong>${esc(g.name)}</strong><small>${g.times.join(', ')} · ${g.date?dateName(g.date):g.days.length==7?'כל יום':g.days.map(d=>DAYS[d]+'׳').join(' ')}</small><em>${esc(g.msgs[0])}</em></div><button class="pick" data-tm="${i}" data-ti="${k}" aria-pressed="${!!g.id}" aria-label="${g.id?'הסרת':'הוספת'} ${esc(g.name)}">${g.id?'✓':'+'}</button></div>`).join('')}${left>1?`<button class="alla" data-tall="${i}">להוסיף את כולן</button>`:''}</div>`}
+ return`<div class="cb"><p>${esc(m.t)}</p>${(m.ideas||[]).map((g,k)=>`<div class="idea ${g.id?'in':''}"><div><strong>${esc(g.name)}</strong><small>${g.times.join(', ')} · ${g.date?dateName(g.date):g.days.length==7?$t('כל יום'):g.days.map(d=>DAYN[d]).join(' ')}</small><em>${esc(g.msgs[0])}</em></div><button class="pick" data-tm="${i}" data-ti="${k}" aria-pressed="${!!g.id}" aria-label="${g.id?$t('הסרת'):$t('הוספת')} ${esc(g.name)}">${g.id?'✓':'+'}</button></div>`).join('')}${left>1?`<button class="alla" data-tall="${i}">${$t('להוסיף את כולן')}</button>`:''}</div>`}
 function chat(){cur=null;view='chat';const c=S.chat||[],keep=$('#cq')?$('#cq').value:'';
- draw('chat',`${hd('zanzullie',c.length?'<button class="x" id="cclear">לנקות</button>':'')}${tabs()}<div class="sheet"><div id="talks">${c.length?c.map(bubble).join(''):`<div class="cb"><p>היי. אפשר לספר לי מה קורה היום, איך שיוצא. אני אמצא מה כדאי להזכיר, ומתי.</p></div><div class="chips cats exs">${EX.map(x=>`<button data-ex="${x}">${x}</button>`).join('')}</div>`}${think?'<div class="cb wait"><p><i></i><i></i><i></i></p></div>':''}</div>
- <p class="note">${viaClaude()?'את התשובות כותב Claude, על חשבון השימוש שלך.':'כאן אני מזהה נושאים, ימים ושעות מתוך מה שכתבת. הכול נשאר במכשיר.'}</p></div>
- <div class="cmp"><textarea id="cq" rows="1" maxlength="1500" placeholder="מה יש היום?" aria-label="הודעה ל־zanzullie"></textarea><button id="csend">${think?'עצירה':'לשלוח'}</button></div>`);$('#cq').value=keep}
-const RULES=()=>{const n=new Date,z=S.zan||{},q=S.quiz||BASE;return`You are zanzullie, a small character (he, masculine) who lives in a Hebrew reminders app called zanzullie. The person tells you about their day in free text. Work out what is going on: events, deadlines, habits, load, mood. Then offer reminders that would really help them run the day.
-Write in natural spoken Hebrew, at most two short sentences: warm, a little dry humour, never mean. Address the person without assuming gender (infinitives, nouns). When they did something hard, say so sincerely, for example "כל הכבוד" or "אני גאה בך על העבודה הקשה".
+ draw('chat',`${hd('zanzullie',c.length?`<button class="x" id="cclear">${$t('לנקות')}</button>`:'')}${tabs()}<div class="sheet"><div id="talks">${c.length?c.map(bubble).join(''):`<div class="cb"><p>${$t('היי. אפשר לספר לי מה קורה היום, איך שיוצא. אני אמצא מה כדאי להזכיר, ומתי.')}</p></div><div class="chips cats exs">${EX.map(x=>`<button data-ex="${x}">${x}</button>`).join('')}</div>`}${think?'<div class="cb wait"><p><i></i><i></i><i></i></p></div>':''}</div>
+ <p class="note">${viaClaude()?$t('את התשובות כותב Claude, על חשבון השימוש שלך.'):$t('כאן אני מזהה נושאים, ימים ושעות מתוך מה שכתבת. הכול נשאר במכשיר.')}</p></div>
+ <div class="cmp"><textarea id="cq" rows="1" maxlength="1500" placeholder="${$t('מה יש היום?')}" aria-label="${$t('הודעה ל־zanzullie')}"></textarea><button id="csend">${think?$t('עצירה'):$t('לשלוח')}</button></div>`);$('#cq').value=keep}
+const RULES=()=>{const n=new Date,z=S.zan||{},q=S.quiz||BASE;const SAY={he:'Hebrew',en:'English',fr:'French (use tu)',es:'Spanish (use tú)'}[LANG];return`You are zanzullie, a small character (he, masculine) who lives in a reminders app called zanzullie. The person tells you about their day in free text. Work out what is going on: events, deadlines, habits, load, mood. Then offer reminders that would really help them run the day.
+Write in natural spoken ${SAY}, at most two short sentences: warm, a little dry humour, never mean. Address the person without assuming gender (infinitives, nouns). When they did something hard, say so sincerely, for example "כל הכבוד" or "אני גאה בך על העבודה הקשה".
 Offer 1 to 4 reminders, only ones tied to what they said. If one detail is missing and matters, ask one short question and offer what you can. Put reminders before the moment they help with, not at it. Use "date" for something that happens once, "days" for something that repeats. Keep inside waking hours unless they ask. Don't repeat a reminder they already have.
 Medicines: only the reminder itself, never doses or advice. If they seem to be in real distress, or mention hurting themselves or not wanting to live: no jokes and no reminders ("ideas": []); say warmly that this matters, ask if someone is with them, and give ער״ן 1201 (phone, any hour, Israel) and 101 for immediate danger. If they describe not eating, purging or punishing themselves over food or weight: no food, weight or exercise reminders; be kind and suggest talking to a doctor or someone close.
-Now: ${ymd(n)} ${DAYNAMES[n.getDay()]} (weekday ${n.getDay()}, Sunday is 0) ${pad(n.getHours())}:${pad(n.getMinutes())}. Awake about ${hhmm(+q.wake)} to ${hhmm(+q.sleep)}. Reminders they have: ${S.items.filter(x=>x.on).map(x=>x.name+' '+x.times.join(',')).join('; ').slice(0,1500)||'none'}.
-Reply with only this JSON: {"say": string, "ideas": [{"name": string up to 30 characters, "cat": one of ${Object.keys(CATS).join('|')}, "times": ["HH:MM"], "date": "YYYY-MM-DD" or null, "days": [0-6] or null, "msgs": [1 to 3 short notification texts in Hebrew, in your voice]}]}`};
+Now: ${ymd(n)} ${n.toLocaleDateString("en",{weekday:"long"})} (weekday ${n.getDay()}, Sunday is 0) ${pad(n.getHours())}:${pad(n.getMinutes())}. Awake about ${hhmm(+q.wake)} to ${hhmm(+q.sleep)}. Reminders they have: ${S.items.filter(x=>x.on).map(x=>x.name+' '+x.times.join(',')).join('; ').slice(0,1500)||'none'}.
+Reply with only this JSON: {"say": string, "ideas": [{"name": string up to 30 characters, "cat": one of ${Object.keys(CATS).join('|')}, "times": ["HH:MM"], "date": "YYYY-MM-DD" or null, "days": [0-6] or null, "msgs": [1 to 3 short notification texts in ${SAY}, in your voice]}]}`};
 async function send(){if(think){think.abort();think=null;return chat()}const v=$('#cq').value.trim();if(!v)return $('#cq').focus();$('#cq').value='';
  S.chat=[...(S.chat||[]),{me:true,t:v}].slice(-40);save();const ctl=think=new AbortController,show=()=>{if(view=='chat'){chat();scrollTo(0,9e9)}};show();
  const q=S.quiz||BASE,now=new Date;let a=null;
  if(viaClaude())try{const s=await claude.use('sample');if(s){const past=S.chat.slice(-13).map(m=>m.me?{role:'user',content:m.t}:{role:'assistant',content:JSON.stringify({say:m.t,ideas:(m.ideas||[]).map(g=>({name:g.name,times:g.times,added:!!g.id}))})});while(past[0].role!='user')past.shift();a=await s.json([{role:'user',content:RULES()},...past],{cache:false,signal:ctl.signal})}}
- catch(e){if(e&&e.code=='cancelled')return;if(e&&e.code=='rate_limited')a={say:'נגמר לי האוויר לרגע. אפשר לנסות שוב עוד מעט.',ideas:[]};else if(e&&e.code=='refused')a={say:'על זה אני לא יכול לענות. ננסה משהו אחר?',ideas:[]}}
- if(!a||typeof a.say!='string'){const care=S.chat.slice(-9,-1).some(m=>m.care);await new Promise(r=>setTimeout(r,700));a=care?{say:'אני איתך. אני רק אפליקציה, אז חשוב שגם אדם אמיתי יהיה איתך עכשיו: מישהו קרוב, או ער״ן ב־1201, בכל שעה.',ideas:[],care:true}:guess(v,now,{wake:+q.wake,sleep:+q.sleep})}
+ catch(e){if(e&&e.code=='cancelled')return;if(e&&e.code=='rate_limited')a={say:$t('נגמר לי האוויר לרגע. אפשר לנסות שוב עוד מעט.'),ideas:[]};else if(e&&e.code=='refused')a={say:$t('על זה אני לא יכול לענות. ננסה משהו אחר?'),ideas:[]}}
+ if(!a||typeof a.say!='string'){const care=S.chat.slice(-9,-1).some(m=>m.care);await new Promise(r=>setTimeout(r,700));a=care?{say:$t('אני איתך. אני רק אפליקציה, אז חשוב שגם אדם אמיתי יהיה איתך עכשיו: מישהו קרוב, או ער״ן ב־1201, בכל שעה.'),ideas:[],care:true}:guess(v,now,{wake:+q.wake,sleep:+q.sleep})}
  if(think!=ctl)return;think=null;
  const have=S.items.map(x=>x.name);S.chat=[...S.chat,{t:a.say.slice(0,900),ideas:(Array.isArray(a.ideas)?a.ideas:[]).map(x=>tidyIdea(x,CATS,now)).filter(x=>x&&!(have.includes(x.name)&&!x.date)).slice(0,4),...(a.care?{care:true}:{})}].slice(-40);save();show()}
 function lib(){cur=null;view='lib';
- draw('lib',`${hd('מאגר')}${tabs()}<div class="sheet"><button class="big" id="add">לכתוב התראה משלי</button><button class="big alt" id="talk" style="margin-top:10px">לספר ל־zanzullie ושהוא יציע</button>
- <div style="margin-top:18px">${Object.keys(CATS).map(c=>{const L=LIB.filter(t=>t.cat==c),q=L.filter(t=>S.items.some(x=>x.id==t.id)).length;return acc('lib-'+c,CATS[c],q?`${q} מתוך ${L.length}`:L.length,L.map(t=>{const on=S.items.some(x=>x.id==t.id);return`<div class="row lib"><div class="open"><span><strong>${t.name}</strong><small>${t.msgs[0]}</small></span></div><button class="pick" data-l="${t.id}" aria-pressed="${on}" aria-label="${on?'הסרת':'הוספת'} ${t.name}">${on?'✓':'+'}</button></div>`}).join(''))}).join('')}</div></div>`)}
+ draw('lib',`${hd($t('מאגר'))}${tabs()}<div class="sheet"><button class="big" id="add">${$t('לכתוב התראה משלי')}</button><button class="big alt" id="talk" style="margin-top:10px">${$t('לספר ל־zanzullie ושהוא יציע')}</button>
+ <div style="margin-top:18px">${Object.keys(CATS).map(c=>{const L=LIB.filter(t=>t.cat==c),q=L.filter(t=>S.items.some(x=>x.id==t.id)).length;return acc('lib-'+c,$t(CATS[c]),q?$t('{0} מתוך {1}',q,L.length):L.length,L.map(t=>{const on=S.items.some(x=>x.id==t.id);return`<div class="row lib"><div class="open"><span><strong>${$t(t.name)}</strong><small>${$t(t.msgs[0])}</small></span></div><button class="pick" data-l="${t.id}" aria-pressed="${on}" aria-label="${on?$t('הסרת'):$t('הוספת')} ${$t(t.name)}">${on?'✓':'+'}</button></div>`}).join(''))}).join('')}</div></div>`)}
 // Joining: hello, a name, a birthday, the habits quiz, permission, done. Nothing leaves the device.
-let js=0,joining=false;const MON=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'],STEPS=()=>3+QUIZ.length;
-const bdayPick=v=>{const[m,d]=(v||'-').split('-').map(Number);return`<div class="pair"><label class="f"><small>יום</small><select id="bd"><option value="">–</option>${Array.from({length:31},(_,i)=>`<option ${i+1==d?'selected':''}>${i+1}</option>`).join('')}</select></label><label class="f"><small>חודש</small><select id="bm"><option value="">–</option>${MON.map((t,i)=>`<option value="${i+1}" ${i+1==m?'selected':''}>${t}</option>`).join('')}</select></label></div>`};
+let js=0,joining=false;let MON;live(()=>MON=[$t('ינואר'),$t('פברואר'),$t('מרץ'),$t('אפריל'),$t('מאי'),$t('יוני'),$t('יולי'),$t('אוגוסט'),$t('ספטמבר'),$t('אוקטובר'),$t('נובמבר'),$t('דצמבר')]);const STEPS=()=>3+QUIZ.length;
+const langs=c=>`<div class="zf langs ${c||''}" role="group" aria-label="${$t('שפה')}">${Object.entries(LANGS).map(([k,n])=>`<button data-lang="${k}" lang="${k}" aria-pressed="${LANG==k}">${n}</button>`).join('')}</div>`;
+// Another language: what came from the library is retold in it, what a person wrote stays as written.
+function speak(l){if(l==LANG||!LANGS[l])return;const from=LANG;S.lang=l;setLang(l);ROOT.lang=l;ROOT.dir=l=='he'?'rtl':'ltr';LIVE.forEach(f=>f());
+ for(const x of S.items){x.name=retell(x.name,from);x.msgs=x.msgs.map(m=>retell(m,from))}if(S.quiz)wakeHer();if(S.user&&S.user.bday){const b=S.items.find(x=>x.id=='bday');if(b){party();const n=S.items.find(x=>x.id=='bday');if(n){n.on=b.on;n.note=b.note}}}
+ lineAt=null;wa.t='';save()}
+function night(on){S.night=on;save();ROOT.toggleAttribute('data-night',on);Crowd.theme(on);if(N&&N.night)N.night(on);past()}
+const bdayPick=v=>{const[m,d]=(v||'-').split('-').map(Number);return`<div class="pair"><label class="f"><small>${$t('יום')}</small><select id="bd"><option value="">–</option>${Array.from({length:31},(_,i)=>`<option ${i+1==d?'selected':''}>${i+1}</option>`).join('')}</select></label><label class="f"><small>${$t('חודש')}</small><select id="bm"><option value="">–</option>${MON.map((t,i)=>`<option value="${i+1}" ${i+1==m?'selected':''}>${t}</option>`).join('')}</select></label></div>`};
 const readBday=()=>{const d=+$('#bd').value,m=+$('#bm').value;return d&&m&&d<=new Date(2024,m,0).getDate()?pad2(m)+'-'+pad2(d):null};
 // The birthday is a one-day reminder, set again each year.
 function party(){S.items=S.items.filter(x=>x.id!='bday');const u=S.user;if(!u||!u.bday)return;const[m,d]=u.bday.split('-').map(Number),n=new Date;let x=new Date(n.getFullYear(),m-1,d);if(ymd(x)<ymd(n))x=new Date(n.getFullYear()+1,m-1,d);
- S.items.push({id:'bday',cat:'love',name:'יום ההולדת שלי',color:RED,on:true,date:ymd(x),days:[],times:[hhmm(+(S.quiz||BASE).wake+20)],msgs:[`יום הולדת שמח, ${u.name}! היום הכול מותר. גם עוד פרוסה.`,`${u.name}, מזל טוב! אני גאה בך על כל השנה הזאת.`]})}
-const jtop=(k,skip)=>`<div class="top"><button id="jback">חזרה</button>${skip?`<button id="jskip">${skip}</button>`:`<small>${k} מתוך ${STEPS()}</small>`}</div><div class="bar"><i style="width:${k/STEPS()*100}%"></i></div>`;
+ S.items.push({id:'bday',cat:'love',name:$t('יום ההולדת שלי'),color:RED,on:true,date:ymd(x),days:[],times:[hhmm(+(S.quiz||BASE).wake+20)],msgs:[$t('יום הולדת שמח, {0}! היום הכול מותר. גם עוד פרוסה.',u.name),$t('{0}, מזל טוב! אני גאה בך על כל השנה הזאת.',u.name)]})}
+const jtop=(k,skip)=>`<div class="top"><button id="jback">${$t('חזרה')}</button>${skip?`<button id="jskip">${skip}</button>`:`<small>${$t('{0} מתוך {1}',k,STEPS())}</small>`}</div><div class="bar"><i style="width:${k/STEPS()*100}%"></i></div>`;
 function join(k){js=k;joining=true;cur=null;view='join';const u=S.user||{},nm=esc(u.name||'');
  if(k==3&&(!N||N.allowed()))k=js=4;
- draw('join',k==0?`<div class="qz join"><div class="jw">ZANZULLIE</div><div class="ln"></div><div class="js">do note forget</div><h1>נעים להכיר</h1><p class="hi">התראות מצחיקות, פירגונים ודברים שחשוב לזכור, בשעות שמתאימות לך.</p><button class="big" id="jgo">להרשמה</button><p class="note">לוקח דקה. בלי מייל ובלי סיסמה: הפרטים נשמרים ${N&&N.inClaude?'בחשבון שלך':'רק במכשיר הזה'}.</p>${offer()&&DROID?'<a class="getl" style="margin-top:22px" href="download.html">להוריד את האפליקציה לאנדרואיד</a>':''}</div>`
- :k==1?`<div class="qz">${jtop(1)}<h1>איך קוראים לך?</h1><p class="hi">ככה zanzullie יפנה אליך, וככה יראו אותך חברים.</p><label class="f"><small>שם</small><input id="jname" maxlength="30" autocomplete="given-name" value="${nm}"></label><button class="big" id="jgo">הלאה</button></div>`
- :k==2?`<div class="qz">${jtop(2,'לדלג')}<h1>מתי יום ההולדת שלך, ${nm}?</h1><p class="hi">רק יום וחודש. מישהו פה מתכנן להתרגש.</p>${bdayPick(u.bday)}<button class="big" id="jgo">הלאה</button></div>`
- :k==3?`<div class="qz">${jtop(STEPS(),'אחר כך')}<h1>אפשר לקפוץ לפעמים?</h1><p class="hi">בלי אישור להתראות אני רק אפליקציה שקטה מאוד. אפשר לשנות את זה מתי שרוצים.</p><button class="big" id="jgo">לאשר התראות</button></div>`
- :`<div class="qz join"><span class="orb" style="margin:0 auto"><i></i></span><h1 style="margin-top:26px">זהו, ${nm}. הכול מוכן.</h1><p class="hi">${S.items.filter(x=>x.on).length} התראות מחכות לך, ואני אקפוץ לבקר גם בלי תיאום.</p><button class="big" id="jgo">להיכנס</button></div>`,k);
+ draw('join',k==0?`<div class="qz join"><div class="jw">ZANZULLIE</div><div class="ln"></div><div class="js">do note forget</div><h1>${$t('נעים להכיר')}</h1><p class="hi">${$t('התראות מצחיקות, פירגונים ודברים שחשוב לזכור, בשעות שמתאימות לך.')}</p><button class="big" id="jgo">${$t('להרשמה')}</button><p class="note">${$t('לוקח דקה. בלי מייל ובלי סיסמה: הפרטים נשמרים {0}.',N&&N.inClaude?$t('בחשבון שלך'):$t('רק במכשיר הזה'))}</p>${langs('mid')+(offer()&&DROID?`<a class="getl" style="margin-top:22px" href="download.html">${$t('להוריד את האפליקציה לאנדרואיד')}</a>`:'')}</div>`
+ :k==1?`<div class="qz">${jtop(1)}<h1>${$t('איך קוראים לך?')}</h1><p class="hi">${$t('ככה zanzullie יפנה אליך, וככה יראו אותך חברים.')}</p><label class="f"><small>${$t('שם')}</small><input id="jname" maxlength="30" autocomplete="given-name" value="${nm}"></label><button class="big" id="jgo">${$t('הלאה')}</button></div>`
+ :k==2?`<div class="qz">${jtop(2,$t('לדלג'))}<h1>${$t('מתי יום ההולדת שלך, {0}?',nm)}</h1><p class="hi">${$t('רק יום וחודש. מישהו פה מתכנן להתרגש.')}</p>${bdayPick(u.bday)}<button class="big" id="jgo">${$t('הלאה')}</button></div>`
+ :k==3?`<div class="qz">${jtop(STEPS(),$t('אחר כך'))}<h1>${$t('אפשר לקפוץ לפעמים?')}</h1><p class="hi">${$t('בלי אישור להתראות אני רק אפליקציה שקטה מאוד. אפשר לשנות את זה מתי שרוצים.')}</p><button class="big" id="jgo">${$t('לאשר התראות')}</button></div>`
+ :`<div class="qz join"><span class="orb" style="margin:0 auto"><i></i></span><h1 style="margin-top:26px">${$t('זהו, {0}. הכול מוכן.',nm)}</h1><p class="hi">${$t('{0} התראות מחכות לך, ואני אקפוץ לבקר גם בלי תיאום.',S.items.filter(x=>x.on).length)}</p><button class="big" id="jgo">${$t('להיכנס')}</button></div>`,k);
  if(k==1&&matchMedia('(pointer:fine)').matches)$('#jname').focus()}
 function jnext(){if(js==0)return join(1);
- if(js==1){const v=$('#jname').value.trim();if(!v){toast('צריך שם, אפילו כינוי');return $('#jname').focus()}S.user={...(S.user||{since:ymd(new Date)}),name:v};save();$('#toast').hidden=true;return join(2)}
- if(js==2){const d=$('#bd').value,m=$('#bm').value,b=readBday();if((d||m)&&!b)return toast('חסר יום או חודש');S.user.bday=b;save();return afterBday()}
+ if(js==1){const v=$('#jname').value.trim();if(!v){toast($t('צריך שם, אפילו כינוי'));return $('#jname').focus()}S.user={...(S.user||{since:ymd(new Date)}),name:v};save();$('#toast').hidden=true;return join(2)}
+ if(js==2){const d=$('#bd').value,m=$('#bm').value,b=readBday();if((d||m)&&!b)return toast($t('חסר יום או חודש'));S.user.bday=b;save();return afterBday()}
  if(js==3){N.askPermission();return}
  joining=false;home();scrollTo(0,0)}
 function afterBday(){if(S.quiz){party();save();return join(3)}startQuiz()}
 // The profile: the same details, open to change.
 function me(){cur=null;view='me';const u=S.user||{};
- draw('me',`${hd('פרופיל')}${tabs()}<div class="sheet">${acc('p-who','הפרטים שלי',esc(u.name||''),`<label class="f" style="margin-top:0"><small>שם</small><input id="uname" maxlength="30" value="${esc(u.name||'')}"></label><p class="note" style="margin-top:22px">יום הולדת</p>${bdayPick(u.bday)}<p class="note">הפרטים נשמרים ${N&&N.inClaude?'בחשבון שלך':'רק במכשיר הזה. במכשיר אחר צריך להירשם מחדש'}.</p>`)}
- ${acc('p-zan','zanzullie קופץ לבד',S.zan&&S.zan.on?['','קצת','מדי פעם','הרבה'][S.zan.much]:'לא',`<div class="zf">${[['0','לא'],['1','קצת'],['2','מדי פעם'],['3','הרבה']].map(([k,t])=>`<button data-zm="${k}" aria-pressed="${k==(S.zan&&S.zan.on?S.zan.much:0)}">${t}</button>`).join('')}</div>`)}
- ${acc('p-quiz','שאלון ההרגלים',S.items.filter(x=>x.on).length+' פעילות',`<p class="note" style="margin:0 0 14px">לפי התשובות נבחרות ההתראות והשעות. מה שכתבת בעצמך נשאר.</p><button class="big" id="quiz">למלא שוב את השאלון</button>`)}
- ${N&&N.web?acc('p-cal','שיקפוץ גם כשהאתר סגור','',`<p class="note" style="margin:0 0 14px">הדפדפן מתריע רק כשהאתר פתוח. קובץ יומן מעביר את ההתראות הפעילות ליומן של הטלפון או המחשב, לחודשיים קדימה.</p><button class="big" id="cal">להוסיף ליומן</button>`):''}
- ${acc('p-app','האפליקציה',VER,`<p class="note" style="margin:0">${N&&N.web?'האתר מתעדכן לבד בכל פתיחה.':'האפליקציה מתעדכנת לבד, בלי להתקין שוב.'}</p>${getApp()}`)}
- ${acc('p-wipe','מחיקת הפרופיל','',`<p class="note" style="margin:0 0 10px">מוחק מהמכשיר את הפרטים, ההתראות והחברים. אי אפשר לשחזר.</p><button class="big del" id="wipe">למחוק את הפרופיל וההתראות</button>`)}
+ draw('me',`${hd($t('הגדרות'))}${tabs()}<div class="sheet"><div class="srow"><span id="nl">${$t('מצב לילה')}</span><button class="sw" id="night" role="switch" aria-checked="${!!S.night}" aria-labelledby="nl"><i></i></button></div>
+ <div class="srow"><span>${$t('שפה')}</span></div>${langs()}
+ ${acc('p-who',$t('הפרטים שלי'),esc(u.name||''),`<label class="f" style="margin-top:0"><small>${$t('שם')}</small><input id="uname" maxlength="30" value="${esc(u.name||'')}"></label><p class="note" style="margin-top:22px">${$t('יום הולדת')}</p>${bdayPick(u.bday)}<p class="note">${$t('הפרטים נשמרים {0}.',N&&N.inClaude?$t('בחשבון שלך'):$t('רק במכשיר הזה. במכשיר אחר צריך להירשם מחדש'))}</p>`)}
+ ${acc('p-zan',$t('zanzullie קופץ לבד'),S.zan&&S.zan.on?['',$t('קצת'),$t('מדי פעם'),$t('הרבה')][S.zan.much]:$t('לא'),`<div class="zf">${[['0',$t('לא')],['1',$t('קצת')],['2',$t('מדי פעם')],['3',$t('הרבה')]].map(([k,t])=>`<button data-zm="${k}" aria-pressed="${k==(S.zan&&S.zan.on?S.zan.much:0)}">${t}</button>`).join('')}</div>`)}
+ ${acc('p-quiz',$t('שאלון ההרגלים'),$t('{0} פעילות',S.items.filter(x=>x.on).length),`<p class="note" style="margin:0 0 14px">${$t('לפי התשובות נבחרות ההתראות והשעות. מה שכתבת בעצמך נשאר.')}</p><button class="big" id="quiz">${$t('למלא שוב את השאלון')}</button>`)}
+ ${N&&N.web?acc('p-cal',$t('שיקפוץ גם כשהאתר סגור'),'',`<p class="note" style="margin:0 0 14px">${$t('הדפדפן מתריע רק כשהאתר פתוח. קובץ יומן מעביר את ההתראות הפעילות ליומן של הטלפון או המחשב, לחודשיים קדימה.')}</p><button class="big" id="cal">${$t('להוסיף ליומן')}</button>`):''}
+ ${acc('p-app',$t('האפליקציה'),VER,`<p class="note" style="margin:0">${N&&N.web?$t('האתר מתעדכן לבד בכל פתיחה.'):$t('האפליקציה מתעדכנת לבד, בלי להתקין שוב.')}</p>${getApp()}`)}
+ ${acc('p-wipe',$t('מחיקת הפרופיל'),'',`<p class="note" style="margin:0 0 10px">${$t('מוחק מהמכשיר את הפרטים, ההתראות והחברים. אי אפשר לשחזר.')}</p><button class="big del" id="wipe">${$t('למחוק את הפרופיל וההתראות')}</button>`)}
 </div>${nav()}`)}
 function quiz(){cur=null;view='quiz';const q=QUIZ[qi],v=ans[q.k];
- draw('quiz',`<div class="qz">${joining?jtop(3+qi).replace('id="jback"','id="qback"'):`<div class="top"><button id="qback">חזרה</button><small>${qi+1} מתוך ${QUIZ.length}</small></div><div class="bar"><i style="width:${(qi+1)/QUIZ.length*100}%"></i></div>`}
- <h1>${q.q}</h1>${q.multi?'<p class="hi">אפשר לבחור כמה, או כלום</p>':''}
- <div class="opts ${q.multi?'two':''}">${q.o.map(o=>`<button data-o="${o[0]}" aria-pressed="${q.multi?(v||[]).includes(o[0]):v==o[0]}">${o[1]}</button>`).join('')}</div>${q.multi?`<button class="big" id="qnext">${qi==QUIZ.length-1?'סיימנו':'הלאה'}</button>`:''}</div>`,qi)}
+ draw('quiz',`<div class="qz">${joining?jtop(3+qi).replace('id="jback"','id="qback"'):`<div class="top"><button id="qback">${$t('חזרה')}</button><small>${$t('{0} מתוך {1}',qi+1,QUIZ.length)}</small></div><div class="bar"><i style="width:${(qi+1)/QUIZ.length*100}%"></i></div>`}
+ <h1>${$t(q.q)}</h1>${q.multi?`<p class="hi">${$t('אפשר לבחור כמה, או כלום')}</p>`:''}
+ <div class="opts ${q.multi?'two':''}">${q.o.map(o=>`<button data-o="${o[0]}" aria-pressed="${q.multi?(v||[]).includes(o[0]):v==o[0]}">${$t(o[1])}</button>`).join('')}</div>${q.multi?`<button class="big" id="qnext">${qi==QUIZ.length-1?$t('סיימנו'):$t('הלאה')}</button>`:''}</div>`,qi)}
 const startQuiz=()=>{qi=0;ans=JSON.parse(JSON.stringify(S.quiz||{}));quiz();scrollTo(0,0)};
 function qnext(){if(++qi<QUIZ.length){quiz();return scrollTo(0,0)}const old=JSON.stringify(S),had=!!S.quiz;apply(ans);party();save();filter='all';if(joining)return join(3);home();scrollTo(0,0);
- if(N&&!N.allowed())N.askPermission();toast(`${S.items.length} התראות מוכנות`,had?'ביטול':'',had?()=>{S=JSON.parse(old);save();home()}:null)}
+ if(N&&!N.allowed())N.askPermission();toast($t('{0} התראות מוכנות',S.items.length),had?$t('ביטול'):'',had?()=>{S=JSON.parse(old);save();home()}:null)}
 function edit(r){cur=r;view='edit';const y=scrollY;
- draw('edit',`${hd('עריכה',`<button class="sw" role="switch" aria-checked="${r.on}" aria-label="פעיל" data-sw="${esc(r.id)}"><i></i></button>`)}
- <div class="who"><input id="name" value="${esc(r.name)}" placeholder="איך קוראים לזה?" maxlength="40" aria-label="שם"></div>
- <div class="sheet"><button class="big" id="snd1">לשלוח לחבר</button><div style="margin-top:14px">${acc('times','באילו שעות',r.times.length==1?r.times[0]:r.times.length,`<div class="chips">${r.times.map((t,i)=>`<span class="t"><input type="time" id="t${i}" data-t="${i}" value="${t}" aria-label="שעה"><button data-dt="${i}" aria-label="מחיקת ${t}">×</button></span>`).join('')}<button class="add" id="addt">הוספת שעה</button></div>
- <div class="quick"><span>כל</span><select id="qn" aria-label="מרווח"><option value="30">חצי שעה</option><option value="60">שעה</option><option value="90">שעה וחצי</option><option value="120" selected>שעתיים</option><option value="180">3 שעות</option><option value="240">4 שעות</option></select><span>מ־</span><input type="time" id="qa" value="09:00" aria-label="משעה"><span>עד</span><input type="time" id="qb" value="21:00" aria-label="עד שעה"><button id="fill">למלא</button></div>`)}
- ${r.date?acc('days','באיזה תאריך',dateName(r.date),`<div class="when"><input type="date" id="dt" value="${r.date}" min="${ymd(new Date)}" aria-label="תאריך"><button id="rep">לחזור כל שבוע</button></div>`):acc('days','באילו ימים',r.days.length==7?'כל יום':r.days.length,`<div class="days">${DAYS.map((d,i)=>`<button data-d="${i}" aria-pressed="${r.days.includes(i)}">${d}</button>`).join('')}</div><button class="add" id="once" style="margin-top:10px">רק פעם אחת, בתאריך מסוים</button>`)}
- ${acc('msgs','מה יהיה כתוב',r.msgs.length,`<div class="new"><textarea id="nm" rows="2" maxlength="240" placeholder="לכתוב כאן התראה משלך"></textarea><button id="addm">להוסיף</button></div>
- ${r.msgs.map((m,i)=>`<div class="m"><textarea rows="1" id="m${i}" data-m="${i}" maxlength="240" aria-label="הודעה">${esc(m)}</textarea><button data-dm="${i}" aria-label="מחיקת הודעה">×</button></div>`).join('')}
- <p class="note">${r.msgs.length>1?'בכל פעם תקפוץ אחת מהן באקראי.':r.msgs.length?'':'צריך לפחות הודעה אחת כדי שמשהו יקפוץ.'}</p>`)}
- ${acc('note','טקסט קבוע משלי',(r.note||'').trim()?'יש':'',`<textarea class="inp" id="note" rows="2" maxlength="160" placeholder="יופיע תמיד בתוך ההתראה">${esc(r.note||'')}</textarea>`)}
- ${acc('cat','קטגוריה',CATS[r.cat],`<div class="chips cats">${Object.keys(CATS).map(c=>`<button data-k="${c}" aria-pressed="${c==r.cat}">${CATS[c]}</button>`).join('')}</div>`)}</div>
- <div class="stack"><button class="big" id="test">לשלוח אחת עכשיו לדוגמה</button><button class="big alt del" id="del">מחיקת ההתראה</button></div></div>`,r.id);
+ draw('edit',`${hd($t('עריכה'),`<button class="sw" role="switch" aria-checked="${r.on}" aria-label="${$t('פעיל')}" data-sw="${esc(r.id)}"><i></i></button>`)}
+ <div class="who"><input id="name" value="${esc(r.name)}" placeholder="${$t('איך קוראים לזה?')}" maxlength="40" aria-label="${$t('שם')}"></div>
+ <div class="sheet"><button class="big" id="snd1">${$t('לשלוח לחבר')}</button><div style="margin-top:14px">${acc('times',$t('באילו שעות'),r.times.length==1?r.times[0]:r.times.length,`<div class="chips">${r.times.map((t,i)=>`<span class="t"><input type="time" id="t${i}" data-t="${i}" value="${t}" aria-label="${$t('שעה')}"><button data-dt="${i}" aria-label="${$t('מחיקת {0}',t)}">×</button></span>`).join('')}<button class="add" id="addt">${$t('הוספת שעה')}</button></div>
+ <div class="quick"><span>${$t('כל')}</span><select id="qn" aria-label="${$t('מרווח')}"><option value="30">${$t('חצי שעה')}</option><option value="60">${$t('שעה')}</option><option value="90">${$t('שעה וחצי')}</option><option value="120" selected>${$t('שעתיים')}</option><option value="180">${$t('3 שעות')}</option><option value="240">${$t('4 שעות')}</option></select><span>${$t('מ־')}</span><input type="time" id="qa" value="09:00" aria-label="${$t('משעה')}"><span>${$t('עד')}</span><input type="time" id="qb" value="21:00" aria-label="${$t('עד שעה')}"><button id="fill">${$t('למלא')}</button></div>`)}
+ ${r.date?acc('days',$t('באיזה תאריך'),dateName(r.date),`<div class="when"><input type="date" id="dt" value="${r.date}" min="${ymd(new Date)}" aria-label="${$t('תאריך')}"><button id="rep">${$t('לחזור כל שבוע')}</button></div>`):acc('days',$t('באילו ימים'),r.days.length==7?$t('כל יום'):r.days.length,`<div class="days">${DAYS.map((d,i)=>`<button data-d="${i}" aria-pressed="${r.days.includes(i)}">${d}</button>`).join('')}</div><button class="add" id="once" style="margin-top:10px">${$t('רק פעם אחת, בתאריך מסוים')}</button>`)}
+ ${acc('msgs',$t('מה יהיה כתוב'),r.msgs.length,`<div class="new"><textarea id="nm" rows="2" maxlength="240" placeholder="${$t('לכתוב כאן התראה משלך')}"></textarea><button id="addm">${$t('להוסיף')}</button></div>
+ ${r.msgs.map((m,i)=>`<div class="m"><textarea rows="1" id="m${i}" data-m="${i}" maxlength="240" aria-label="${$t('הודעה')}">${esc(m)}</textarea><button data-dm="${i}" aria-label="${$t('מחיקת הודעה')}">×</button></div>`).join('')}
+ <p class="note">${r.msgs.length>1?$t('בכל פעם תקפוץ אחת מהן באקראי.'):r.msgs.length?'':$t('צריך לפחות הודעה אחת כדי שמשהו יקפוץ.')}</p>`)}
+ ${acc('note',$t('טקסט קבוע משלי'),(r.note||'').trim()?$t('יש'):'',`<textarea class="inp" id="note" rows="2" maxlength="160" placeholder="${$t('יופיע תמיד בתוך ההתראה')}">${esc(r.note||'')}</textarea>`)}
+ ${acc('cat',$t('קטגוריה'),$t(CATS[r.cat]),`<div class="chips cats">${Object.keys(CATS).map(c=>`<button data-k="${c}" aria-pressed="${c==r.cat}">${$t(CATS[c])}</button>`).join('')}</div>`)}</div>
+ <div class="stack"><button class="big" id="test">${$t('לשלוח אחת עכשיו לדוגמה')}</button><button class="big alt del" id="del">${$t('מחיקת ההתראה')}</button></div></div>`,r.id);
  document.querySelectorAll('.m textarea').forEach(grow);scrollTo(0,y)}
 const grow=e=>{e.style.height='auto';e.style.height=e.scrollHeight+'px'};
 const open=r=>{for(const k of['times','days','msgs','note','cat'])opened.delete(k);if(!r.msgs.length)opened.add('msgs').add('times');edit(r);scrollTo(0,0)};
 const redo=()=>{save();edit(cur)};
 const norm=r=>r.times=[...new Set(r.times)].sort();
-function addMsg(){const v=$('#nm').value.trim();if(!v)return $('#nm').focus();cur.msgs.unshift(v);redo();toast('נוסף')}
+function addMsg(){const v=$('#nm').value.trim();if(!v)return $('#nm').focus();cur.msgs.unshift(v);redo();toast($t('נוסף'))}
 app.addEventListener('click',e=>{if(e.target.closest('.wm')&&view=='home')return scrollTo({top:0,behavior:calm?'auto':'smooth'});const b=e.target.closest('button');if(!b||pend)return;const d=b.dataset,r=cur;
  if(d.wn){when=d.wn=='1'?when||loc(new Date(Date.now()+36e5)):'';const y=scrollY;friends();return scrollTo(0,y)}
  if(d.un){if(d.ut)return go('unsend',d.ut,d.un);S.sends=S.sends.filter(x=>x.id!=d.un);save();return wa()}
  if(d.w){wa.t=READY[d.w];return wa()}
- if(b.id=='wcopy')return void navigator.clipboard.writeText($('#wmsg').value).then(()=>toast('הועתק'),()=>toast('ההעתקה נחסמה'));
+ if(b.id=='wcopy')return void navigator.clipboard.writeText($('#wmsg').value).then(()=>toast($t('הועתק')),()=>toast($t('ההעתקה נחסמה')));
  if('to' in d){to=d.to;return friends()}
  if(d.ac)return go('accept',d.ac);
- if(d.rm){if(b.dataset.sure||b.closest('.req,.m')){if(N)N.socialRemove(d.rm);to='';friends();return toast('הוסר')}b.dataset.sure=1;b.textContent='בטוח? לחיצה נוספת מסירה';return}
+ if(d.rm){if(b.dataset.sure||b.closest('.req,.m')){if(N)N.socialRemove(d.rm);to='';friends();return toast($t('הוסר'))}b.dataset.sure=1;b.textContent=$t('בטוח? לחיצה נוספת מסירה');return}
  if(d.r){$('#msg').value=READY[d.r];return}
  if(d.c){filter=d.c;return home()}
  if(d.k){r.cat=d.k;return redo()}
- if(d.l){const i=S.items.findIndex(x=>x.id==d.l),y=scrollY;if(i<0)S.items.push(make(LIB.find(t=>t.id==d.l),S.quiz||BASE));else{const x=S.items.splice(i,1)[0];toast('ההתראה הוסרה','ביטול',()=>{S.items.push(x);save();if(view=='lib')lib();else if(view=='home')home()})}save();lib();return scrollTo(0,y)}
+ if(d.l){const i=S.items.findIndex(x=>x.id==d.l),y=scrollY;if(i<0)S.items.push(make(LIB.find(t=>t.id==d.l),S.quiz||BASE));else{const x=S.items.splice(i,1)[0];toast($t('ההתראה הוסרה'),$t('ביטול'),()=>{S.items.push(x);save();if(view=='lib')lib();else if(view=='home')home()})}save();lib();return scrollTo(0,y)}
  if(d.o){const q=QUIZ[qi];if(!q.multi){ans[q.k]=d.o;quiz();if(calm)return qnext();pend=true;return void setTimeout(()=>{pend=false;turn('page',1,qnext)},260)}const a=ans[q.k]||[];ans[q.k]=a.includes(d.o)?a.filter(x=>x!=d.o):[...a,d.o];return quiz()}
  if(d.id){leaving();return turn('page',1,()=>open(S.items.find(x=>x.id==d.id)))}
+ if(d.lang)return turn('fade',d.lang==LANG?0:1,()=>{speak(d.lang);view=='join'?join(js):me()});
+ if(b.id=='night'){const on=!S.night;b.setAttribute('aria-checked',on);return void setTimeout(()=>turn('fade',1,()=>night(on)),calm?0:240)}
  if(d.zm){S.zan.on=d.zm!='0';if(S.zan.on)S.zan.much=+d.zm;save();const y=scrollY;me();return scrollTo(0,y)}
  if(d.ti!=null){const g=S.chat[+d.tm].ideas[+d.ti];if(g.id){S.items=S.items.filter(x=>x.id!=g.id);delete g.id}else{g.id='r'+Date.now()+d.ti;const{id,...v}=g;S.items.push({color:RED,on:true,days:[],...v,id,times:g.times.slice(),msgs:g.msgs.slice()})}save();const y=scrollY;chat();return scrollTo(0,y)}
- if(d.tall!=null){S.chat[+d.tall].ideas.forEach((g,i)=>{if(!g.id){g.id='r'+Date.now()+i;const{id,...v}=g;S.items.push({color:RED,on:true,days:[],...v,id,times:g.times.slice(),msgs:g.msgs.slice()})}});save();const y=scrollY;chat();toast('הכול נוסף לרשימה');return scrollTo(0,y)}
+ if(d.tall!=null){S.chat[+d.tall].ideas.forEach((g,i)=>{if(!g.id){g.id='r'+Date.now()+i;const{id,...v}=g;S.items.push({color:RED,on:true,days:[],...v,id,times:g.times.slice(),msgs:g.msgs.slice()})}});save();const y=scrollY;chat();toast($t('הכול נוסף לרשימה'));return scrollTo(0,y)}
  if(d.ex){$('#cq').value=d.ex;return send()}
  if(d.go)return goTo(d.go);
  if(d.snd)return card(S.items.find(x=>x.id==d.snd));
- if(d.nt){const x=S.items.find(x=>x.id==d.nt),i=document.createElement('textarea');i.className='inp ni';i.dataset.ni=x.id;i.rows=2;i.maxLength=160;i.placeholder='למשל: לשאול מה שלום הברך';i.value=x.note||'';i.setAttribute('aria-label','טקסט משלי');b.replaceWith(i);i.focus();return}
+ if(d.nt){const x=S.items.find(x=>x.id==d.nt),i=document.createElement('textarea');i.className='inp ni';i.dataset.ni=x.id;i.rows=2;i.maxLength=160;i.placeholder=$t('למשל: לשאול מה שלום הברך');i.value=x.note||'';i.setAttribute('aria-label',$t('טקסט משלי'));b.replaceWith(i);i.focus();return}
  if(d.sw){const x=S.items.find(x=>x.id==d.sw);x.on=!x.on;save();if(r)b.setAttribute('aria-checked',x.on);else home();return}
  if(d.dt){r.times.splice(d.dt,1);return redo()}
- if(d.dm){const i=+d.dm,m=r.msgs.splice(i,1)[0];redo();return toast('ההודעה נמחקה','ביטול',()=>{r.msgs.splice(i,0,m);save();if(cur==r)edit(r)})}
+ if(d.dm){const i=+d.dm,m=r.msgs.splice(i,1)[0];redo();return toast($t('ההודעה נמחקה'),$t('ביטול'),()=>{r.msgs.splice(i,0,m);save();if(cur==r)edit(r)})}
  if(d.d){const k=+d.d;r.days=r.days.includes(k)?r.days.filter(x=>x!=k):[...r.days,k];return redo()}
  switch(b.id){
  case'perm':N.askPermission();break;
  case'add':{const x={id:'r'+Date.now(),cat:filter=='all'?'daily':filter,name:'',color:RED,on:true,times:['10:00'],days:[...EV],msgs:[]};S.items.push(x);save();homeY=-1;turn('page',1,()=>{open(x);$('#name').focus()});break}
  case'back':back();break;
  case'setname':{const v=$('#myname').value.trim();if(!v){$('#myname').focus();break}if(N)N.socialName(v);friends();scrollTo(0,0);break}
- case'rename':{const s=soc();b.outerHTML=`<input id="myname" class="inp" maxlength="30" value="${esc(s.name)}" aria-label="השם שלך"><button class="big" id="setname">לשמור שם</button>`;break}
+ case'rename':{const s=soc();b.outerHTML=`<input id="myname" class="inp" maxlength="30" value="${esc(s.name)}" aria-label="${$t('השם שלך')}"><button class="big" id="setname">${$t('לשמור שם')}</button>`;break}
  case'share':invite();break;
  case'fadd':go('add',$('#fcode').value);break;
- case'wplan':{const v=$('#wmsg').value.trim(),at=whenAt();if(!v){$('#wmsg').focus();break}if(at<0)break;S.sends=[...(S.sends||[]).slice(-50),{id:String(Date.now()),text:v,at}];when='';save();wa();toast('תוזמן ל'+day(at));break}
+ case'wplan':{const v=$('#wmsg').value.trim(),at=whenAt();if(!v){$('#wmsg').focus();break}if(at<0)break;S.sends=[...(S.sends||[]).slice(-50),{id:String(Date.now()),text:v,at}];when='';save();wa();toast($t('תוזמן ל{0}',day(at)));break}
  case'fsend':{const v=$('#msg').value.trim(),at=whenAt();if(at<0)break;if(v)go('send',to,at+'|'+v);else $('#msg').focus();break}
  case'lib':goTo('lib');break;
  case'once':r.date=ymd(plusDays(new Date,1));redo();break;
@@ -455,7 +499,7 @@ app.addEventListener('click',e=>{if(e.target.closest('.wm')&&view=='home')return
  case'csend':send();break;
  case'cclear':S.chat=[];save();chat();break;
  case'inst':N.install().then(()=>home());break;
- case'cal':N.calendar().then(r=>toast({'':'הקובץ ירד. פותחים אותו ומאשרים הוספה.',empty:'אין כרגע התראות פעילות',none:'כאן אי אפשר להוריד. כדאי לפתוח את האתר בדפדפן.',no:'ההורדה בוטלה'}[r]));break;
+ case'cal':N.calendar().then(r=>toast({'':$t('הקובץ ירד. פותחים אותו ומאשרים הוספה.'),empty:$t('אין כרגע התראות פעילות'),none:$t('כאן אי אפשר להוריד. כדאי לפתוח את האתר בדפדפן.'),no:$t('ההורדה בוטלה')}[r]));break;
  case'quiz':goTo('quiz');break;
  case'qnext':turn('page',1,qnext);break;
  case'qback':onBack();break;
@@ -464,36 +508,37 @@ app.addEventListener('click',e=>{if(e.target.closest('.wm')&&view=='home')return
  case'jskip':turn('page',1,()=>{if(js==2){S.user.bday=null;save();afterBday()}else join(4)});break;
  case'menub':menu();break;
  case'me':goTo('me');break;
- case'wipe':if(!b.dataset.sure){b.dataset.sure=1;b.textContent='בטוח? לחיצה נוספת מוחקת הכול';break}{const s=soc();if(N)[...(s.friends||[]),...(s.reqs||[])].forEach(f=>N.socialRemove(f.topic));S={v:1,items:[],quiz:null};save();join(0);scrollTo(0,0)}break;
+ case'wipe':if(!b.dataset.sure){b.dataset.sure=1;b.textContent=$t('בטוח? לחיצה נוספת מוחקת הכול');break}{const s=soc();if(N)[...(s.friends||[]),...(s.reqs||[])].forEach(f=>N.socialRemove(f.topic));S={v:1,items:[],quiz:null,lang:S.lang,night:S.night};save();join(0);scrollTo(0,0)}break;
  case'addt':{const l=r.times[r.times.length-1]||'09:00',h=(+l.slice(0,2)+1)%24,t=String(h).padStart(2,0)+l.slice(2);r.times.push(t);norm(r);redo();const el=$('#t'+r.times.indexOf(t));try{el.showPicker()}catch(_){el.focus()}break}
- case'fill':{const p=s=>+s.slice(0,2)*60+ +s.slice(3),a=$('#qa').value,z=$('#qb').value;if(!a||!z)break;let A=p(a),Z=p(z);if(Z<A)Z+=1440;const o=[],old=r.times;for(let m=A;m<=Z;m+=+$('#qn').value)o.push(String(Math.floor(m/60)%24).padStart(2,0)+':'+String(m%60).padStart(2,0));r.times=o;norm(r);redo();toast(o.length+' שעות נקבעו','ביטול',()=>{r.times=old;save();if(cur==r)edit(r)});break}
+ case'fill':{const p=s=>+s.slice(0,2)*60+ +s.slice(3),a=$('#qa').value,z=$('#qb').value;if(!a||!z)break;let A=p(a),Z=p(z);if(Z<A)Z+=1440;const o=[],old=r.times;for(let m=A;m<=Z;m+=+$('#qn').value)o.push(String(Math.floor(m/60)%24).padStart(2,0)+':'+String(m%60).padStart(2,0));r.times=o;norm(r);redo();toast($t('{0} שעות נקבעו',o.length),$t('ביטול'),()=>{r.times=old;save();if(cur==r)edit(r)});break}
  case'addm':addMsg();break;
- case'down':scrollTo({top:$('.sheet').offsetTop-65,behavior:calm?'auto':'smooth'});break;
+ case'down':scrollTo({top:$('.sheet').offsetTop-$('.hd').offsetHeight+1,behavior:calm?'auto':'smooth'});break;
  case'snd1':card(r);break;
- case'test':{const nt=(r.note||'').trim(),m=r.msgs.filter(x=>x.trim());if(!m.length&&nt)m.push(nt);if(!m.length){toast('קודם צריך לכתוב הודעה');break}if(N&&!N.allowed()){N.askPermission();break}const t0=m[Math.floor(Math.random()*m.length)],t=nt&&nt!=t0?t0+'\n'+nt:t0;if(N)N.test(r.name||'zanzullie',t,r.color);else toast(t);break}
- case'del':{const i=S.items.indexOf(r);S.items.splice(i,1);save();back();toast('נמחק','ביטול',()=>{S.items.splice(i,0,r);save();if(view=='home')home()})}}});
+ case'test':{const nt=(r.note||'').trim(),m=r.msgs.filter(x=>x.trim());if(!m.length&&nt)m.push(nt);if(!m.length){toast($t('קודם צריך לכתוב הודעה'));break}if(N&&!N.allowed()){N.askPermission();break}const t0=m[Math.floor(Math.random()*m.length)],t=nt&&nt!=t0?t0+'\n'+nt:t0;if(N)N.test(r.name||'zanzullie',t,r.color);else toast(t);break}
+ case'del':{const i=S.items.indexOf(r);S.items.splice(i,1);save();back();toast($t('נמחק'),$t('ביטול'),()=>{S.items.splice(i,0,r);save();if(view=='home')home()})}}});
 app.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id=='uname'){S.user={...(S.user||{since:ymd(new Date)}),name:t.value.trim()};party();save();return}if(t.id=='wmsg'){wa.t=t.value;if($('#wgo'))$('#wgo').href=wa.h(t.value);return}if(d.ni){S.items.find(x=>x.id==d.ni).note=t.value;save();return}if(t.id=='note'){cur.note=t.value;save();return}if(t.id=='name')cur.name=t.value;else if(d.m){cur.msgs[d.m]=t.value;grow(t)}else return;save()});
-app.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(t.id=='bd'||t.id=='bm'){if(view!='me')return;const v=readBday();if(v||!($('#bd').value&&$('#bm').value)){S.user={...(S.user||{since:ymd(new Date)}),bday:v};party();save();if(v)toast('נשמר')}return}if(t.id=='dt'){if(t.value){cur.date=t.value;redo()}return}if(t.id=='at'){if(t.value)when=t.value;return}if(d.t){if(t.value)cur.times[d.t]=t.value;norm(cur);redo()}else if(d.m&&!t.value.trim()){cur.msgs.splice(d.m,1);redo()}});
+app.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(t.id=='bd'||t.id=='bm'){if(view!='me')return;const v=readBday();if(v||!($('#bd').value&&$('#bm').value)){S.user={...(S.user||{since:ymd(new Date)}),bday:v};party();save();if(v)toast($t('נשמר'))}return}if(t.id=='dt'){if(t.value){cur.date=t.value;redo()}return}if(t.id=='at'){if(t.value)when=t.value;return}if(d.t){if(t.value)cur.times[d.t]=t.value;norm(cur);redo()}else if(d.m&&!t.value.trim()){cur.msgs.splice(d.m,1);redo()}});
 app.addEventListener('focusout',e=>{if(e.target.dataset.ni&&view=='home')setTimeout(()=>{if(view=='home'&&!document.activeElement.dataset.ni){const y=scrollY;home();scrollTo(0,y)}},150)});
 app.addEventListener('toggle',e=>{const k=e.target.dataset.acc;if(!k)return;if(e.target.open){opened.add(k);e.target.querySelectorAll('.m textarea').forEach(grow)}else opened.delete(k)},true);
 app.addEventListener('submit',e=>{e.preventDefault();if(pend)return;const v=$('#hq').value.trim();leaving();turn('slide',1,()=>{chat();if(v){$('#cq').value=v;send()}else $('#cq').focus();scrollTo(0,9e9)})});
 app.addEventListener('keydown',e=>{if(e.target.id=='cq'&&e.key=='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();send()}});
-window.onBack=()=>{if(pend)return true;if($(CARD)){closeCard();return true}const mm=$('#menu:not([data-out])');if(mm){leave(mm,'100% 0');return true}if(view=='home'||(view=='join'&&(!js||js>3)))return false;if(view=='join'){turn('page',-1,()=>join(js==3?2:js-1));return true}if(view=='quiz'&&!qi&&joining){turn('page',-1,()=>join(2));return true}if(view=='quiz'&&qi){turn('page',-1,()=>{qi--;quiz();scrollTo(0,0)});return true}back();return true};
+window.onBack=()=>{if(pend)return true;if($(CARD)){closeCard();return true}const mm=$('#menu:not([data-out])');if(mm){leave(mm,SIDE());return true}if(view=='home'||(view=='join'&&(!js||js>3)))return false;if(view=='join'){turn('page',-1,()=>join(js==3?2:js-1));return true}if(view=='quiz'&&!qi&&joining){turn('page',-1,()=>join(2));return true}if(view=='quiz'&&qi){turn('page',-1,()=>{qi--;quiz();scrollTo(0,0)});return true}back();return true};
 window.say=t=>toast(t);window.adopt=()=>{try{const n=JSON.parse(N.load());if(n&&n.items){S=n;if(S.quiz)wakeHer();if(view=='friends'&&N.inClaude)wa();else if(joining&&S.user&&S.quiz){joining=false;home()}else if(!joining&&view!='friends'&&view!='lib'&&view!='chat')home();else window.refresh()}}catch(e){}};
 // The Android app fetches newer screens by itself and says so here.
-window.fresh=()=>toast('יש גרסה חדשה','לרענן',()=>N.reload());window.needShell=()=>toast('יש עדכון גדול יותר, שצריך להתקין','להורדה',()=>N.getShell());
+window.fresh=()=>toast($t('יש גרסה חדשה'),$t('לרענן'),()=>N.reload());window.needShell=()=>toast($t('יש עדכון גדול יותר, שצריך להתקין'),$t('להורדה'),()=>N.getShell());
 window.refresh=()=>{if(view=='home')home();else if(view=='join'&&js==3&&N.allowed())join(4)};
-const ready=()=>S.user&&S.quiz;if(ready()){const y=S.items.find(x=>x.id=='bday');if(S.user.bday&&(!y||y.date<ymd(new Date))){party();save(true)}}
+const ready=()=>S.user&&S.quiz;{const e=N&&N.insets?N.insets().split(','):[];if(e[1])bars(+e[0],+e[1]);if(N&&N.night)N.night(!!S.night)}
+if(ready()){const y=S.items.find(x=>x.id=='bday');if(S.user.bday&&(!y||y.date<ymd(new Date))){party();save(true)}}
 const begin=()=>ready()?home():join(0);
 function intro(){const root=document.documentElement,el=document.createElement('div'),sp=(t,s)=>[...t.split(s)].map((c,i)=>`<i style="--i:${i}">${c}</i>`).join(s||'');
  el.id='intro';el.setAttribute('aria-hidden','true');el.innerHTML=`<div class="bg"></div><div class="ch"><span class="ring"></span><span class="dot"></span></div><div class="wm">${sp('ZANZULLIE','')}</div><div class="ln"></div><div class="sl">${sp('do note forget',' ')}</div>`;
  document.body.append(el);root.classList.add('hold');begin();let gone=false;
- const done=()=>{el.remove();root.classList.remove('hold')};
+ const done=()=>{el.remove();root.classList.remove('hold');past()};
  const box=e=>{const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect()};
  const fly=()=>{if(gone)return;gone=true;clearTimeout(t);removeEventListener('keydown',fly);shown='';begin();scrollTo(0,0);
   const o={duration:950,easing:'cubic-bezier(.6,0,.16,1)',fill:'both'},to=(a,b)=>{if(!a.width||!b.width)return null;const s=b.width/a.width;return`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(${s})`};
   const wm=$('#intro .wm'),sl=$('#intro .sl'),T=[[wm,$('#app .hd .wm b,.jw')],[sl,$('#app .hd .wm small,.js')]];
-  for(const[a,b]of T){const m=b&&to(box(a),box(b));a.animate(m?[{transform:'none'},{transform:m,...(view=='home'&&innerWidth<900?{color:'#fff'}:{})}]:[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-24px)'}],m?o:{...o,duration:450})}
+  for(const[a,b]of T){const m=b&&to(box(a),box(b));a.animate(m?[{transform:'none'},{transform:m}]:[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-24px)'}],m?o:{...o,duration:450})}
   for(const q of['.ln','.dot'])$('#intro '+q).animate([{opacity:1},{opacity:0}],{duration:250,fill:'both'});$('#intro .bg').animate([{opacity:1},{opacity:0}],{duration:800,easing:'ease',fill:'both'});
   setTimeout(done,960)};
  const t=setTimeout(fly,2500);el.addEventListener('pointerdown',fly);addEventListener('keydown',fly)}

@@ -60,4 +60,4 @@ const zanAt=(z,d)=>Array.from({length:zanN(z.much)},(_,i)=>{const x=((d.getFullY
 const zanTimes=(z,now)=>[-1,0,1,2].flatMap(k=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k);return zanAt(z,d).map(m=>new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,m))});
 const zanSuits=(t,l)=>{const h=t.getHours(),n=h<5?h+24:h,day=new Date(t-(h<5?864e5:0)).getDay();return n>=l[0]&&n<l[1]&&(l[3]==null||l[3]==day)};
 let zanLast=[];
-const zanLine=t=>{const fit=ZAN.filter(l=>zanSuits(t,l)).map(l=>l[2]),f=fit.filter(s=>!zanLast.includes(s)),p=f.length?f:fit.length?fit:ZAN.slice(4,7).map(l=>l[2]),s=p[Math.floor(Math.random()*p.length)];zanLast=[...zanLast,s].slice(-10);return s};
+const zanLine=t=>{const fit=ZAN.filter(l=>zanSuits(t,l)).map(l=>$t(l[2])),f=fit.filter(s=>!zanLast.includes(s)),p=f.length?f:fit.length?fit:ZAN.slice(4,7).map(l=>$t(l[2])),s=p[Math.floor(Math.random()*p.length)];zanLast=[...zanLast,s].slice(-10);return s};

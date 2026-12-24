@@ -11,7 +11,7 @@
 @font-face{font-family:Outfit;src:url(outfit-la.woff2);font-weight:100 900}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:#fff;color:#16150f;font:400 16px/1.6 Num,Raleway,Hb,sans-serif;font-feature-settings:"lnum" 1;display:flex;flex-direction:column;padding:34px 24px 40px;max-width:560px;margin:auto}
-html{background:#fff}
+html{background:#fff}[dir=ltr] .w,[dir=ltr] .s{text-align:left}[dir=ltr] a.b{letter-spacing:.14em}nav{display:flex;gap:22px;margin-bottom:30px}nav button{font:500 14px/1.4 Raleway,Hb,sans-serif;letter-spacing:.04em;color:#8a857c;background:none;border:0;border-bottom:1.5px solid transparent;padding:8px 2px;cursor:pointer}nav [aria-pressed=true]{color:#6e1f2a;border-color:#6e1f2a}
 .w{font:300 20px/1.4 Outfit,sans-serif;letter-spacing:.36em;direction:ltr;text-align:right;margin-right:-.36em}.s{font-size:13px;letter-spacing:.14em;color:#6b665d;direction:ltr;text-align:right}
 h1{font:200 40px/1.15 Num,Outfit,Hb,sans-serif;margin:9vh 0 22px}
 a.b{position:relative;display:grid;place-items:center;min-height:62px;color:#16150f;text-decoration:none;font-size:16px;font-weight:500;letter-spacing:.2em}a.b::after{content:"";position:absolute;left:30%;right:30%;bottom:10px;height:1.5px;background:currentColor;transition:transform .4s cubic-bezier(.22,1,.36,1)}a.b:active::after{transform:scaleX(1.7)}
@@ -21,10 +21,11 @@ a:not(.b){color:#16150f;text-decoration:none;border-bottom:1px solid rgba(22,21,
 :focus-visible{outline:2px solid #b8975a;outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){@keyframes up{from{opacity:0;translate:0 22px}}body>*{animation:up .9s cubic-bezier(.22,.8,.24,1) both}h1{animation-delay:.08s}.b{animation-delay:.16s}@keyframes line{from{transform:scaleX(0)}}a.b::after{animation:line 1.1s cubic-bezier(.22,.8,.24,1) .6s both}ol{animation-delay:.24s}}
 </style></head><body>
+<nav></nav>
 <div class="w">ZANZULLIE</div><div class="s">do note forget</div>
 <h1>להוריד את האפליקציה</h1>
 <a class="b" href="zanzullie.apk" download="zanzullie.apk">להוריד לאנדרואיד</a>
-<p class="k">גרסה 5.2. מתקינים פעם אחת, ומכאן היא מתעדכנת לבד.</p>
+<p class="k">גרסה 5.3. מתקינים פעם אחת, ומכאן היא מתעדכנת לבד.</p>
 <ol>
 <li><span>אם הדפדפן שואל אם לשמור את הקובץ, בוחרים <b>הורדה בכל זאת</b>.</span></li>
 <li><span>פותחים את <b>zanzullie.apk</b> מההתראה של ההורדה, או מתיקיית ההורדות.</span></li>
@@ -32,4 +33,12 @@ a:not(.b){color:#16150f;text-decoration:none;border-bottom:1px solid rgba(22,21,
 </ol>
 <p>הכפתור לא מגיב? <a href="https://github.com/sheemeesh8/zanzullie/raw/main/zanzullie.apk">להוריד מקישור חלופי</a></p>
 <p>באייפון: פותחים את <a href="./">האתר</a> בספארי, לוחצים על שיתוף ובוחרים ״הוספה למסך הבית״.</p>
-</body></html>
+<script>
+// The same page in the language the app speaks: from the link, from the site's own settings, or as chosen here.
+{const T={en:['Get the app','Download for Android','Version 5.3. Install once, and from then on it updates itself.','If the browser asks whether to keep the file, choose <b>Download anyway</b>.','Open <b>zanzullie.apk</b> from the download notification, or from the Downloads folder.','If the phone blocks it, go to settings from the message and allow the browser to install apps. Then go back and tap <b>Install</b>.','Button not working? <a href="https://github.com/sheemeesh8/zanzullie/raw/main/zanzullie.apk">Use another link</a>','On iPhone: open <a href="./">the site</a> in Safari, tap Share and choose “Add to Home Screen”.'],
+fr:['Télécharger l’appli','Télécharger pour Android','Version 5.3. On l’installe une fois, puis elle se met à jour toute seule.','Si le navigateur demande s’il faut garder le fichier, choisis <b>Télécharger quand même</b>.','Ouvre <b>zanzullie.apk</b> depuis la notification de téléchargement, ou depuis le dossier Téléchargements.','Si le téléphone bloque, va dans les réglages depuis le message et autorise le navigateur à installer des applis. Reviens ensuite et touche <b>Installer</b>.','Le bouton ne répond pas ? <a href="https://github.com/sheemeesh8/zanzullie/raw/main/zanzullie.apk">Utiliser un autre lien</a>','Sur iPhone : ouvre <a href="./">le site</a> dans Safari, touche Partager puis « Sur l’écran d’accueil ».'],
+es:['Descargar la app','Descargar para Android','Versión 5.3. Se instala una vez y desde entonces se actualiza sola.','Si el navegador pregunta si quieres guardar el archivo, elige <b>Descargar de todos modos</b>.','Abre <b>zanzullie.apk</b> desde la notificación de descarga o desde la carpeta Descargas.','Si el móvil lo bloquea, entra en los ajustes desde el mensaje y permite que el navegador instale apps. Después vuelve y toca <b>Instalar</b>.','¿El botón no responde? <a href="https://github.com/sheemeesh8/zanzullie/raw/main/zanzullie.apk">Usar otro enlace</a>','En iPhone: abre <a href="./">la web</a> en Safari, toca Compartir y elige «Añadir a pantalla de inicio».']};
+const E=[...document.querySelectorAll('h1,a.b,.k,li>span,body>p:not(.k)')];T.he=E.map(e=>e.innerHTML);const nav=document.querySelector('nav');
+const say=l=>{E.forEach((e,i)=>e.innerHTML=T[l][i]);document.documentElement.lang=l;document.documentElement.dir=l=='he'?'rtl':'ltr';document.title=T[l][0]+' · zanzullie';nav.innerHTML='';for(const[k,n]of[['he','עברית'],['en','English'],['fr','Français'],['es','Español']]){const b=document.createElement('button');b.textContent=n;b.lang=k;b.setAttribute('aria-pressed',k==l);b.onclick=()=>say(k);nav.append(b)}};
+let l=new URLSearchParams(location.search).get('l');if(!l)try{l=JSON.parse(localStorage.dnf||'{}').lang}catch(e){}say(T[l]?l:'he')}
+</script></body></html>

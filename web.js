@@ -11,11 +11,11 @@ let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e
 let ac;addEventListener('pointerdown',()=>{try{ac=ac||new AudioContext;ac.resume()}catch(e){}},{passive:true});
 function chime(){if(!ac||ac.state!='running')return;[660,990].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.13;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.45)})}
 function show(title,text,color,tag,link){
- if(canPush()&&Notification.permission=='granted'){const o={body:text,tag:tag||title,icon:'icon.png',dir:'rtl',lang:'he'};try{sw?sw.showNotification(title,o):new Notification(title,o)}catch(e){}}
+ if(canPush()&&Notification.permission=='granted'){const o={body:text,tag:tag||title,icon:'icon.png',dir:LANG=='he'?'rtl':'ltr',lang:LANG};try{sw?sw.showNotification(title,o):new Notification(title,o)}catch(e){}}
  let box=document.getElementById('pops');if(!box){box=document.createElement('div');box.id='pops';box.setAttribute('role','alert');document.body.append(box)}
  const el=document.createElement('div');if(tag=='zan')el.className='her';
  const b=document.createElement('div'),s=document.createElement('strong'),p=document.createElement('p'),z=document.createElement('button'),x=document.createElement('button');
- s.textContent=title;p.textContent=text;z.textContent='עוד 10 דקות';x.textContent='סגור';b.append(s,p);if(link){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent='לשלוח בוואטסאפ';b.append(a)}if(!/^f/.test(tag||'')||tag=='funny'||tag=='food'||tag=='friend')b.append(z);b.append(x);el.append(b);box.prepend(el);if(/^f./.test(tag||'')&&!/^(food|friend|funny)$/.test(tag))setTimeout(()=>el.remove(),9e3);
+ s.textContent=title;p.textContent=text;z.textContent=$t('עוד 10 דקות');x.textContent=$t('סגור');b.append(s,p);if(link){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent=$t('לשלוח בוואטסאפ');b.append(a)}if(!/^f/.test(tag||'')||tag=='funny'||tag=='food'||tag=='friend')b.append(z);b.append(x);el.append(b);box.prepend(el);if(/^f./.test(tag||'')&&!/^(food|friend|funny)$/.test(tag))setTimeout(()=>el.remove(),9e3);
  while(box.children.length>4)box.lastChild.remove();
  x.onclick=()=>el.remove();z.onclick=()=>{el.remove();setTimeout(()=>show(title,text,color,tag,link),6e5)};chime()}
 
@@ -28,7 +28,7 @@ function tick(){const now=Date.now(),from=Math.max(last,now-36e5),d=data();last=
  for(const r of d.items)if(usable(r))for(const t of r.times)for(const k of[0,-1]){const[h,m]=t.split(':'),n=new Date(now),x=new Date(n.getFullYear(),n.getMonth(),n.getDate()+k,h,m);
   if(x>from&&x<=now&&(r.date?ymd(x)==r.date:r.days.includes(x.getDay()))){let ms=lines(r);if(ms.length>1)ms=ms.filter(s=>s!=lastMsg[r.id]);const s=lastMsg[r.id]=ms[Math.floor(Math.random()*ms.length)];show(r.name||'zanzullie',withNote(r,s),r.color,r.id)}}
  if(d.zan&&d.zan.on)for(const x of zanTimes(d.zan,new Date(now)))if(x>from&&x<=now)show('zanzullie',zanLine(x),'','zan');
- for(const s of d.sends||[])if(s.at>from&&s.at<=now)show('הגיע הזמן לשלוח לחבר',s.text,'','s'+s.id,WA(s.text));
+ for(const s of d.sends||[])if(s.at>from&&s.at<=now)show($t('הגיע הזמן לשלוח לחבר'),s.text,'','s'+s.id,WA(s.text));
  due()}
 const WA=t=>'https://wa.me/?text='+encodeURIComponent('zanzullie: '+t);
 setInterval(tick,5000);document.addEventListener('visibilitychange',tick);
@@ -43,7 +43,7 @@ function ics(d,now=new Date){const tz=Intl.DateTimeFormat().resolvedOptions().ti
   for(const t of r.times)for(let i=0;i<v;i++){const mine=days.filter((_,k)=>k%v==i),[h,m]=t.split(':');let x;for(let k=0;k<8;k++){x=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k,h,m);if(x>now&&mine.includes(x.getDay()))break}
    n++;L.push('BEGIN:VEVENT',`UID:${r.id}-${t.replace(':','')}-${i}@do-note-forget`,'DTSTAMP:'+utc(now),`DTSTART;TZID=${tz}:${stamp(x)}`,'DURATION:PT5M',`RRULE:FREQ=WEEKLY;UNTIL=${utc(end)};BYDAY=${mine.map(k=>BY[k]).join(',')}`,'SUMMARY:'+txt(ms[slot++%ms.length]),'DESCRIPTION:'+txt((r.note?r.note+'\n':'')+(r.name||'')+' · zanzullie: do note forget'),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:'+txt(r.name||'zanzullie'),'END:VALARM','END:VEVENT')}}
  if(d.zan&&d.zan.on)for(let k=0;k<7;k++){const day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k);zanAt(d.zan,day).forEach((m,i)=>{const x=new Date(day.getFullYear(),day.getMonth(),day.getDate(),0,m);if(x<=now)return;n++;L.push('BEGIN:VEVENT',`UID:zan-${k}-${i}@do-note-forget`,'DTSTAMP:'+utc(now),`DTSTART;TZID=${tz}:${stamp(x)}`,'DURATION:PT5M',`RRULE:FREQ=WEEKLY;UNTIL=${utc(end)};BYDAY=${BY[x.getDay()]}`,'SUMMARY:'+txt(zanLine(x)),'DESCRIPTION:zanzullie','TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:zanzullie','END:VALARM','END:VEVENT')})}
- for(const s of d.sends||[])if(s.at>now){n++;L.push('BEGIN:VEVENT',`UID:s${s.id}@do-note-forget`,'DTSTAMP:'+utc(now),`DTSTART;TZID=${tz}:${stamp(new Date(s.at))}`,'DURATION:PT5M','SUMMARY:'+txt('לשלוח לחבר: '+s.text),'DESCRIPTION:'+txt(WA(s.text)),'URL:'+WA(s.text),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:zanzullie','END:VALARM','END:VEVENT')}
+ for(const s of d.sends||[])if(s.at>now){n++;L.push('BEGIN:VEVENT',`UID:s${s.id}@do-note-forget`,'DTSTAMP:'+utc(now),`DTSTART;TZID=${tz}:${stamp(new Date(s.at))}`,'DURATION:PT5M','SUMMARY:'+txt($t('לשלוח לחבר: {0}',s.text)),'DESCRIPTION:'+txt(WA(s.text)),'URL:'+WA(s.text),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:zanzullie','END:VALARM','END:VEVENT')}
  L.push('END:VCALENDAR');return{n,text:L.map(fold).join('\r\n')+'\r\n'}}
 async function calendar(){const c=ics(data()||{items:[]});if(!c.n)return'empty';const filename='zanzullie.ics';
  if(inClaude){const dl=await claude.use('downloads');if(!dl)return'none';try{await dl.save({filename,data:new Blob([c.text],{type:'text/calendar'})})}catch(e){return'no'}return''}
@@ -77,11 +77,11 @@ const act={
  async accept(topic){let d=soc();const r=d.reqs.find(by(topic));if(!r)return'';await post(topic,r.key,pkt(d,'ok',r.tok));d=soc();d.reqs=d.reqs.filter(not(topic));d.friends=[...d.friends.filter(not(topic)),{...r,ok:true}];put(d);return''},
  async unsend(topic,id){const me=soc(),f=me.friends.find(by(topic));if(f)await post(topic,f.key,pkt(me,'del',f.tok,{id}));const d=soc();d.log=d.log.filter(x=>x.topic!=topic||x.n!=id);put(d);return''},
  async send(topic,b){const k=b.indexOf('|'),at=+b.slice(0,k),text=cut(b.slice(k+1),240);let n=0,bad;if(!text)return 0;const me=soc();for(const f of me.friends)if(f.ok&&(!topic||f.topic==topic)){const p=pkt(me,'msg',f.tok,at?{text,at}:{text});try{await post(f.topic,f.key,p);n++}catch(e){bad=1;continue}const d=soc();log(d,f.topic,true,text,at,p.n);put(d)}if(!n&&bad)throw 0;return n}};
-function handle(d,p){const{t,from,tok,key}=p,name=cut(p.name,30)||'מישהו';if(!/^[0-9a-f]{20}$/.test(from)||!/^[0-9a-f]{32}$/.test(tok))return;const f=d.friends.find(by(from));
- if(t=='hi'){if(!/^[0-9a-f]{32}$/.test(key)||from==d.topic)return;if(f){if(f.ok||key!=f.key)return;if(tok>f.tok)f.tok=tok;f.name=name;f.ok=true;return[name,'עכשיו אתם חברים. אפשר לשלוח התראות.']}
-  if(d.reqs.some(by(from))||d.reqs.length>=30)return;d.reqs.push({topic:from,key,tok,name});d.unread=(d.unread||0)+1;return['בקשת חברות',name+' רוצה לשלוח לך התראות']}
+function handle(d,p){const{t,from,tok,key}=p,name=cut(p.name,30)||$t('מישהו');if(!/^[0-9a-f]{20}$/.test(from)||!/^[0-9a-f]{32}$/.test(tok))return;const f=d.friends.find(by(from));
+ if(t=='hi'){if(!/^[0-9a-f]{32}$/.test(key)||from==d.topic)return;if(f){if(f.ok||key!=f.key)return;if(tok>f.tok)f.tok=tok;f.name=name;f.ok=true;return[name,$t('עכשיו אתם חברים. אפשר לשלוח התראות.')]}
+  if(d.reqs.some(by(from))||d.reqs.length>=30)return;d.reqs.push({topic:from,key,tok,name});d.unread=(d.unread||0)+1;return[$t('בקשת חברות'),$t('{0} רוצה לשלוח לך התראות',name)]}
  if(!f||tok!=f.tok)return;
- if(t=='ok'){if(f.ok)return;f.name=name;f.ok=true;return[name,'אישרו אותך! אפשר לשלוח התראות.']}
+ if(t=='ok'){if(f.ok)return;f.name=name;f.ok=true;return[name,$t('אישרו אותך! אפשר לשלוח התראות.')]}
  if(t=='del'){d.later=d.later.filter(x=>x.topic!=from||x.n!=p.id);return}
  if(t=='msg'&&f.ok){const text=cut(p.text,240);if(!text)return;f.name=name;const now=Date.now();if(+p.at>now+5e3){if(p.at<now+400*864e5&&d.later.length<200)d.later.push({topic:from,n:p.n,text,at:+p.at});return}log(d,from,false,text,0,p.n);d.unread=(d.unread||0)+1;return[name,text]}}
 let polling=false;
@@ -101,5 +101,5 @@ window.Native={web:true,inClaude,installed:()=>matchMedia('(display-mode:standal
  socialRead(){const d=soc();if(d.unread){d.unread=0;put(d)}},
  socialRemove(t){const d=soc();for(const k of['friends','reqs','log','later'])d[k]=d[k].filter(not(t));put(d)},
  socialDo(op,a,b){act[op](a,b).then(r=>onSocial(op,String(r)),()=>onSocial(op,'net'))},
- share(t){t+='\n'+location.href.split('#')[0];if(navigator.share)navigator.share({text:t}).catch(()=>{});else navigator.clipboard.writeText(t).then(()=>window.say('ההודעה הועתקה. אפשר להדביק אותה בצ׳אט.'),()=>window.say('ההעתקה נחסמה'))}};
+ share(t){t+='\n'+location.href.split('#')[0];if(navigator.share)navigator.share({text:t}).catch(()=>{});else navigator.clipboard.writeText(t).then(()=>window.say($t('ההודעה הועתקה. אפשר להדביק אותה בצ׳אט.')),()=>window.say($t('ההעתקה נחסמה')))}};
 }
