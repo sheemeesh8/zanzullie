@@ -285,7 +285,7 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04) 45%,rgba(255,255,255,.1));-webkit-backdrop-filter:blur(4px) saturate(160%);backdrop-filter:blur(4px) saturate(160%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);pointer-events:none}
 /* home on a phone, as Moravchick does it: the film fills the screen and stays put while the page slides up over it. The header lies on the film in white; the tabs come in once the film is crossed */
 @media(max-width:899px){
-[data-v=home] .hero{position:sticky;top:0;z-index:0;margin-top:calc(-1*var(--hh) - 1px);height:100vh;height:100svh}
+[data-v=home] .hero{position:sticky;top:0;z-index:0;margin-top:calc(-1*var(--hh) - 1px);height:100vh;height:var(--tall,100svh)}
 [data-v=home] #app>.sheet{margin-top:-6px;padding-top:6px}
 [data-v=home] #app>.ps,[data-v=home] #app>.sheet{position:relative;z-index:1;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
 [data-v=home] .tb{position:fixed;inset:var(--hh) 0 auto;margin:0;padding-inline:20px;opacity:0;visibility:hidden;transition:opacity .15s linear,visibility .15s}
@@ -714,7 +714,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='12.4',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='12.5',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -770,7 +770,7 @@ function home(){cur=null;view='home';const ok=!N||N.allowed();
  draw('home',`${hd()}${tabs()}<div class="hero"></div>
  <section class="ps" aria-label="${$t('קטגוריות')}"><div class="ps-h${nsOpen?' find':''}"><h2>${$t('קטגוריות')}</h2>${emb('end',nsOpen,`<input id="nsq" class="inp" type="search" enterkeyhint="search" autocomplete="off" value="${esc(nsQ)}" placeholder="${$t('חיפוש notes')}" aria-label="${$t('חיפוש notes')}">`,$t('חיפוש notes'))}</div><div id="nsr" ${nsOpen?'':'hidden'}><div id="nsout" aria-live="polite"></div></div><div class="ps-rail">${psCats().map(k=>`<button class="ps-c" aria-label="${$t(CATS[k])}"><i><span class="ps-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg></span><b>${$t(CATS[k])}</b><small>${LIB.filter(x=>x.cat==k).slice(0,3).map(x=>$t(x.name)).join(', ')||CDESC(k)}</small><span class="ps-go">${LEFT}</span></i></button>`).join('')}</div></section>
  <div class="sheet">${ok?'':`<div class="warn">${$t('בלי אישור להתראות שום דבר לא יקפוץ.')}<br><button id="perm">${$t('לאשר התראות')}</button></div>`}
- ${mineBar()}${searchBox()}<div class="browse" ${find.trim()?'hidden':''}><div class="lh"><button class="nw" id="lib" style="margin-inline-start:auto">${$t('התראה חדשה')}</button></div>${list.map(post1).join('')||`<p class="none">${$t('עוד אין פה התראות.')}</p><button class="big" data-go="lib">${$t('לבחור מהקטגוריות')}</button>`}</div></div>`);if(guest)setTimeout(meet,900)}
+ ${mineBar()}<div class="browse"><div class="lh"><button class="nw" id="lib" style="margin-inline-start:auto">${$t('התראה חדשה')}</button></div>${list.map(post1).join('')||`<p class="none">${$t('עוד אין פה התראות.')}</p><button class="big" data-go="lib">${$t('לבחור מהקטגוריות')}</button>`}</div></div>`);if(guest)setTimeout(meet,900)}
 let picked=[];const invited=new Set,pkey=p=>String(p.tel).replace(/\D/g,'')||String(p.name).toLowerCase(),canPick=()=>!!(navigator.contacts&&navigator.contacts.select);
 const smsURL=tel=>`sms:${String(tel||'').replace(/[^\d+]/g,'')}?body=${encodeURIComponent($t('בוא/י נשלח התראות אחד לשני ב־zanzullie. פותחים את הקישור ומאשרים:\n')+link())}`;
 async function pickPeople(){let got;try{got=await navigator.contacts.select(['name','tel'],{multiple:true})}catch(e){return toast($t('בלי גישה לאנשי הקשר אי אפשר להציג אותם.'))}
@@ -933,6 +933,10 @@ function budGL(cv){const test=document.createElement('canvas');if(!(test.getCont
  return draw}
 // On a phone the page stops with the categories right under the headers: a swipe down from the plant ends there,
 // and so does a swipe up that would have left it halfway. Only a finger or a wheel is caught, never the app's own scrolls.
+// The keyboard shortens the window. The hero keeps its height while someone types, so the page does not move.
+let tall=0;const keysUp='input[type=search],input[type=text],input:not([type]),textarea';
+addEventListener('focusin',e=>{if(!e.target.matches(keysUp))return;clearTimeout(tall);const h=$('[data-v=home] .hero'),r=document.documentElement;if(h&&!r.style.getPropertyValue('--tall'))r.style.setProperty('--tall',h.offsetHeight+'px')});
+addEventListener('focusout',e=>{if(!e.target.matches(keysUp))return;clearTimeout(tall);tall=setTimeout(()=>document.documentElement.style.removeProperty('--tall'),700)});
 let swipe=null,finger=false,settle=0;
 const stopAt=()=>{const h=$('.ps-h'),t=$('#app>.hd');return view=='home'&&innerWidth<900&&h&&t?Math.round(h.getBoundingClientRect().top+scrollY-t.getBoundingClientRect().bottom-2):0};
 const land=()=>{clearTimeout(settle);settle=setTimeout(()=>{if(finger||swipe==null)return;const t=stopAt(),y=scrollY,from=swipe;swipe=null;if(!t)return;
