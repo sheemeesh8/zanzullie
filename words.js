@@ -868,5 +868,16 @@ const WORDS={
 "לחפש בכל הקטגוריות":["Search all categories", "Chercher dans toutes les catégories", "Buscar en todas las categorías"],
 "ועוד {0}. כדאי לדייק את החיפוש.":["{0} more. Try a narrower search.", "Encore {0}. Précise ta recherche.", "{0} más. Afina la búsqueda."],
 "תאורת לילה":["Night light", "Éclairage de nuit", "Luz de noche"],
-"עציץ עם תאורה סולארית":["A potted plant with solar lights", "Une plante avec éclairage solaire", "Una maceta con luces solares"]
+"עציץ עם תאורה סולארית":["A potted plant with solar lights", "Une plante avec éclairage solaire", "Una maceta con luces solares"],
+"אהבה":["Love", "Amour", "Amor"],
+"ספורט":["Sport", "Sport", "Deporte"],
+"כסף":["Money", "Argent", "Dinero"],
+"חיות מחמד":["Pets", "Animaux", "Mascotas"],
+"טיולים":["Travel", "Voyages", "Viajes"],
+"חיפוש":["Search", "Rechercher", "Buscar"],
+"מילים טובות, דייטים ומחוות":["Sweet words, dates and gestures", "Mots doux, rendez-vous et attentions", "Palabras dulces, citas y detalles"],
+"חשבונות, חיסכון וקניות חכמות":["Bills, saving and smart buys", "Factures, épargne et achats malins", "Facturas, ahorro y compras"],
+"לכבות, לנוח ולקום בזמן":["Wind down, rest, wake on time", "Décrocher, dormir, se lever à l’heure", "Desconectar, descansar y madrugar"],
+"אוכל, טיולים וטיפול":["Food, walks and care", "Repas, balades et soins", "Comida, paseos y cuidados"],
+"אריזה, טיסות וטיולים":["Packing, flights and trips", "Valises, vols et escapades", "Maletas, vuelos y excursiones"]
 };
