@@ -415,20 +415,9 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 #bacts button{min-height:40px;padding:0 14px;border-radius:999px;background:#eef2e8;color:#1f201c;font-size:12.5px}
 #bacts button:first-child{background:#2e2f2b;color:#fff}
 #buddy .bst{position:relative;width:100%;max-width:340px;flex:1;min-height:150px;max-height:380px}
-#buddy canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
-#bedit{position:absolute;inset-inline-end:0;top:0;min-height:40px;padding:0 16px;border-radius:999px;background:#fff;color:#1f201c;font-size:12.5px;box-shadow:0 8px 20px -12px rgba(60,50,30,.6)}
-#blook{display:none;width:100%;box-sizing:border-box;background:#fff;color:#1f201c;border-radius:24px;padding:10px;box-shadow:0 10px 28px -18px rgba(60,50,30,.5)}
-#buddy.look #blook{display:block}
-#buddy.look .bub,#buddy.look #btalk,#buddy.look #bedit{display:none}
-#blook button{min-height:40px;padding:0 13px;border-radius:999px;font-size:12.5px;background:#f2f1ec;color:#1f201c}
-#blook .lt,#blook .lv{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-#blook .lt button{background:none}
-#blook .lt button[aria-pressed=true]{background:#eef2e8;font-weight:700}
-#blook .lv{margin:8px 0;min-height:86px;align-content:center}
-#blook .lv button[aria-pressed=true]{background:#2e2f2b;color:#fff}
-#blook .lv button.sw{width:40px;padding:0;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
-#blook .lv button.sw[aria-pressed=true]{outline:2px solid #1f201c;outline-offset:2px}
-#blook .ld{display:block;width:100%;background:#2e2f2b;color:#fff}
+#buddy canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
+#bnight{position:absolute;inset-inline-end:0;bottom:0;min-height:40px;padding:0 16px;border-radius:999px;background:#fff;color:#1f201c;font-size:12.5px;box-shadow:0 8px 20px -12px rgba(60,50,30,.6)}
+#bnight[aria-pressed=true]{background:#2e2f2b;color:#ffd98a}
 #btalk{display:flex;align-items:center;gap:6px;width:100%;background:#fff;border-radius:999px;padding:4px;padding-inline-start:18px;box-shadow:0 10px 28px -18px rgba(60,50,30,.5)}
 #bin{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:#1f201c;outline:0;min-height:44px}
 #btalk button{min-height:44px;padding:0 18px;border-radius:999px;background:#2e2f2b;color:#fff;font-size:12.5px}
@@ -650,7 +639,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='10.1',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='10.2',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -803,79 +792,33 @@ function calTap(d){const y=scrollY,stay=()=>{cal();scrollTo(0,y)};
 let catKey='',catQ='',catFrom='home',editCat='';
 // Every note of the category: each reminder with all of its wordings, and each wording can be sent as it is.
 const notesOf=k=>(NOTES[k]||'').trim().split('\n').filter(Boolean).map(l=>{const p=l.split('|');return LANG=='he'?p[0]:p[1]||p[0]});
-// zanzullie in the flesh: a small 3D cartoon on the first screen who suggests notifications and answers.
-// Drawn live by a tiny ray marcher, so there is nothing to download and it can blink, talk and look around.
-const BFS=`precision highp float;uniform vec2 R;uniform float T,B,M,J;uniform vec2 L;uniform vec3 C;uniform float H,G,SX,SY;
-float sm(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
-float el(vec3 p,vec3 r){float a=length(p/r),b=length(p/(r*r));return a*(a-1.)/b;}
-float cap(vec3 p,vec3 a,vec3 b,float r){vec3 q=p-a,d=b-a;return length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.))-r;}
-mat2 rot(float a){return mat2(cos(a),-sin(a),sin(a),cos(a));}
-vec2 U(vec2 a,vec2 b){return a.x<b.x?a:b;}
-float cone(vec3 p,float h,float r1,float r2){vec2 q=vec2(length(p.xz),p.y),k1=vec2(r2,h),k2=vec2(r2-r1,2.*h);
- vec2 ca=vec2(q.x-min(q.x,q.y<0.?r1:r2),abs(q.y)-h),cb=q-k1+k2*clamp(dot(k1-q,k2)/dot(k2,k2),0.,1.);
- return (cb.x<0.&&ca.y<0.?-1.:1.)*sqrt(min(dot(ca,ca),dot(cb,cb)));}
-vec2 map(vec3 p){
- p.y-=J;p.xz*=rot(L.x*.35);p/=vec3(SX,SY,SX);
- vec3 q=p;q.x=abs(q.x);
- float br=1.+.015*sin(T*2.2);
- float body=sm(el(p-vec3(0.,-.12,0.),vec3(.78*br,.82,.7)),el(p-vec3(0.,.3,0.),vec3(.62,.6,.6)),.25);
- body=sm(body,el(q-vec3(.3,-.9,.14),vec3(.22,.14,.27)),.08);
- float w=sin(T*5.)*.09*M;
- body=sm(body,cap(q,vec3(.7,-.18,0.),vec3(1.,-.42+w+.04*sin(T*2.2),.14),.13),.09);
- float mo=el(p-vec3(0.,-.07,.69),vec3(.19,.035+.15*M,.2));
- body=max(body,-mo);
- vec2 h=vec2(body,1.);
- h=U(h,vec2(el(p-vec3(0.,-.1,.56),vec3(.15,.02+.12*M,.1)),5.));
- vec3 e=q-vec3(.27,.3,.54);
- h=U(h,vec2(el(e,vec3(.2,max(.23*B,.015),.15)),2.));
- vec3 pu=p-vec3(sign(p.x)*.27+L.x*.06,.3+L.y*.06,.68);
- h=U(h,vec2(el(pu,vec3(.095,max(.12*B,.01),.07)),3.));
- h=U(h,vec2(length(pu-vec3(.035,.045,.065))-.03*B,6.));
- h=U(h,vec2(el(q-vec3(.5,.04,.5),vec3(.13,.08,.07)),5.));
- if(H<1.5){h=U(h,vec2(cap(p,vec3(0.,.8,0.),vec3(.05,1.12,0.),.035),4.));}
- if(H<.5){vec3 f=p-vec3(.28,1.16,0.);f.xy*=rot(-.45+.12*sin(T*1.7));h=U(h,vec2(el(f,vec3(.3,.055,.17)),4.));}
- else if(H<1.5){vec3 f=p-vec3(.06,1.16,.03);for(int i=0;i<5;i++){float a=float(i)*1.2566+.25*sin(T*1.3);h=U(h,vec2(el(f-vec3(cos(a),sin(a),0.)*.14,vec3(.11,.11,.06)),7.));}h=U(h,vec2(length(f-vec3(0.,0.,.04))-.08,8.));}
- else if(H<2.5){vec3 f=q-vec3(.17,.93,.22);f.xy*=rot(-.3);h=U(h,vec2(el(f,vec3(.18,.12,.09)),7.));h=U(h,vec2(length(p-vec3(0.,.91,.25))-.08,7.));}
- else if(H<3.5){vec3 f=p-vec3(0.,1.08,0.);h=U(h,vec2(cone(f,.24,.3,.02)-.015,7.));h=U(h,vec2(length(f-vec3(0.,.27,0.))-.08,8.));}
- else if(H<4.5){vec3 f=p-vec3(0.,.93,0.);float a=atan(f.x,f.z),top=.08+.13*abs(cos(a*2.5));h=U(h,vec2(max(abs(length(f.xz)-.29)-.03,max(f.y-top,-f.y-.07))*.7,8.));}
- if(G>.5){vec3 g=q-vec3(.28,.3,.8);
-  float d=G<1.5?length(vec2(length(g.xy)-.23,g.z))-.022:el(g,vec3(.25,.19,.05));
-  d=min(d,cap(q,vec3(0.,.33,.81),vec3(.06,.33,.81),.022));h=U(h,vec2(d,9.));}
- h.x*=min(SX,SY);
- return h;}
-vec3 nor(vec3 p){vec2 e=vec2(.002,-.002);return normalize(e.xyy*map(p+e.xyy).x+e.yyx*map(p+e.yyx).x+e.yxy*map(p+e.yxy).x+e.xxx*map(p+e.xxx).x);}
-void main(){
- vec2 uv=(gl_FragCoord.xy*2.-R)/R.y;
- vec3 ro=vec3(0.,.25,5.),rd=normalize(vec3(uv*1.46,0.)+vec3(0.,.03,0.)-vec3(0.,0.,4.6));
- float t=2.8;vec2 h=vec2(1.,0.);float near=9.;
- for(int i=0;i<90;i++){h=map(ro+rd*t);near=min(near,h.x/t);if(h.x<.001||t>8.)break;t+=h.x*.8;}
- vec2 g=vec2(uv.x,(uv.y+.8*SY)*4.2);float sh=.22*smoothstep(1.,.1,length(g/vec2(.78-J*.6,.5-J*.3)));
- vec4 col=vec4(vec3(.16,.13,.08)*sh,sh);
- if(t<8.){vec3 p=ro+rd*t,n=nor(p);float m=h.y;
-  vec3 c=m>8.5?vec3(.09,.1,.11):m>7.5?vec3(.98,.77,.22):m>6.5?vec3(.93,.4,.48):m<1.5?C:m<2.5?vec3(.99,.98,.95):m<3.5?vec3(.07,.08,.07):m<4.5?vec3(.27,.52,.22):m<5.5?vec3(.94,.52,.5):vec3(1.);
-  vec3 l=normalize(vec3(-.5,.8,.6));float d=clamp(dot(n,l)*.55+.55,0.,1.);
-  float ao=clamp(.55+map(p+n*.12).x*4.,0.,1.);
-  float gl=(m>1.5&&m<3.5)||m>8.5?1.:0.;float sp=pow(max(dot(reflect(-l,n),-rd),0.),gl>.5?60.:18.)*(gl>.5?.7:.16);
-  float rim=pow(1.-max(dot(n,-rd),0.),3.);
-  vec3 s=c*(d*.82+.2)*ao+sp+rim*vec3(.2,.19,.14);
-  if((m>5.5&&m<6.5)||(m>1.5&&m<2.5))s=c*(.82+.18*d)*mix(1.,ao,.5)+sp*.3;
-  float a=smoothstep(.0022,0.,h.x/t-.0006);col=vec4(s,1.)*max(a,step(h.x,.001));}
- gl_FragColor=col;}`;
+// zanzullie on the first screen: a 3D plant on the first screen who suggests notifications and answers.
+// Three.js and the model are in plant.js, loaded when the first screen is shown. It turns by itself or by a sideways drag.
 let bud=null;
-// How it looks is the person's choice, kept with the rest of what is theirs.
-const BCOL=[[.55,.74,.36],[.97,.77,.28],[.96,.58,.66],[.45,.69,.93],[.68,.57,.9],[.96,.57,.3],[.93,.85,.7],[.3,.32,.34]],BSHAPE=[[1,1],[.88,1.08],[1.12,.92]];
-const look=()=>({c:0,s:0,h:0,g:0,...S.look});
-const BLOOK=()=>({c:[$t('צבע'),BCOL.map((c,i)=>i)],s:[$t('צורה'),[$t('עגול'),$t('גבוה'),$t('שמנמן')]],h:[$t('על הראש'),[$t('עלה'),$t('פרח'),$t('פפיון'),$t('כובע'),$t('כתר'),$t('כלום')]],g:[$t('משקפיים'),[$t('בלי'),$t('עגולים'),$t('שמש')]]});
-function budLook(){const o=bud,all=BLOOK(),k=o.tab,v=look()[k];
- o.el.querySelector('#blook').innerHTML=`<div class="lt">${Object.entries(all).map(([key,[name]])=>`<button type="button" data-lt="${key}" aria-pressed="${key==k}">${name}</button>`).join('')}</div><div class="lv">${all[k][1].map((x,i)=>k=='c'?`<button type="button" class="sw" data-lv="${i}" aria-pressed="${i==v}" aria-label="${$t('צבע')} ${i+1}" style="--c:rgb(${BCOL[i].map(n=>n*255|0)})"></button>`:`<button type="button" data-lv="${i}" aria-pressed="${i==v}">${x}</button>`).join('')}</div><button type="button" class="ld" data-ld>${$t('סיום')}</button>`}
-function budGL(cv){const gl=cv.getContext('webgl',{premultipliedAlpha:true,antialias:false});if(!gl)return null;
- const sh=(k,src)=>{const s=gl.createShader(k);gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null};
- const v=sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'),f=sh(gl.FRAGMENT_SHADER,BFS);if(!v||!f)return null;
- const pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;gl.useProgram(pr);
- gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const p=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
- const u=n=>gl.getUniformLocation(pr,n),U={R:u('R'),T:u('T'),B:u('B'),M:u('M'),J:u('J'),L:u('L'),C:u('C'),H:u('H'),G:u('G'),SX:u('SX'),SY:u('SY')};
- return(t,b,m,j,lx,ly)=>{const d=Math.min(devicePixelRatio||1,1.6),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(!w||!h)return;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
-  gl.uniform2f(U.R,w,h);gl.uniform1f(U.T,t);gl.uniform1f(U.B,b);gl.uniform1f(U.M,m);gl.uniform1f(U.J,j);gl.uniform2f(U.L,lx,ly);const k=look(),sh=BSHAPE[k.s]||BSHAPE[0];gl.uniform3fv(U.C,BCOL[k.c]||BCOL[0]);gl.uniform1f(U.H,k.h);gl.uniform1f(U.G,k.g);gl.uniform1f(U.SX,sh[0]);gl.uniform1f(U.SY,sh[1]);gl.drawArrays(gl.TRIANGLES,0,3)}}
+let plantLoad;
+const loadPlant=()=>plantLoad||(plantLoad=new Promise((ok,no)=>{const x=document.createElement('script');x.src='plant.js';x.onload=ok;x.onerror=()=>{plantLoad=null;x.remove();no()};document.head.append(x)}));
+function budGL(cv){const test=document.createElement('canvas');if(!(test.getContext('webgl2')||test.getContext('webgl')))return null;
+ let R=null,scene,camera,P,hemi,sun,fill,glow,night=0,nightT=-1,last=0,w=0,h=0,dead=false;
+ const st={yaw:.25,v:0,drag:false,x:0,moved:0};
+ cv.addEventListener('pointerdown',e=>{st.drag=true;st.x=e.clientX;st.moved=0});
+ cv.addEventListener('pointermove',e=>{if(!st.drag)return;const d=e.clientX-st.x;st.x=e.clientX;st.moved+=Math.abs(d);st.yaw+=d*.012;st.v=d*.012;bud.drawn=0;budRun()});
+ for(const k of['pointerup','pointercancel','pointerleave'])cv.addEventListener(k,()=>st.drag=false);
+ const init=()=>{const T=window.THREE;R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.06;
+  scene=new T.Scene();camera=new T.PerspectiveCamera(34,1,.1,100);
+  hemi=new T.HemisphereLight(0xf4f7ee,0x8a8f7d,.85);sun=new T.DirectionalLight(0xfff2dd,2.6);sun.position.set(1.8,9,3);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-4,right:4,top:8,bottom:-2,far:25});sun.shadow.bias=-.0004;
+  fill=new T.DirectionalLight(0xdceaff,.55);fill.position.set(-5,3.5,-3);glow=new T.PointLight(0xffc37a,0,9,1.6);glow.position.set(0,4,.9);scene.add(hemi,sun,fill,glow);
+  const ground=new T.Mesh(new T.CircleGeometry(5,48),new T.ShadowMaterial({opacity:.2}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+  P=window.buildPlant(scene)};
+ const draw=(t,bl,m,j)=>{if(!R){if(!dead)loadPlant().then(()=>{if(!R){init();bud.drawn=0;budRun()}}).catch(()=>{dead=true});return}
+  const cw=cv.clientWidth,ch=cv.clientHeight;if(!cw||!ch)return;if(cw!=w||ch!=h){w=cw;h=ch;R.setSize(w,h,false);camera.aspect=w/h;
+   const half=Math.max(2.75,1.9/camera.aspect),far=half/Math.tan(17*Math.PI/180);camera.position.set(0,2.45+far*.16,far);camera.lookAt(0,2.45,0);camera.updateProjectionMatrix()}
+  const dt=Math.min(.05,Math.max(0,t-last));last=t;if(!st.drag){st.yaw+=st.v+(calm?0:dt*.15);st.v*=.92}
+  // while it speaks its bulbs light up
+  const talking=m>.2?1:0,goal=Math.max(night,talking*.55);if(nightT<0)nightT=goal;nightT+=(goal-nightT)*(calm?1:Math.min(1,dt*6));
+  sun.intensity=2.6-2.25*night;hemi.intensity=.85-.55*night;fill.intensity=.55-.3*night;glow.intensity=26*nightT;P.bulbMat.emissiveIntensity=2.4*nightT;P.glowSprites.forEach(x=>x.material.opacity=.9*nightT);
+  P.model.rotation.y=st.yaw;P.model.position.y=j*1.6;R.render(scene,camera)};
+ draw.st=st;draw.light=()=>{night=night?0:1;return night};
+ return draw}
 function budVoice(text){if(!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=LANG=='he'?'he-IL':LANG;u.pitch=1.35;u.rate=1.02;speechSynthesis.speak(u)}catch(e){}}
 // What it says, and what can be done about it.
 function budSay(text,acts=[],aloud){const o=bud;o.text=text;o.acts=acts;o.talkTill=performance.now()+Math.min(4200,500+text.length*55);o.jump=performance.now();
@@ -895,12 +838,10 @@ function budRun(){const o=bud;if(!o||o.raf||!o.draw)return;const step=now=>{o.ra
   if(seen&&!calm)o.raf=requestAnimationFrame(step)};o.raf=requestAnimationFrame(step)}
 function budMount(){const hero=$('.hero');if(!hero)return;
  if(!bud||bud.lang!=LANG){const el=document.createElement('div');el.id='buddy';
-  el.innerHTML=`<div class="bub"><p id="bsay" aria-live="polite"></p><div id="bacts"></div></div><div class="bst"><canvas role="img" aria-label="zanzullie"></canvas><button type="button" id="bedit">${$t('לעצב')}</button></div><div id="blook"></div><form id="btalk"><input id="bin" maxlength="140" autocomplete="off" enterkeyhint="send" placeholder="${$t('לדבר עם zanzullie')}" aria-label="${$t('לדבר עם zanzullie')}"><button>${$t('לשלוח')}</button></form>`;
-  const cv=el.querySelector('canvas');bud={el,lang:LANG,draw:budGL(cv),talkTill:0,jump:-999,lx:0,ly:0,tx:0,ty:0,raf:0,acts:[]};if(!bud.draw){cv.remove();el.querySelector('#bedit').remove()}
-  el.addEventListener('click',e=>{const t=e.target.closest('#bedit,[data-lt],[data-lv],[data-ld]');
-   if(t){if(t.id=='bedit'){el.classList.add('look');bud.tab='c'}else if(t.dataset.lt)bud.tab=t.dataset.lt;else if(t.dataset.lv!=null){S.look={...look(),[bud.tab]:+t.dataset.lv};save();bud.jump=performance.now()}else{el.classList.remove('look');return budSay($t('איך אני נראה?'),[[$t('מהמם, תציע לי משהו'),()=>budIdea(true)]])}
-    budLook();bud.drawn=0;return budRun()}
-   const b=e.target.closest('[data-ba]');if(b)return bud.acts[b.dataset.ba][1]();if(e.target==cv)budIdea(true)});
+  el.innerHTML=`<div class="bub"><p id="bsay" aria-live="polite"></p><div id="bacts"></div></div><div class="bst"><canvas role="img" aria-label="${$t('עציץ עם תאורה סולארית')}"></canvas><button type="button" id="bnight" aria-pressed="false">${$t('תאורת לילה')}</button></div><form id="btalk"><input id="bin" maxlength="140" autocomplete="off" enterkeyhint="send" placeholder="${$t('לדבר עם zanzullie')}" aria-label="${$t('לדבר עם zanzullie')}"><button>${$t('לשלוח')}</button></form>`;
+  const cv=el.querySelector('canvas');bud={el,lang:LANG,draw:budGL(cv),talkTill:0,jump:-999,lx:0,ly:0,tx:0,ty:0,raf:0,acts:[]};if(!bud.draw){cv.remove();el.querySelector('#bnight').remove()}
+  el.addEventListener('click',e=>{const n=e.target.closest('#bnight');if(n){n.setAttribute('aria-pressed',!!bud.draw.light());bud.drawn=0;return budRun()}
+   const b=e.target.closest('[data-ba]');if(b)return bud.acts[b.dataset.ba][1]();if(e.target==cv&&!(bud.draw&&bud.draw.st.moved>8))budIdea(true)});
   el.querySelector('form').onsubmit=e=>{e.preventDefault();const i=el.querySelector('#bin'),v=i.value.trim();if(!v)return i.focus();i.value='';i.blur();budHear(v)};
   addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();bud.tx=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/160));bud.ty=Math.max(-1,Math.min(1,(r.top+r.height/2-e.clientY)/160))},{passive:true});
   hero.append(el);const name=(S.user&&S.user.name||'').split(' ')[0];budSay(name?$t('היי {0}! רוצה רעיון להתראה?',name):$t('היי! רוצה רעיון להתראה?'),[[$t('כן, תציע'),()=>budIdea(true)]])}

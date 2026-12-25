@@ -866,5 +866,7 @@ const WORDS={
 "בעיקר לעצמי":["Mostly to myself", "Surtout à moi", "Sobre todo a mí"],
 "התשובות נשמרו":["Answers saved", "Réponses enregistrées", "Respuestas guardadas"],
 "לחפש בכל הקטגוריות":["Search all categories", "Chercher dans toutes les catégories", "Buscar en todas las categorías"],
-"ועוד {0}. כדאי לדייק את החיפוש.":["{0} more. Try a narrower search.", "Encore {0}. Précise ta recherche.", "{0} más. Afina la búsqueda."]
+"ועוד {0}. כדאי לדייק את החיפוש.":["{0} more. Try a narrower search.", "Encore {0}. Précise ta recherche.", "{0} más. Afina la búsqueda."],
+"תאורת לילה":["Night light", "Éclairage de nuit", "Luz de noche"],
+"עציץ עם תאורה סולארית":["A potted plant with solar lights", "Une plante avec éclairage solaire", "Una maceta con luces solares"]
 };
