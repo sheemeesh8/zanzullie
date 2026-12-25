@@ -778,5 +778,6 @@ const WORDS={
 "לשלוח למישהו":["Send to someone", "Envoyer à quelqu’un", "Enviar a alguien"],
 "לשלוח ל{0}":["Send to {0}", "Envoyer à {0}", "Enviar a {0}"],
 "לתזמן ל{0}":["Schedule to {0}", "Programmer pour {0}", "Programar para {0}"],
-"החץ ליד note שואל: לשלוח למישהו, או לשים לעצמך תזכורת.":["The arrow beside a note asks: send it to someone, or remind yourself.", "La flèche près d’une note demande : l’envoyer, ou vous le rappeler.", "La flecha junto a una nota pregunta: ¿enviarla o recordártela?"]
+"החץ ליד note שואל: לשלוח למישהו, או לשים לעצמך תזכורת.":["The arrow beside a note asks: send it to someone, or remind yourself.", "La flèche près d’une note demande : l’envoyer, ou vous le rappeler.", "La flecha junto a una nota pregunta: ¿enviarla o recordártela?"],
+"התראה חופשית: לכתוב כאן":["Free notification: write here", "Notification libre : écrivez ici", "Notificación libre: escribe aquí"]
 };
