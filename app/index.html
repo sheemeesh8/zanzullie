@@ -359,6 +359,15 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 #card #qr{text-align:center}
 #card #qr .qr{max-width:200px;margin:0 auto}
 #card{max-height:100%;overflow-y:auto}
+[data-v=code] #app>.sheet{margin-top:0!important;padding-top:0!important;padding-bottom:0!important}
+[data-v=code] .codebg{margin-top:0}
+.codebg{margin-inline:calc(50% - 50vw);min-height:calc(100vh - 80px - var(--st));min-height:calc(100svh - 80px - var(--st));display:grid;place-items:center;padding:28px 22px 40px;background:#24381a url(hero.webp) center/cover}
+.glass{width:100%;max-width:340px;padding:26px 22px 14px;border-radius:32px;text-align:center;background:linear-gradient(140deg,rgba(255,255,255,.28),rgba(255,255,255,.1) 55%,rgba(255,255,255,.2));-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 30px 60px -20px rgba(0,0,0,.55)}
+.glass .qn{color:#fff;font-size:20px;margin:0 0 16px;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.glass .qr{max-width:232px;margin:0 auto;padding:14px;border-radius:22px;background:#fff;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
+.glass .qr svg{display:block;width:100%;height:auto}
+.glass .note{color:#fff;margin:16px auto 8px;max-width:30ch;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.glass .big,.glass .big.alt{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45);margin-top:4px}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -456,11 +465,11 @@ let TABS;live(()=>TABS=[['home',$t('התראות')],['chat',$t('צ׳אט')],['fr
 // a request waits on the friends page; a message that arrived waits where messages are
 const unreadAt=()=>'friends';
 const mineBar=()=>`<div class="ftabs two">${[['home',$t('ההתראות שלי')],['cal',$t('לוח שנה')]].map(([k,t])=>`<button data-mine="${k}" aria-pressed="${(view=='cal'?'cal':'home')==k}">${t}</button>`).join('')}</div>`;
-const tabs=()=>`<nav class="tb" aria-label="${$t('דפי האפליקציה')}">${TABS.map(([k,t])=>`<button data-go="${k}" aria-current="${view==k||(view=='cat'&&k==(catFrom=='lib'?'lib':'home'))||((view=='contacts'||view=='talk')&&k=='friends')||((view=='edit'||view=='cal')&&k=='home')}">${t}${soc().unread&&k==unreadAt()?`<em>${soc().unread}</em>`:''}</button>`).join('')}<i class="tl"></i></nav>`;
+const tabs=()=>`<nav class="tb" aria-label="${$t('דפי האפליקציה')}">${TABS.map(([k,t])=>`<button data-go="${k}" aria-current="${view==k||(view=='cat'&&k==(catFrom=='lib'?'lib':'home'))||((view=='contacts'||view=='talk'||view=='code')&&k=='friends')||((view=='edit'||view=='cal')&&k=='home')}">${t}${soc().unread&&k==unreadAt()?`<em>${soc().unread}</em>`:''}</button>`).join('')}<i class="tl"></i></nav>`;
 // Where the list was left, to come back to it. The tab goes to the list itself, under the picture, and a second press goes back up.
 let homeY=0;const leaving=()=>{if(view=='home')homeY=scrollY},listY=()=>innerWidth<900?Math.max(0,$('.ps').offsetTop-$('.hd').offsetHeight-$('.tb').offsetHeight):0,toList=()=>scrollTo(0,listY());
-const goTo=(k,first,then)=>{if(k=='home'&&view=='home'){const y=listY();return scrollTo({top:scrollY<y-4?y:0,behavior:calm?'auto':'smooth'})}leaving();calAt=-1;find='';editCat='';if(k=='cal'&&view!='cal')calDay='';const at=x=>TABS.findIndex(t=>t[0]==(x=='cal'?'home':x=='contacts'||x=='talk'?'friends':x=='cat'&&catFrom=='lib'?'lib':x)),a=at(view),b=at(k),same=view==k;turn(a>=0&&b>=0?'slide':'page',same?0:a<0?(b<0?1:-1):b<0?1:Math.sign(b-a),()=>{if(first)first();({home,cal,chat,friends,lib,quiz:startQuiz,me})[k]();if(k=='home')toList();else scrollTo(0,k=='chat'?9e9:0);if(then)then()})};
-let calAt=-1;const back=()=>{if(view=='edit'&&editCat){const k=editCat;editCat='';return turn('page',-1,()=>{catKey=k;catPage();scrollTo(0,0)})}if(view=='cat'&&catFrom=='lib')return goTo('lib');if(view=='contacts'||view=='talk')return goTo('friends');if(view=='edit'&&calAt>=0){const y=calAt;calAt=-1;return turn('page',-1,()=>{cal();scrollTo(0,y)})}const y=homeY,a=TABS.findIndex(t=>t[0]==view);turn(a>0?'slide':'page',-1,()=>{home();y<0?toList():scrollTo(0,y)})};
+const goTo=(k,first,then)=>{if(k=='home'&&view=='home'){const y=listY();return scrollTo({top:scrollY<y-4?y:0,behavior:calm?'auto':'smooth'})}leaving();calAt=-1;find='';editCat='';if(k=='cal'&&view!='cal')calDay='';const at=x=>TABS.findIndex(t=>t[0]==(x=='cal'?'home':x=='contacts'||x=='talk'||x=='code'?'friends':x=='cat'&&catFrom=='lib'?'lib':x)),a=at(view),b=at(k),same=view==k;turn(a>=0&&b>=0?'slide':'page',same?0:a<0?(b<0?1:-1):b<0?1:Math.sign(b-a),()=>{if(first)first();({home,cal,chat,friends,lib,quiz:startQuiz,me})[k]();if(k=='home')toList();else scrollTo(0,k=='chat'?9e9:0);if(then)then()})};
+let calAt=-1;const back=()=>{if(view=='edit'&&editCat){const k=editCat;editCat='';return turn('page',-1,()=>{catKey=k;catPage();scrollTo(0,0)})}if(view=='cat'&&catFrom=='lib')return goTo('lib');if(view=='contacts'||view=='talk'||view=='code')return goTo('friends');if(view=='edit'&&calAt>=0){const y=calAt;calAt=-1;return turn('page',-1,()=>{cal();scrollTo(0,y)})}const y=homeY,a=TABS.findIndex(t=>t[0]==view);turn(a>0?'slide':'page',-1,()=>{home();y<0?toList():scrollTo(0,y)})};
 // A row that opens in place. Which ones are open survives a redraw.
 const DOWN='<svg viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg>',opened=new Set;
 const acc=(k,title,pill,body)=>`<details class="acc" data-acc="${k}" ${opened.has(k)?'open':''}><summary><span>${title}</span>${pill!==''?`<i class="pill" style="font-style:normal">${pill}</i>`:''}${DOWN}</summary><div>${body}</div></details>`;
@@ -478,7 +487,7 @@ function menu(){const m=document.createElement('div'),un=soc().unread,nums=[[S.i
  const L=[...m.querySelectorAll('.nums div')];let k=0;const t=setInterval(()=>{if(!m.isConnected)return clearInterval(t);L[k].classList.remove('on');k=(k+1)%L.length;L[k].classList.add('on')},4000);
  m.onclick=e=>{const b=e.target.closest('button');if(e.target!=m&&!b)return;const go=b&&(b.dataset.go||b.dataset.to2);
   if(b&&'n' in b.dataset){night(!S.night);b.outerHTML=nightBtn();if(view=='me'){const y=scrollY;me();scrollTo(0,y)}return}
-  if(go=='qr')return view=='friends'?(shut(m),toQr()):goTo('friends',()=>m.remove(),toQr);
+  if(go=='qr'){if(view=='code')return shut(m);m.remove();past();return toQr()}
   if(go&&go!=view)goTo(go,()=>m.remove());else{shut(m);if(go=='home')toList()}};document.body.append(m);past();m.querySelector('button').focus()}
 // Closing the menu: its pieces leave the way they came, and then the panel.
 function shut(m){if(calm)return leave(m,SIDE());m.dataset.out='';past();const o={duration:420,delay:240,easing:'cubic-bezier(.5,0,.7,.4)',fill:'forwards'};m.firstElementChild.animate([{translate:'0 0'},{translate:SIDE()}],o);m.animate([{opacity:1},{opacity:0}],{...o,delay:330,duration:380}).finished.then(()=>m.remove(),()=>m.remove())}
@@ -487,7 +496,7 @@ const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);if(m<1)return $t('עכשי�
 const code=d=>'dnf-'+d.topic+d.key,link=()=>SITE+'#'+code(soc()),CODE=/dnf-[0-9a-f]{52}/;
 // My code as a picture: a link, so that any phone's camera can read it as well.
 const qr=t=>{const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount();let p='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x)){let w=1;while(x+w<n&&q.isDark(y,x+w))w++;p+=`M${x} ${y}h${w}v1h-${w}z`;x+=w}return`<svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="${$t('הקוד שלי')}"><path fill="#16150f" d="${p}"/></svg>`};
-const toQr=()=>addSheet();
+const toQr=()=>turn('page',1,()=>{codePage();scrollTo(0,0)});
 const named=()=>{if(N&&!soc().name&&S.user&&S.user.name)N.socialName(S.user.name)};
 // Reading a friend's code: the camera's middle square is looked at a few times a second, on the phone itself.
 let cam=null;const closeScan=()=>{const el=$('#scan:not([data-out])');if(!el)return;if(cam)cam.getTracks().forEach(t=>t.stop());cam=null;el.dataset.out='';past();if(calm)return el.remove();el.animate([{},{opacity:0}],{duration:220,fill:'forwards'}).finished.then(()=>el.remove(),()=>el.remove())};
@@ -536,20 +545,24 @@ function talkPage(){const d=soc(),f=(d.friends||[]).find(x=>x.topic==to&&x.ok);i
  <div class="stack"><button class="big alt del" data-rm="${to}">${$t('להסיר את {0}',esc(f.name))}</button></div></div>`,to);
  for(const k in typing)if($('#'+k))$('#'+k).value=typing[k]}
 const again=()=>view=='talk'?talkPage():friends();
+// My code on its own: one pane of glass over the leaf. The code itself stays on solid white, so any camera can read it.
+function codePage(){closeCard();cur=null;view='code';let d=soc();if(!d.name&&S.user&&S.user.name&&N){N.socialName(S.user.name);d=soc()}
+ if(!d.name)return nameForm('code',$t('הקוד שלי'));
+ draw('code',`${hd($t('הקוד שלי'))}${tabs()}<div class="sheet"><div class="codebg"><div class="glass" id="qr"><p class="qn">${esc(d.name)}</p><div class="qr">${qr(link())}</div><p class="note">${$t('כדאי להראות רק למי שמכירים: מי שסורק יכול לבקש ממך חברות.')}</p><button class="big" id="share">${$t('לשלוח קישור לחבר')}</button><button class="big alt" id="rename">${$t('לשנות את השם ({0})',esc(d.name))}</button></div></div></div>`)}
 // The plus: my code, a link, the phone's contacts, and my name.
 function addSheet(){closeCard();$('#toast').hidden=true;let d=soc();if(!d.name&&S.user&&S.user.name&&N){N.socialName(S.user.name);d=soc()}const el=document.createElement('div');el.id='card';el.setAttribute('role','dialog');el.setAttribute('aria-label',$t('להוסיף חבר'));
  el.innerHTML=`<form><div class="ch"><h2>${$t('להוסיף חבר')}</h2><button type="button" data-cx aria-label="${$t('סגירה')}">×</button></div>
- <div id="qr">${d.topic?`<div class="qr">${qr(link())}</div><p class="qn">${esc(d.name)}</p>`:''}<p class="note">${$t('מתחברים פעם אחת: החבר סורק את הקוד הזה במצלמה, או מקבל ממך קישור. אחרי אישור הכול קופץ כהתראה.')}</p></div>
- <button type="button" class="big" data-inv>${$t('לשלוח קישור לחבר')}</button>${canPick()?`<button type="button" class="big alt" data-cadd>${$t('להוסיף מאנשי הקשר')}</button>`:''}<button type="button" class="big alt" data-ren>${$t('לשנות את השם ({0})',esc(d.name||''))}</button></form>`;
+ <p class="note">${$t('מתחברים פעם אחת, ואחרי אישור הכול קופץ כהתראה.')}</p>
+ <button type="button" class="big" data-code>${$t('להראות את הקוד שלי')}</button><button type="button" class="big alt" data-inv>${$t('לשלוח קישור לחבר')}</button>${canPick()?`<button type="button" class="big alt" data-cadd>${$t('להוסיף מאנשי הקשר')}</button>`:''}</form>`;
  document.body.append(el);el.addEventListener('submit',e=>e.preventDefault());el.addEventListener('click',e=>{if(e.target==el)return closeCard();const b=e.target.closest('button');if(!b)return;const k=b.dataset;
-  if('cx'in k)closeCard();else if('inv'in k)invite();else if('cadd'in k){closeCard();pickPeople()}else if('ren'in k){closeCard();view='friends';nameForm('friends',$t('חברים'));const i=$('#myname');if(i){i.value=d.name||'';i.focus()}}})}
+  if('cx'in k)closeCard();else if('inv'in k)invite();else if('cadd'in k){closeCard();pickPeople()}else if('code'in k){closeCard();turn('page',1,()=>{codePage();scrollTo(0,0)})}})}
 const ERR={code:$t('זה לא קוד של zanzullie'),self:$t('זה הקוד שלך. גם זה חבר טוב, אבל לא.'),already:$t('אתם כבר חברים'),net:$t('לא הצלחתי לשלוח. כדאי לבדוק את החיבור ולנסות שוב.')};
 window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send'&&!ERR[res])closeCard();
  if(op!='poll'&&ERR[res])toast(ERR[res]);else if(op=='add')toast($t('הבקשה נשלחה'))
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='7.5',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='7.6',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -836,7 +849,7 @@ app.addEventListener('focusout',e=>{if(e.target.dataset.ni&&view=='home')setTime
 app.addEventListener('toggle',e=>{const k=e.target.dataset.acc;if(!k)return;if(e.target.open){opened.add(k);e.target.querySelectorAll('.m textarea').forEach(grow)}else opened.delete(k)},true);
 app.addEventListener('keydown',e=>{if(e.target.id=='cq'&&e.key=='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();send()}});
 window.onBack=()=>{if(pend)return true;if($('#scan:not([data-out])')){closeScan();return true}if($(CARD)){closeCard();return true}const mm=$('#menu:not([data-out])');if(mm){shut(mm);return true}if(view=='home'||(view=='join'&&(!js||js>3)))return false;if(view=='join'){turn('page',-1,()=>join(js==3?2:js-1));return true}if(view=='quiz'&&!qi&&joining){turn('page',-1,()=>join(2));return true}if(view=='quiz'&&qi){turn('page',-1,()=>{qi--;quiz();scrollTo(0,0)});return true}back();return true};
-window.say=t=>toast(t);window.adopt=()=>{try{const n=JSON.parse(N.load());if(n&&n.items){S=n;if(S.quiz)wakeHer();if(view=='friends'&&N.inClaude)wa();else if(view=='talk')talkPage();else if(joining&&S.user&&S.quiz){joining=false;home()}else if(!joining&&view!='cat'&&view!='contacts'&&view!='talk'&&view!='friends'&&view!='lib'&&view!='chat')home();else window.refresh()}}catch(e){}};
+window.say=t=>toast(t);window.adopt=()=>{try{const n=JSON.parse(N.load());if(n&&n.items){S=n;if(S.quiz)wakeHer();if(view=='friends'&&N.inClaude)wa();else if(view=='talk')talkPage();else if(joining&&S.user&&S.quiz){joining=false;home()}else if(!joining&&view!='cat'&&view!='contacts'&&view!='talk'&&view!='code'&&view!='friends'&&view!='lib'&&view!='chat')home();else window.refresh()}}catch(e){}};
 // The Android app fetches newer screens by itself and says so here.
 // A new version takes its place by itself, the moment nobody is in the middle of something: on the first screen, with nothing written, open or just touched. It comes back to the same spot, without the opening.
 let due=false,touched=0;for(const t of['pointerdown','keydown','scroll'])addEventListener(t,()=>touched=Date.now(),{passive:true,capture:true});

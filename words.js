@@ -762,5 +762,6 @@ const WORDS={
 "עוד אין צ׳אטים. לוחצים על הפלוס ומצרפים חבר.":["No chats yet. Tap the plus and add a friend.","Pas encore de discussions. Touchez le plus et ajoutez un ami.","Aún no hay chats. Toca el más y añade un amigo."],
 "מתחברים פעם אחת: החבר סורק את הקוד הזה במצלמה, או מקבל ממך קישור. אחרי אישור הכול קופץ כהתראה.":["Connect once: your friend scans this code with their camera, or gets a link from you. After that, everything arrives as a notification.","On se connecte une fois : votre ami scanne ce code avec son appareil photo, ou reçoit un lien. Ensuite, tout arrive en notification.","Se conecta una vez: tu amigo escanea este código con la cámara, o recibe un enlace. Después todo llega como notificación."],
 "הפלוס פותח הודעת SMS עם הקישור לחיבור.":["The plus opens a text message with the connection link.","Le plus ouvre un SMS avec le lien de connexion.","El más abre un SMS con el enlace de conexión."],
-"כדי לשלוח צריך חבר אחד לפחות.":["You need at least one friend to send.","Il faut au moins un ami pour envoyer.","Necesitas al menos un amigo para enviar."]
+"כדי לשלוח צריך חבר אחד לפחות.":["You need at least one friend to send.","Il faut au moins un ami pour envoyer.","Necesitas al menos un amigo para enviar."],
+"מתחברים פעם אחת, ואחרי אישור הכול קופץ כהתראה.":["Connect once; after approval everything arrives as a notification.", "On se connecte une fois ; après accord, tout arrive en notification.", "Se conecta una vez; tras aceptar, todo llega como notificación."]
 };
