@@ -528,7 +528,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='send')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='6.7',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='6.8',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -837,8 +837,12 @@ function intro(){const root=document.documentElement,el=document.createElement('
   for(const q of['.ln','.dot'])$('#intro '+q).animate([{opacity:1},{opacity:0}],{duration:250,fill:'both'});$('#intro .bg').animate([{opacity:1},{opacity:0}],{duration:800,easing:'ease',fill:'both'});
   setTimeout(done,960)};
  const t=setTimeout(fly,2500);el.addEventListener('pointerdown',fly);addEventListener('keydown',fly)}
+// made-up people, for trying the friends page: only for whoever opens the address with #demo. No phone numbers, so an invitation cannot reach a stranger.
+function demo(){if(location.hash!='#demo'||!ready())return;if($('#intro')||document.documentElement.classList.contains('hold')||view!='home'&&view!='friends')return void setTimeout(demo,400);history.replaceState(null,'',location.pathname+location.search);for(const n of['נועה לוי','איתי כהן','מאיה פרידמן','עומר ביטון','שירה מזרחי','Dana Rose','Leo Martin'])addPerson(n,'');save();ftab='add';friends();scrollTo(0,0)}
+addEventListener('hashchange',demo);
 // A friend's link: from the address of the site, or handed over by the Android app.
 {const c=N&&N.arrived?N.arrived():location.hash;if(/dnf-/.test(c)){arrive(c);if(location.hash)history.replaceState(null,'',location.pathname+location.search)}addEventListener('hashchange',()=>{if(/dnf-/.test(location.hash)){arrive(location.hash);history.replaceState(null,'',location.pathname+location.search)}})}
 const renewed=S.renew;delete S.renew;if(renewed!=null&&ready()){begin();scrollTo(0,renewed);save();toast($t('התעדכן לגרסה {0}',VER))}else if(matchMedia('(prefers-reduced-motion:reduce)').matches)begin();else try{intro()}catch(e){document.documentElement.classList.remove('hold');const i=$('#intro');if(i)i.remove();begin()}
+demo();
 }
 </script></body></html>
