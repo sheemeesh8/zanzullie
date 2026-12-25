@@ -780,5 +780,6 @@ const WORDS={
 "לתזמן ל{0}":["Schedule to {0}", "Programmer pour {0}", "Programar para {0}"],
 "החץ ליד note שואל: לשלוח למישהו, או לשים לעצמך תזכורת.":["The arrow beside a note asks: send it to someone, or remind yourself.", "La flèche près d’une note demande : l’envoyer, ou vous le rappeler.", "La flecha junto a una nota pregunta: ¿enviarla o recordártela?"],
 "התראה חופשית: לכתוב כאן":["Free notification: write here", "Notification libre : écrivez ici", "Notificación libre: escribe aquí"],
-"לפי התשובות נקבעות השעות. תזכורות מוסיפים רק בעצמך.":["The answers set the hours. Only you add reminders.", "Les réponses fixent les horaires. Vous seul ajoutez des rappels.", "Las respuestas fijan las horas. Solo tú añades recordatorios."]
+"לפי התשובות נקבעות השעות. תזכורות מוסיפים רק בעצמך.":["The answers set the hours. Only you add reminders.", "Les réponses fixent les horaires. Vous seul ajoutez des rappels.", "Las respuestas fijan las horas. Solo tú añades recordatorios."],
+"התזכורות שלי":["My reminders", "Mes rappels", "Mis recordatorios"]
 };
