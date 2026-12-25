@@ -435,6 +435,18 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 /* the page that rises over the first screen has round corners */
 @media(max-width:899px){[data-v=home] #app>.ps{z-index:1;border-radius:32px 32px 0 0;margin-top:-30px;box-shadow:0 -12px 30px -22px rgba(60,50,30,.45)}
 #buddy{padding-bottom:42px}}
+/* the slider's cards as solid slabs: an edge with some thickness, a gloss, and what is on them standing out */
+.ps-c i{transform-style:preserve-3d;--e:#dcd9cf;background:linear-gradient(155deg,#fff 30%,#f1efe8);box-shadow:inset 0 1.5px 0 #fff,inset 0 0 0 1px rgba(0,0,0,.035),0 2px 0 var(--e),0 4px 0 var(--e),0 6px 0 var(--e),0 8px 0 var(--e),0 9px 0 #c9c5b9,0 30px 34px -14px rgba(47,52,40,.38)}
+.ps-c.on i{--e:#1c1d1a;background:linear-gradient(155deg,#484a43,#2b2c28 55%,#232420);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 2px 0 var(--e),0 4px 0 var(--e),0 6px 0 var(--e),0 8px 0 var(--e),0 9px 0 #10110e,0 34px 38px -14px rgba(25,28,20,.55)}
+.ps-c i::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,rgba(255,255,255,.5),rgba(255,255,255,0) 38%);pointer-events:none}
+.ps-c.on i::before{opacity:.22}
+.ps-ic{background:radial-gradient(circle at 32% 26%,#fbfdf8,#dee7d5 45%,#b4c4a6);box-shadow:0 10px 14px -6px rgba(47,52,40,.45),inset 0 -3px 6px rgba(70,90,55,.28);transform:translateZ(34px)}
+.ps-c.on .ps-ic{background:radial-gradient(circle at 32% 26%,#b6d3a3,#6f8f62 48%,#48623d);box-shadow:0 12px 16px -6px rgba(0,0,0,.6),inset 0 -3px 6px rgba(20,35,12,.4)}
+.ps-c b{transform:translateZ(22px)}
+.ps-go{transform:translateZ(30px);box-shadow:0 4px 0 #aab89d,0 12px 14px -6px rgba(0,0,0,.45)}
+[data-night] .ps-c i{--e:#1d1d1b;background:linear-gradient(155deg,#3a3a37,#2a2a28)}
+[data-night] .ps-c i::before{opacity:.12}
+[data-night] .ps-c.on i{--e:#a9b69c;background:linear-gradient(155deg,#eef3e8,#cdd9c2);box-shadow:inset 0 1.5px 0 #fff,0 2px 0 var(--e),0 4px 0 var(--e),0 6px 0 var(--e),0 8px 0 var(--e),0 9px 0 #8d9a80,0 34px 38px -14px rgba(0,0,0,.85)}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -635,7 +647,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='9.6',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='9.7',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -662,7 +674,7 @@ function slider(){const el=$('.ps'),rail=el.querySelector('.ps-rail'),cs=[...rai
  // on a phone the card at rest sits by the starting edge, with more of the next one showing
  const rest=()=>innerWidth<900?(LANG=='he'?RW-16-W[0]/2:16+W[0]/2):RW/2;
  const frame=()=>{raf=0;if(!el.isConnected)return;if(!RW)return;const mid=rail.scrollLeft+rest(),top=el.getBoundingClientRect().top,p=calm?1:Math.max(0,Math.min(1,(innerHeight*.98-top)/(innerHeight*.62))),un=(1-p)**3;let best=0,bd=1e9;
-  cs.forEach((c,i)=>{const sd=(X[i]-mid)/(W[i]+gap),d=Math.abs(sd),sc=1-Math.min(d,1.2)*.14,dd=Math.min(d,2);c.firstChild.style.transform=`translate3d(${(-Math.sign(sd)*W[i]*(1-sc)/2).toFixed(1)}px,${(un*(34+26*dd)).toFixed(1)}px,0) scale(${(sc*(1+un*(.12+.1*dd))).toFixed(3)})`;c.firstChild.style.opacity=(1-.8*un).toFixed(3);if(d<bd){bd=d;best=i}});
+  cs.forEach((c,i)=>{const sd=(X[i]-mid)/(W[i]+gap),d=Math.abs(sd),sc=1-Math.min(d,1.2)*.14,dd=Math.min(d,2);c.firstChild.style.transform=`perspective(900px) translate3d(${(-Math.sign(sd)*W[i]*(1-sc)/2).toFixed(1)}px,${(un*(34+26*dd)).toFixed(1)}px,0) scale(${(sc*(1+un*(.12+.1*dd))).toFixed(3)}) rotateX(${calm?0:(4+un*24).toFixed(1)}deg) rotateY(${calm?0:(-26*Math.max(-1.2,Math.min(1.2,sd))+7*Math.max(0,1-d)*(LANG=='he'?1:-1)).toFixed(1)}deg)`;c.firstChild.style.opacity=(1-.8*un).toFixed(3);if(d<bd){bd=d;best=i}});
   cs.forEach((c,i)=>{c.tabIndex=i==best?0:-1;c.classList.toggle('on',i==best)});want=cur=psAt=best;};
  const ask=()=>{if(!raf)raf=requestAnimationFrame(frame)},to=(i,how)=>rail.scrollTo({left:X[i]-rest(),behavior:how});
  rail.addEventListener('scroll',ask,{passive:true});psAsk=ask;
