@@ -390,6 +390,11 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 .grp{padding-top:14px}
 .grp .gh{display:flex;align-items:center;justify-content:space-between;gap:14px}
 #app .grp .gh h3{margin:0;font-size:15px;font-weight:600;color:var(--ink);letter-spacing:0}
+#ncats{margin-top:6px}
+#ncats button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-color:#6f8f62;text-decoration-thickness:2px;text-underline-offset:8px}
+.pn{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;min-height:52px;padding:12px 0;text-align:start;color:var(--ink);border-bottom:1px solid var(--hair)}
+.pn span{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.pn small{font-size:12px;text-decoration:underline;text-decoration-color:#6f8f62;text-decoration-thickness:1.5px;text-underline-offset:7px}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -563,15 +568,19 @@ function friends(){cur=null;view='friends';if(N&&N.inClaude)return wa();let d=so
  <section id="chats">${chats.map(([f,l])=>`<button class="rc" data-to="${f.topic}">${ini(f.name)}<span><strong>${esc(f.name)}</strong><small>${l?esc(l.text):$t('עוד לא כתבתם')}</small></span><time>${l?ago(l.at):''}</time></button>`).join('')}
  ${wait.map(f=>`<div class="m"><span>${$t('הבקשה נשלחה, ממתינים לאישור')}</span><button data-rm="${f.topic}" aria-label="${$t('ביטול הבקשה')}">×</button></div>`).join('')}
  ${ok.length||wait.length||rs.length?'':`<p class="none">${$t('עוד אין צ׳אטים. לוחצים על הפלוס ומצרפים חבר.')}</p><button class="big" id="fadd2">${$t('להוסיף חבר')}</button>`}</section></div>${nav()}`)}
-// One friend: what went back and forth, and a place to write.
+// One friend: what went back and forth, and ready notes to send. No free writing between people.
+let talkCat='quick';
+const mineNotes=()=>S.items.filter(x=>x.id!='bday'&&!LIB.some(t=>t.id==x.id)).flatMap(x=>(x.msgs||[]).filter(m=>m.trim()).length?x.msgs.filter(m=>m.trim()):x.name?[x.name]:[]);
+const talkCats=()=>[['quick',$t('מהירים')],...(mineNotes().length?[['mine',$t('שלי')]]:[]),...Object.keys(CATS).map(k=>[k,$t(CATS[k])])];
+const talkNotes=()=>talkCat=='quick'?READY:talkCat=='mine'?mineNotes():LIB.filter(t=>t.cat==talkCat).flatMap(t=>t.msgs.map(m=>$t(m)));
 function talkPage(){const d=soc(),f=(d.friends||[]).find(x=>x.topic==to&&x.ok);if(!f){to='';return friends()}cur=null;view='talk';if(N)N.socialRead();
- const all=logOf(d).filter(l=>l.topic==to),plan=all.filter(l=>l.me&&l.at>Date.now()),log=all.filter(l=>!(l.me&&l.at>Date.now())).slice(-40);for(const k in typing)if($('#'+k))typing[k]=$('#'+k).value;
+ const all=logOf(d).filter(l=>l.topic==to),plan=all.filter(l=>l.me&&l.at>Date.now()),log=all.filter(l=>!(l.me&&l.at>Date.now())).slice(-40); if(!talkCats().some(c=>c[0]==talkCat))talkCat='quick';const nx=$('#ncats')?$('#ncats').scrollLeft:0;
  draw('talk',`${hd(esc(f.name))}${tabs()}<div class="sheet"><section id="talkl">${log.map(l=>`<div class="log ${l.me?'mine':''}"><small>${ago(l.at)}</small><p>${esc(l.text)}</p></div>`).join('')||`<p class="none">${$t('עוד לא כתבתם')}</p>`}</section>
  ${planned(plan.map(l=>({who:f.name,at:l.at,text:l.text,id:l.n,topic:l.topic})))}
- <section id="write"><div class="new"><textarea id="msg" rows="2" maxlength="240" placeholder="${$t('משהו ל{0}',esc(f.name))}"></textarea><button id="fsend">${when?$t('לתזמן'):$t('לשלוח')}</button></div>${whenBox()}
- <div class="tabs">${READY.map((t,i)=>`<button data-r="${i}">${t}</button>`).join('')}</div></section>
+ <section id="write">${whenBox()}<div class="tabs" id="ncats">${talkCats().map(([k,t])=>`<button data-nc="${k}" aria-pressed="${k==talkCat}">${t}</button>`).join('')}</div>
+ <div id="notes">${talkNotes().map((t,i)=>`<button class="pn" data-nt="${i}"><span>${esc(t)}</span><small>${when?$t('לתזמן'):$t('לשלוח')}</small></button>`).join('')}</div></section>
  <div class="stack"><button class="big alt del" data-rm="${to}">${$t('להסיר את {0}',esc(f.name))}</button></div></div>`,to);
- for(const k in typing)if($('#'+k))$('#'+k).value=typing[k]}
+ $('#ncats').scrollLeft=nx}
 const again=()=>view=='talk'?talkPage():friends();
 // My code on its own: one pane of glass over the leaf. The code itself stays on solid white, so any camera can read it.
 function codePage(){closeCard();cur=null;view='code';let d=soc();if(!d.name&&S.user&&S.user.name&&N){N.socialName(S.user.name);d=soc()}
@@ -588,11 +597,11 @@ function addSheet(){closeCard();$('#toast').hidden=true;let d=soc();if(!d.name&&
   if('cx'in k)closeCard();else if('paste'in k)paste();else if('inv'in k)invite();else if('cadd'in k){closeCard();pickPeople()}else if('code'in k){closeCard();turn('page',1,()=>{codePage();scrollTo(0,0)})}})}
 const ERR={code:$t('זה לא קוד של zanzullie'),self:$t('זה הקוד שלך. גם זה חבר טוב, אבל לא.'),already:$t('אתם כבר חברים'),net:$t('לא הצלחתי לשלוח. כדאי לבדוק את החיבור ולנסות שוב.')};
 window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send'&&!ERR[res])closeCard();
- if(op!='poll'&&ERR[res])toast(ERR[res]);else if(op=='add')toast($t('הבקשה נשלחה'))
+ if(op!='poll'&&ERR[res])toast(ERR[res]);else if(op=='add')toast($t('הבקשה נשלחה'));else if(op=='send'&&+res)toast(when?$t('תוזמן'):$t('נשלח'))
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='8.1',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='8.2',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -820,7 +829,9 @@ app.addEventListener('click',e=>{if(e.target.closest('.wm')&&view=='home')return
  if(b.id=='wcopy')return void navigator.clipboard.writeText($('#wmsg').value).then(()=>toast($t('הועתק')),()=>toast($t('ההעתקה נחסמה')));
  if(d.mine){if(d.mine==view)return;if(d.mine=='cal'){calDay='';cal();return scrollTo(0,0)}home();return toList()}
  if(b.id=='fadd'||b.id=='fadd2')return addSheet();
- if('to' in d){to=d.to;typing.msg='';return turn('page',1,()=>{talkPage();scrollTo(0,9e9)})}
+ if(d.nc){talkCat=d.nc;const y=scrollY;talkPage();return scrollTo(0,y)}
+ if(d.nt){const t=talkNotes()[d.nt],at=whenAt();if(t&&at>=0)go('send',to,at+'|'+t.slice(0,240));return}
+ if('to' in d){to=d.to;return turn('page',1,()=>{talkPage();const w=$('#write');scrollTo(0,Math.max(0,w.getBoundingClientRect().top+scrollY-innerHeight*.45))})}
  if(d.ac)return go('accept',d.ac);
  if(d.rm){if(b.dataset.sure||b.closest('.req,.m')){if(N)N.socialRemove(d.rm);to='';again();return toast($t('הוסר'))}b.dataset.sure=1;b.textContent=$t('בטוח? לחיצה נוספת מסירה');return}
  if(b.id=='ppick')return void pickPeople();
@@ -859,7 +870,7 @@ app.addEventListener('click',e=>{if(e.target.closest('.wm')&&view=='home')return
  case'scanb':scan();break;
  case'lreset':resetLib();break;
  case'wplan':{const v=$('#wmsg').value.trim(),at=whenAt();if(!v){$('#wmsg').focus();break}if(at<0)break;S.sends=[...(S.sends||[]).slice(-50),{id:String(Date.now()),text:v,at}];when='';save();wa();toast($t('תוזמן ל{0}',day(at)));break}
- case'fsend':{const v=$('#msg').value.trim(),at=whenAt();if(at<0)break;if(v)go('send',to,at+'|'+v);else $('#msg').focus();break}
+ 
  case'lib':goTo('lib');break;
  case'once':r.date=ymd(plusDays(new Date,1));redo();break;
  case'rep':r.days=[new Date(r.date+'T12:00').getDay()];delete r.date;redo();break;
