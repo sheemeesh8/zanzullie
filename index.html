@@ -304,6 +304,16 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 #people .pp:has([data-sure]){grid-template-columns:auto minmax(0,1fr) auto auto}
 #people>.big{margin-top:16px}
 #people .inp{margin-top:8px}
+.ftabs{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 8px;border-bottom:1px solid var(--hair)}
+.ftabs button{min-height:48px;font-size:13px;color:var(--mute);border-bottom:1.5px solid transparent;margin-bottom:-1px}
+.ftabs [aria-pressed=true]{color:var(--ink);border-bottom-color:#6f8f62;font-weight:500}
+#sent .rc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:12px 0;text-align:start;color:var(--ink);border-bottom:1px solid var(--hair)}
+#sent .rc strong{display:block;font-weight:400}
+#sent .rc[aria-pressed=true] strong{font-weight:600}
+#sent .rc small{display:block;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sent .rc time{font-size:12px;color:var(--mute)}
+#join>.big+.big{margin-top:12px}
+#qr{text-align:center}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -430,7 +440,7 @@ const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);if(m<1)return $t('עכשי�
 const code=d=>'dnf-'+d.topic+d.key,link=()=>SITE+'#'+code(soc()),CODE=/dnf-[0-9a-f]{52}/;
 // My code as a picture: a link, so that any phone's camera can read it as well.
 const qr=t=>{const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount();let p='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x)){let w=1;while(x+w<n&&q.isDark(y,x+w))w++;p+=`M${x} ${y}h${w}v1h-${w}z`;x+=w}return`<svg viewBox="-4 -4 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="${$t('הקוד שלי')}"><path fill="#16150f" d="${p}"/></svg>`};
-const toQr=()=>{const e=$('#qr');if(e)scrollTo(0,Math.max(0,e.getBoundingClientRect().top+scrollY-$('.hd').offsetHeight-$('.tb').offsetHeight-8))};
+const toQr=()=>{ftab='qr';friends();scrollTo(0,0)};
 const named=()=>{if(N&&!soc().name&&S.user&&S.user.name)N.socialName(S.user.name)};
 // Reading a friend's code: the camera's middle square is looked at a few times a second, on the phone itself.
 let cam=null;const closeScan=()=>{const el=$('#scan:not([data-out])');if(!el)return;if(cam)cam.getTracks().forEach(t=>t.stop());cam=null;el.dataset.out='';past();if(calm)return el.remove();el.animate([{},{opacity:0}],{duration:220,fill:'forwards'}).finished.then(()=>el.remove(),()=>el.remove())};
@@ -448,7 +458,7 @@ async function scan(){if($('#scan'))return;if(!N)return toast($t('עובד רק 
    if(f&&f.data){if(CODE.test(f.data.toLowerCase())){el.classList.add('hit');if(navigator.vibrate)navigator.vibrate(40);return void setTimeout(()=>{if(!gone())take(f.data)},260)}say.textContent=$t('זה לא קוד של zanzullie')}}setTimeout(look,140)};look()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&cam)closeScan()});
 let READY;live(()=>READY=[$t('לשתות מים. עכשיו.'),$t('חשבתי עליך, זהו.'),$t('מה קורה איתך?'),$t('תזכורת: יש לך חברים מעולים.'),$t('להתקשר אליי כשאפשר'),$t('לא לשכוח להביא את מה ששכחת'),$t('לילה טוב, ולכבות את המסך'),$t('איפה הממים?')]);
-let to='',busy=false;
+let to='',busy=false,ftab='sent';const typing={msg:'',pname:'',ptel:''};
 // Sending now or at a chosen time: `when` is '' or a local date and time.
 let when='';const pad=n=>String(n).padStart(2,0),loc=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 const day=t=>{const d=new Date(t),n=new Date,k=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);return(k==0?$t('היום'):k==1?$t('מחר'):`${DAYN[d.getDay()]} ${dm(d)}`)+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
@@ -461,27 +471,32 @@ wa.h=t=>'https://wa.me/?text='+encodeURIComponent('zanzullie: '+t);
 function friends(){cur=null;view='friends';if(N&&N.inClaude)return wa();let d=soc();if(!d.name&&S.user&&S.user.name&&N){N.socialName(S.user.name);d=soc()}
  if(!d.name){draw('friends',`${hd($t('חברים'))}${tabs()}<div class="sheet"><section><p>${$t('כותבים משהו, וזה קופץ לחברים בטלפון. רק מי שאישרת יכול לשלוח לך.')}</p></section><section><h2><label for="myname">${$t('איך יראו אותך?')}</label></h2><input id="myname" class="inp" maxlength="30" placeholder="${$t('השם שלך')}"><button class="big" id="setname" style="margin-top:12px">${$t('יאללה')}</button></section></div>${nav()}`,'new');return}
  if(N)N.socialRead();const fs=d.friends||[],ok=fs.filter(f=>f.ok),wait=fs.filter(f=>!f.ok),rs=d.reqs||[],all=(d.log||[]).slice().sort((a,b)=>b.at-a.at),plan=all.filter(l=>l.me&&l.at>Date.now()).reverse(),log=all.filter(l=>!(l.me&&l.at>Date.now())).slice(0,40),nm=t=>(fs.find(f=>f.topic==t)||{}).name||'';
- if(to&&!ok.some(f=>f.topic==to))to='';const keep=$('#msg')?$('#msg').value:'',typed=['pname','ptel'].map(i=>$('#'+i)?$('#'+i).value:'');
- const mine=`<section id="qr">${ok.length?`<h2>${$t('לצרף חברים')}</h2>`:''}<div class="qr">${qr(link())}</div><p class="qn">${esc(d.name)}</p><button class="big" id="scanb">${$t('לסרוק קוד של חבר')}</button><button class="big alt" id="share">${$t('לשלוח קישור לחבר')}</button><p class="note">${$t('כדאי להראות רק למי שמכירים: מי שסורק יכול לבקש ממך חברות.')}</p>
- ${wait.map(f=>`<div class="m"><span>${$t('הבקשה נשלחה, ממתינים לאישור')}</span><button data-rm="${f.topic}" aria-label="${$t('ביטול הבקשה')}">×</button></div>`).join('')}</section>`;
- draw('friends',`${hd($t('חברים'))}${tabs()}<div class="sheet">
- ${rs.map(q=>`<div class="req">${ini(q.name)}<div><strong>${esc(q.name)}</strong> ${$t('רוצה לשלוח לך התראות')}<div><button data-ac="${q.topic}">${$t('לאשר')}</button><button data-rm="${q.topic}">${$t('לא תודה')}</button></div></div></div>`).join('')}
- ${ok.length?`<section><div class="pals"><button data-to="" aria-pressed="${!to}"><span class="all">${$t('כולם')}</span>${$t('לכולם')}</button>${ok.map(f=>`<button data-to="${f.topic}" aria-pressed="${to==f.topic}">${ini(f.name)}<span class="el1">${esc(f.name)}</span></button>`).join('')}</div>
+ if(to&&!ok.some(f=>f.topic==to))to='';for(const k in typing)if($('#'+k))typing[k]=$('#'+k).value;
+ // who was written to, the latest first, one line each
+ const sent=[];for(const l of all)if(l.me&&l.at<=Date.now()&&nm(l.topic)&&!sent.some(x=>x.topic==l.topic))sent.push(l);
+ const waiting=wait.map(f=>`<div class="m"><span>${$t('הבקשה נשלחה, ממתינים לאישור')}</span><button data-rm="${f.topic}" aria-label="${$t('ביטול הבקשה')}">×</button></div>`).join('');
+ const PAGE={sent:()=>ok.length?`<section id="sent"><h2>${$t('למי ששלחת')}</h2>${sent.map(l=>`<button class="rc" data-to="${l.topic}" aria-pressed="${to==l.topic}">${ini(nm(l.topic))}<span><strong>${esc(nm(l.topic))}</strong><small>${esc(l.text)}</small></span><time>${ago(l.at)}</time></button>`).join('')||`<p class="none">${$t('עוד לא שלחת כלום.')}</p>`}</section>
+ <section id="write"><div class="pals"><button data-to="" aria-pressed="${!to}"><span class="all">${$t('כולם')}</span>${$t('לכולם')}</button>${ok.map(f=>`<button data-to="${f.topic}" aria-pressed="${to==f.topic}">${ini(f.name)}<span class="el1">${esc(f.name)}</span></button>`).join('')}</div>
  <div class="new"><textarea id="msg" rows="2" maxlength="240" placeholder="${to?$t('משהו ל{0}',esc(nm(to))):$t('משהו לכל החברים')}"></textarea><button id="fsend">${when?$t('לתזמן'):$t('לשלוח')}</button></div>${whenBox()}
- <div class="tabs">${READY.map((t,i)=>`<button data-r="${i}">${t}</button>`).join('')}</div></section>`:`<section><h2>${$t('עוד אין פה חברים')}</h2><p>${$t('חבר סורק את הקוד שלך, או שסורקים את שלו. אחרי אישור אפשר לשלוח אחד לשני.')}</p></section>${mine}`}
+ <div class="tabs">${READY.map((t,i)=>`<button data-r="${i}">${t}</button>`).join('')}</div></section>
  ${planned(plan.filter(l=>!to||l.topic==to).map(l=>({who:nm(l.topic),at:l.at,text:l.text,id:l.n,topic:l.topic})))}
  ${log.length?`<section><h2>${$t('מה נשלח')}</h2>${log.filter(l=>!to||l.topic==to).map(l=>`<div class="log ${l.me?'mine':''}"><small>${l.me?$t('ל{0}',esc(nm(l.topic))):esc(nm(l.topic))} · ${ago(l.at)}</small><p>${esc(l.text)}</p></div>`).join('')}</section>`:''}
- ${people()}
- ${ok.length?mine:''}
- <div class="stack">${to?`<button class="big alt del" data-rm="${to}">${$t('להסיר את {0}',esc(nm(to)))}</button>`:''}<button class="big alt" id="rename">${$t('לשנות את השם ({0})',esc(d.name))}</button></div></div>${nav()}`);
- if($('#msg'))$('#msg').value=keep;typed.forEach((v,i)=>{const el=$(i?'#ptel':'#pname');if(el)el.value=v})}
+ ${to?`<div class="stack"><button class="big alt del" data-rm="${to}">${$t('להסיר את {0}',esc(nm(to)))}</button></div>`:''}`
+  :`<section><h2>${$t('עוד אין פה חברים')}</h2><p>${$t('חבר סורק את הקוד שלך, או שסורקים את שלו. אחרי אישור אפשר לשלוח אחד לשני.')}</p><button class="big" data-ft="add">${$t('לצרף חברים')}</button></section>`,
+ add:()=>`<section id="join"><h2>${$t('לצרף חברים')}</h2><button class="big" id="scanb">${$t('לסרוק קוד של חבר')}</button><button class="big alt" id="share">${$t('לשלוח קישור לחבר')}</button>${waiting}</section>${people()}`,
+ qr:()=>`<section id="qr"><div class="qr">${qr(link())}</div><p class="qn">${esc(d.name)}</p><p class="note">${$t('כדאי להראות רק למי שמכירים: מי שסורק יכול לבקש ממך חברות.')}</p><button class="big alt" id="rename">${$t('לשנות את השם ({0})',esc(d.name))}</button></section>`};
+ draw('friends',`${hd($t('חברים'))}${tabs()}<div class="sheet">
+ ${rs.map(q=>`<div class="req">${ini(q.name)}<div><strong>${esc(q.name)}</strong> ${$t('רוצה לשלוח לך התראות')}<div><button data-ac="${q.topic}">${$t('לאשר')}</button><button data-rm="${q.topic}">${$t('לא תודה')}</button></div></div></div>`).join('')}
+ <div class="ftabs" role="group" aria-label="${$t('חברים')}">${[['sent',$t('נשלחו')],['add',$t('להוסיף')],['qr','QR']].map(([k,t])=>`<button data-ft="${k}" aria-pressed="${ftab==k}">${t}</button>`).join('')}</div>
+ ${PAGE[ftab]()}</div>${nav()}`);
+ for(const k in typing)if($('#'+k))$('#'+k).value=typing[k]}
 const ERR={code:$t('זה לא קוד של zanzullie'),self:$t('זה הקוד שלך. גם זה חבר טוב, אבל לא.'),already:$t('אתם כבר חברים'),net:$t('לא הצלחתי לשלוח. כדאי לבדוק את החיבור ולנסות שוב.')};
 window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send'&&!ERR[res])closeCard();
  if(op!='poll'&&ERR[res])toast(ERR[res]);else if(op=='add')toast($t('הבקשה נשלחה'))
- else if(op=='send'){if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
+ else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if(view=='friends'&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;friends();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='6.3',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='6.4',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -687,12 +702,13 @@ app.addEventListener('click',e=>{if(e.target.closest('.wm')&&view=='home')return
  if(d.un){if(d.ut)return go('unsend',d.ut,d.un);S.sends=S.sends.filter(x=>x.id!=d.un);save();return wa()}
  if(d.w){wa.t=READY[d.w];return wa()}
  if(b.id=='wcopy')return void navigator.clipboard.writeText($('#wmsg').value).then(()=>toast($t('הועתק')),()=>toast($t('ההעתקה נחסמה')));
- if('to' in d){to=d.to;return friends()}
+ if(d.ft){ftab=d.ft;const y=scrollY;friends();return scrollTo(0,y)}
+ if('to' in d){to=d.to;friends();if(b.classList.contains('rc'))$('#write').scrollIntoView({block:'center'});return}
  if(d.ac)return go('accept',d.ac);
  if(d.rm){if(b.dataset.sure||b.closest('.req,.m')){if(N)N.socialRemove(d.rm);to='';friends();return toast($t('הוסר'))}b.dataset.sure=1;b.textContent=$t('בטוח? לחיצה נוספת מסירה');return}
  if(d.pd){if(!b.dataset.sure){b.dataset.sure=1;b.textContent=$t('להסיר?');return}S.people=(S.people||[]).filter(p=>p.id!=d.pd);save();const y=scrollY;friends();scrollTo(0,y);return toast($t('הוסר'))}
  if(b.id=='ppick')return void pickPeople();
- if(b.id=='padd'){const n=$('#pname').value.trim(),t=$('#ptel').value.trim();if(!n&&!t)return $('#pname').focus();const ok=addPerson(n,t);save();$('#pname').value=$('#ptel').value='';const y=scrollY;friends();scrollTo(0,y);return toast(ok?$t('נוסף'):$t('כבר ברשימה'))}
+ if(b.id=='padd'){const n=$('#pname').value.trim(),t=$('#ptel').value.trim();if(!n&&!t)return $('#pname').focus();const ok=addPerson(n,t);save();$('#pname').value=$('#ptel').value=typing.pname=typing.ptel='';const y=scrollY;friends();scrollTo(0,y);return toast(ok?$t('נוסף'):$t('כבר ברשימה'))}
  if(d.r){$('#msg').value=READY[d.r];return}
  if(d.c){filter=d.c;return home()}
  if(d.k){r.cat=d.k;return redo()}

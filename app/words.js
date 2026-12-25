@@ -730,5 +730,8 @@ const WORDS={
 "הרשימה נשמרת רק במכשיר הזה.":["The list is kept on this device only.","La liste reste uniquement sur cet appareil.","La lista se guarda solo en este dispositivo."],
 "נוספו {0}":["Added {0}","Ajoutés : {0}","Añadidos: {0}"],
 "כבר ברשימה":["Already on the list","Déjà dans la liste","Ya está en la lista"],
-"להסיר?":["Remove?","Retirer ?","¿Quitar?"]
+"להסיר?":["Remove?","Retirer ?","¿Quitar?"],
+"למי ששלחת":["Sent to","Envoyé à","Enviado a"],
+"עוד לא שלחת כלום.":["You haven’t sent anything yet.","Vous n’avez encore rien envoyé.","Aún no has enviado nada."],
+"נשלחו":["Sent","Envoyés","Enviados"]
 };
