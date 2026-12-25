@@ -402,6 +402,24 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 .free{display:flex;align-items:center;gap:10px;margin:6px 0 4px;padding-block:4px;padding-inline:16px 4px;border-radius:18px;background:var(--mist)}
 .free .inp{flex:1;min-width:0;border:0;background:none;resize:none;field-sizing:content;max-height:120px}
 [data-v=home] #app>.sheet{min-height:100vh;min-height:100svh}
+/* the first screen: off white, and zanzullie standing on it */
+.hero{background:#f4f0e8!important;display:flex;flex-direction:column;--bi:#1f201c}
+[data-night] .hero{background:#23231f!important;--bi:#f4f0e8}
+.hero::after{content:none!important}
+[data-v=home]:not(.past) #app>.hd,[data-v=home]:not(.past) #app>.hd :is(b,button){background:transparent!important;color:#1f201c!important}
+[data-night] [data-v=home]:not(.past) #app>.hd :is(b,button),[data-night][data-v=home]:not(.past) #app>.hd :is(b,button){color:#f4f0e8!important}
+#buddy{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:calc(var(--hh) + 6px) 20px 20px;width:100%;max-width:440px;margin:0 auto;color:var(--bi);box-sizing:border-box}
+#buddy .bub{position:relative;background:#fff;color:#1f201c;border-radius:24px;padding:16px 18px;text-align:center;box-shadow:0 14px 34px -18px rgba(60,50,30,.45);max-width:100%}
+#buddy .bub::after{content:"";position:absolute;bottom:-7px;left:calc(50% - 8px);width:16px;height:16px;background:#fff;transform:rotate(45deg);border-radius:3px}
+#bsay{margin:0;font-size:15.5px;line-height:1.5;overflow-wrap:anywhere}
+#bacts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+#bacts:empty{display:none}
+#bacts button{min-height:40px;padding:0 14px;border-radius:999px;background:#eef2e8;color:#1f201c;font-size:12.5px}
+#bacts button:first-child{background:#2e2f2b;color:#fff}
+#buddy canvas{width:100%;max-width:340px;flex:1;min-height:150px;max-height:380px;cursor:pointer}
+#btalk{display:flex;align-items:center;gap:6px;width:100%;background:#fff;border-radius:999px;padding:4px;padding-inline-start:18px;box-shadow:0 10px 28px -18px rgba(60,50,30,.5)}
+#bin{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:#1f201c;outline:0;min-height:44px}
+#btalk button{min-height:44px;padding:0 18px;border-radius:999px;background:#2e2f2b;color:#fff;font-size:12.5px}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -467,7 +485,7 @@ function past(){const b=document.body.classList,pic=view=='home'&&innerWidth<900
 // The app draws behind the phone's bars and says how tall they are; a browser says so itself.
 window.bars=(t,b)=>{ROOT.style.setProperty('--st',t+'px');ROOT.style.setProperty('--sb',b+'px');past()};
 let io;const FL='.cg,.evt,.it1,.acc,.f,.row,.sheet>.warn,.cal,.sheet>.big,section>*,.opts button,.qz>h1,.qz>.hi,.qz>.big,.m,.stack>*,.sheet>.tabs,.cat,.req';
-function draw(v,html,k=''){const ch=shown!=v+k,still=slid;shown=v+k;if(ch)app.innerHTML=html;else if(v=='home'){const t=document.createElement('div');t.innerHTML=html;swap($('.sheet'),t.querySelector('.sheet').innerHTML);for(const q of['.hd','.tb'])app.querySelector(q).innerHTML=t.querySelector(q).innerHTML}else swap(app,html);document.body.dataset.v=v;past();tabLine();if(io)io.disconnect();clearTimeout(tm);app.classList.toggle('in',ch&&!still);if(!ch)return;if(v=='home'){slider();$('.hero').append(film);reel()}
+function draw(v,html,k=''){const ch=shown!=v+k,still=slid;shown=v+k;if(ch)app.innerHTML=html;else if(v=='home'){const t=document.createElement('div');t.innerHTML=html;swap($('.sheet'),t.querySelector('.sheet').innerHTML);for(const q of['.hd','.tb'])app.querySelector(q).innerHTML=t.querySelector(q).innerHTML}else swap(app,html);document.body.dataset.v=v;past();tabLine();if(io)io.disconnect();clearTimeout(tm);app.classList.toggle('in',ch&&!still);if(!ch)return;if(v=='home'){slider();budMount()}
  tm=setTimeout(()=>app.classList.remove('in'),2400);let first=still;
  io=new IntersectionObserver(es=>{let n=0;for(const e of es)if(e.isIntersecting){io.unobserve(e.target);if(first)continue;e.target.style.setProperty('--fd',Math.min(n++,5)*90+'ms');e.target.classList.add('fl')}first=false});app.querySelectorAll(FL).forEach(e=>io.observe(e))}
 addEventListener('scroll',()=>{const d=document.documentElement;d.classList.toggle('scrolled',scrollY>6);past();$('#prog').style.setProperty('--p',scrollY/Math.max(1,d.scrollHeight-innerHeight))},{passive:true});
@@ -603,7 +621,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='9.3',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='9.4',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -684,7 +702,7 @@ function noteCard(text,label,send,cat){ask($t('מה לעשות עם זה?'),esc(
 // A note kept for oneself is a reminder of its own: every day, first at the next full hour. A tap on it changes that.
 function keepNote(text,cat){const before=JSON.stringify(S.items),h=(new Date().getHours()+1)%24;let x=S.items.find(x=>x.msgs[0]==text);
  if(x)x.on=true;else{x={id:'n'+Date.now(),...(cat?{cat}:{}),name:'',color:RED,on:true,days:[0,1,2,3,4,5,6],times:[hhmm(h*60)],msgs:[text]};S.items.push(x)}
- freeText='';save();const y=scrollY;if(view=='cat')catPage();else if(view=='talk')talkPage();scrollTo(0,y);const q=next([x]);toast(q?$t('נזכיר לך: {0}',day(q.x.getTime())):$t('נשמר'),$t('ביטול'),()=>{S.items=JSON.parse(before);save();const y=scrollY;window.refresh();scrollTo(0,y)});if(N&&!N.allowed())N.askPermission()}
+ freeText='';save();const y=scrollY;if(view=='cat')catPage();else if(view=='talk')talkPage();else if(view=='home')home();scrollTo(0,y);const q=next([x]);toast(q?$t('נזכיר לך: {0}',day(q.x.getTime())):$t('נשמר'),$t('ביטול'),()=>{S.items=JSON.parse(before);save();const y=scrollY;window.refresh();scrollTo(0,y)});if(N&&!N.allowed())N.askPermission()}
 // The library back to where it began: as the quiz chose, or empty. What a person wrote themselves stays.
 function resetLib(){const done=(t,f)=>()=>{const old=JSON.stringify(S.items),y=scrollY;S.items=S.items.filter(x=>!LIB.some(q=>q.id==x.id));f();save();if(view=='lib'){lib();scrollTo(0,y)}toast(t,$t('ביטול'),()=>{S.items=JSON.parse(old);save();if(view=='lib'){const y=scrollY;lib();scrollTo(0,y)}else if(view=='home')home()})};
  ask($t('איפוס המאגר'),$t('התראות שכתבת בעצמך נשארות.'),[[$t('לרוקן את המאגר'),done($t('המאגר ריק. אפשר לבחור מחדש.'),()=>{}),'alt del']])}
@@ -756,6 +774,87 @@ function calTap(d){const y=scrollY,stay=()=>{cal();scrollTo(0,y)};
 let catKey='',catQ='',catFrom='home',editCat='';
 // Every note of the category: each reminder with all of its wordings, and each wording can be sent as it is.
 const notesOf=k=>(NOTES[k]||'').trim().split('\n').filter(Boolean).map(l=>{const p=l.split('|');return LANG=='he'?p[0]:p[1]||p[0]});
+// zanzullie in the flesh: a small 3D cartoon on the first screen who suggests notifications and answers.
+// Drawn live by a tiny ray marcher, so there is nothing to download and it can blink, talk and look around.
+const BFS=`precision highp float;uniform vec2 R;uniform float T,B,M,J;uniform vec2 L;
+float sm(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+float el(vec3 p,vec3 r){float a=length(p/r),b=length(p/(r*r));return a*(a-1.)/b;}
+float cap(vec3 p,vec3 a,vec3 b,float r){vec3 q=p-a,d=b-a;return length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.))-r;}
+mat2 rot(float a){return mat2(cos(a),-sin(a),sin(a),cos(a));}
+vec2 U(vec2 a,vec2 b){return a.x<b.x?a:b;}
+vec2 map(vec3 p){
+ p.y-=J;p.xz*=rot(L.x*.35);
+ vec3 q=p;q.x=abs(q.x);
+ float br=1.+.015*sin(T*2.2);
+ float body=sm(el(p-vec3(0.,-.12,0.),vec3(.78*br,.82,.7)),el(p-vec3(0.,.3,0.),vec3(.62,.6,.6)),.25);
+ body=sm(body,el(q-vec3(.3,-.9,.14),vec3(.22,.14,.27)),.08);
+ float w=sin(T*5.)*.09*M;
+ body=sm(body,cap(q,vec3(.7,-.18,0.),vec3(1.,-.42+w+.04*sin(T*2.2),.14),.13),.09);
+ float mo=el(p-vec3(0.,-.07,.69),vec3(.19,.035+.15*M,.2));
+ body=max(body,-mo);
+ vec2 h=vec2(body,1.);
+ h=U(h,vec2(el(p-vec3(0.,-.1,.56),vec3(.15,.02+.12*M,.1)),5.));
+ vec3 e=q-vec3(.27,.3,.54);
+ h=U(h,vec2(el(e,vec3(.2,max(.23*B,.015),.15)),2.));
+ vec3 pu=p-vec3(sign(p.x)*.27+L.x*.06,.3+L.y*.06,.68);
+ h=U(h,vec2(el(pu,vec3(.095,max(.12*B,.01),.07)),3.));
+ h=U(h,vec2(length(pu-vec3(.035,.045,.065))-.03*B,6.));
+ h=U(h,vec2(el(q-vec3(.5,.04,.5),vec3(.13,.08,.07)),5.));
+ h=U(h,vec2(cap(p,vec3(0.,.8,0.),vec3(.05,1.12,0.),.035),4.));
+ vec3 f=p-vec3(.28,1.16,0.);f.xy*=rot(-.45+.12*sin(T*1.7));
+ h=U(h,vec2(el(f,vec3(.3,.055,.17)),4.));
+ return h;}
+vec3 nor(vec3 p){vec2 e=vec2(.002,-.002);return normalize(e.xyy*map(p+e.xyy).x+e.yyx*map(p+e.yyx).x+e.yxy*map(p+e.yxy).x+e.xxx*map(p+e.xxx).x);}
+void main(){
+ vec2 uv=(gl_FragCoord.xy*2.-R)/R.y;
+ vec3 ro=vec3(0.,.25,5.),rd=normalize(vec3(uv*1.32,0.)+vec3(0.,.1,0.)-vec3(0.,0.,4.6));
+ float t=2.8;vec2 h=vec2(1.,0.);float near=9.;
+ for(int i=0;i<90;i++){h=map(ro+rd*t);near=min(near,h.x/t);if(h.x<.001||t>8.)break;t+=h.x*.8;}
+ vec2 g=vec2(uv.x,(uv.y+.83)*4.2);float sh=.22*smoothstep(1.,.1,length(g/vec2(.78-J*.6,.5-J*.3)));
+ vec4 col=vec4(vec3(.16,.13,.08)*sh,sh);
+ if(t<8.){vec3 p=ro+rd*t,n=nor(p);float m=h.y;
+  vec3 c=m<1.5?vec3(.55,.74,.36):m<2.5?vec3(.99,.98,.95):m<3.5?vec3(.07,.08,.07):m<4.5?vec3(.27,.52,.22):m<5.5?vec3(.94,.52,.5):vec3(1.);
+  vec3 l=normalize(vec3(-.5,.8,.6));float d=clamp(dot(n,l)*.55+.55,0.,1.);
+  float ao=clamp(.55+map(p+n*.12).x*4.,0.,1.);
+  float sp=pow(max(dot(reflect(-l,n),-rd),0.),m>1.5&&m<3.5?60.:18.)*(m>1.5&&m<3.5?.7:.16);
+  float rim=pow(1.-max(dot(n,-rd),0.),3.);
+  vec3 s=c*(d*.82+.2)*ao+sp+rim*vec3(.2,.19,.14);
+  if(m>5.5||(m>1.5&&m<2.5))s=c*(.82+.18*d)*mix(1.,ao,.5)+sp*.3;
+  float a=smoothstep(.0022,0.,h.x/t-.0006);col=vec4(s,1.)*max(a,step(h.x,.001));}
+ gl_FragColor=col;}`;
+let bud=null;
+function budGL(cv){const gl=cv.getContext('webgl',{premultipliedAlpha:true,antialias:false});if(!gl)return null;
+ const sh=(k,src)=>{const s=gl.createShader(k);gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null};
+ const v=sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'),f=sh(gl.FRAGMENT_SHADER,BFS);if(!v||!f)return null;
+ const pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;gl.useProgram(pr);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const p=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
+ const u=n=>gl.getUniformLocation(pr,n),U={R:u('R'),T:u('T'),B:u('B'),M:u('M'),J:u('J'),L:u('L')};
+ return(t,b,m,j,lx,ly)=>{const d=Math.min(devicePixelRatio||1,1.6),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(!w||!h)return;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
+  gl.uniform2f(U.R,w,h);gl.uniform1f(U.T,t);gl.uniform1f(U.B,b);gl.uniform1f(U.M,m);gl.uniform1f(U.J,j);gl.uniform2f(U.L,lx,ly);gl.drawArrays(gl.TRIANGLES,0,3)}}
+function budVoice(text){if(!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=LANG=='he'?'he-IL':LANG;u.pitch=1.35;u.rate=1.02;speechSynthesis.speak(u)}catch(e){}}
+// What it says, and what can be done about it.
+function budSay(text,acts=[],aloud){const o=bud;o.text=text;o.acts=acts;o.talkTill=performance.now()+Math.min(4200,500+text.length*55);o.jump=performance.now();
+ const s=o.el.querySelector('#bsay');s.textContent=text;const a=o.el.querySelector('#bacts');a.innerHTML=acts.map(([t],i)=>`<button type="button" data-ba="${i}">${esc(t)}</button>`).join('');if(aloud)budVoice(text);budRun()}
+function budIdea(aloud){const h=new Date().getHours(),pool=h<11?['daily','body','fit','love']:h<17?['work','study','body','friends']:h<22?['home','family','friends','fit','fun']:['body','daily','love'];
+ const k=pool[Math.random()*pool.length|0],L=notesOf(k),t=L[Math.random()*L.length|0];
+ budSay(t,[[$t('תזכיר לי'),()=>{keepNote(t,k);budSay($t('סגור, אזכיר לך.'),[[$t('עוד רעיון'),()=>budIdea(true)]])}],[$t('לשלוח לחבר'),()=>card({id:'free',cat:k,name:t.slice(0,30),msgs:[t],note:'',times:[],days:[]})],[$t('עוד רעיון'),()=>budIdea(true)]],aloud)}
+function budHear(v){const q=S.quiz||BASE,a=guess(v,new Date,{wake:+q.wake,sleep:+q.sleep}),ideas=(a.ideas||[]).map(x=>tidyIdea(x,CATS,new Date)).filter(Boolean).slice(0,3);
+ budSay(a.say,[...ideas.map(g=>['+ '+g.name,()=>{const{id,...rest}=g;S.items.push({color:RED,on:true,days:[],...rest,id:'r'+Date.now(),times:g.times.slice(),msgs:g.msgs.slice()});save();home();if(N&&!N.allowed())N.askPermission();budSay($t('הוספתי: {0}',g.name),[[$t('עוד רעיון'),()=>budIdea(true)]],true)}]),...(a.care?[]:[[$t('עוד רעיון'),()=>budIdea(true)]])],true)}
+function budRun(){const o=bud;if(!o||o.raf||!o.draw)return;const step=now=>{o.raf=0;const seen=view=='home'&&!document.hidden&&o.el.isConnected&&scrollY<o.el.offsetHeight;
+  const t=now/1000,talking=now<o.talkTill,m=talking?.25+.7*Math.abs(Math.sin(now/95))*Math.abs(Math.sin(now/230)+.3):.06,bl=(t%3.7)<.14?.08:1,k=(now-o.jump)/600,j=k<1?Math.sin(k*Math.PI)*.14:0;
+  o.lx+=((talking?0:o.tx)-o.lx)*.08;o.ly+=((talking?0:o.ty)-o.ly)*.08;
+  if(seen||!o.drawn){o.draw(calm?0:t,calm?1:bl,calm?.06:Math.min(m,1),calm?0:j,o.lx,o.ly);o.drawn=1}
+  if(seen&&!calm)o.raf=requestAnimationFrame(step)};o.raf=requestAnimationFrame(step)}
+function budMount(){const hero=$('.hero');if(!hero)return;
+ if(!bud||bud.lang!=LANG){const el=document.createElement('div');el.id='buddy';
+  el.innerHTML=`<div class="bub"><p id="bsay" aria-live="polite"></p><div id="bacts"></div></div><canvas role="img" aria-label="zanzullie"></canvas><form id="btalk"><input id="bin" maxlength="140" autocomplete="off" enterkeyhint="send" placeholder="${$t('לדבר עם zanzullie')}" aria-label="${$t('לדבר עם zanzullie')}"><button>${$t('לשלוח')}</button></form>`;
+  const cv=el.querySelector('canvas');bud={el,lang:LANG,draw:budGL(cv),talkTill:0,jump:-999,lx:0,ly:0,tx:0,ty:0,raf:0,acts:[]};if(!bud.draw)cv.remove();
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-ba]');if(b)return bud.acts[b.dataset.ba][1]();if(e.target==cv)budIdea(true)});
+  el.querySelector('form').onsubmit=e=>{e.preventDefault();const i=el.querySelector('#bin'),v=i.value.trim();if(!v)return i.focus();i.value='';i.blur();budHear(v)};
+  addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();bud.tx=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/160));bud.ty=Math.max(-1,Math.min(1,(r.top+r.height/2-e.clientY)/160))},{passive:true});
+  hero.append(el);const name=(S.user&&S.user.name||'').split(' ')[0];budSay(name?$t('היי {0}! רוצה רעיון להתראה?',name):$t('היי! רוצה רעיון להתראה?'),[[$t('כן, תציע'),()=>budIdea(true)]])}
+ else{hero.append(bud.el);bud.drawn=0;budRun()}}
+addEventListener('scroll',()=>budRun(),{passive:true});addEventListener('visibilitychange',()=>budRun());
 function catPage(){cur=null;view='cat';
  draw('cat',`<header class="hd"><button class="bk" id="back" aria-label="${$t('חזרה')}">${CHEV}</button><h1>${$t(CATS[catKey])}</h1></header><div class="sheet"><div class="free"><textarea id="free" class="inp" rows="1" maxlength="240" placeholder="${$t('התראה חופשית: לכתוב כאן')}" aria-label="${$t('התראה חופשית: לכתוב כאן')}">${esc(freeText)}</textarea><button class="go" data-free aria-label="${$t('מה לעשות עם זה?')}">${LEFT}</button></div>${notesOf(catKey).map((t,i)=>`<button class="pn" data-nx="${i}"><span>${esc(t)}</span><i class="go">${LEFT}</i></button>`).join('')}</div>`,catKey);
  const f=$('#free');if(f)f.oninput=()=>freeText=f.value}

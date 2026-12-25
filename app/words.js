@@ -787,5 +787,12 @@ const WORDS={
 "תוכן למבוגרים":["Adult content", "Contenu pour adultes", "Contenido para adultos"],
 "התראות שובבות, עם רמזים ושתייה. למי שמעל 18.":["Cheeky notifications, with innuendo and drinking. For over 18s.", "Notifications coquines, avec sous-entendus et alcool. Plus de 18 ans.", "Notificaciones pícaras, con insinuaciones y alcohol. Para mayores de 18."],
 "כן, אני מעל 18":["Yes, I’m over 18", "Oui, j’ai plus de 18 ans", "Sí, soy mayor de 18"],
-"לא עכשיו":["Not now", "Pas maintenant", "Ahora no"]
+"לא עכשיו":["Not now", "Pas maintenant", "Ahora no"],
+"תזכיר לי":["Remind me", "Rappelle-moi", "Recuérdamelo"],
+"עוד רעיון":["Another idea", "Une autre idée", "Otra idea"],
+"סגור, אזכיר לך.":["Done, I’ll remind you.", "C’est noté, je te le rappellerai.", "Hecho, te lo recordaré."],
+"הוספתי: {0}":["Added: {0}", "Ajouté : {0}", "Añadido: {0}"],
+"היי {0}! רוצה רעיון להתראה?":["Hi {0}! Want an idea for a reminder?", "Salut {0} ! Une idée de rappel ?", "¡Hola, {0}! ¿Quieres una idea?"],
+"היי! רוצה רעיון להתראה?":["Hi! Want an idea for a reminder?", "Salut ! Une idée de rappel ?", "¡Hola! ¿Quieres una idea?"],
+"כן, תציע":["Yes, suggest one", "Oui, propose", "Sí, propón"]
 };
