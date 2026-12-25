@@ -395,6 +395,10 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 .pn{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;min-height:52px;padding:12px 0;text-align:start;color:var(--ink);border-bottom:1px solid var(--hair)}
 .pn span{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
 .pn small{font-size:12px;text-decoration:underline;text-decoration-color:#6f8f62;text-decoration-thickness:1.5px;text-underline-offset:7px}
+.go{display:grid;place-items:center;min-width:44px;min-height:44px}
+.go svg{width:8px}
+[dir=ltr] .go svg{scale:-1 1}
+.pn i{font-style:normal}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -578,7 +582,7 @@ function talkPage(){const d=soc(),f=(d.friends||[]).find(x=>x.topic==to&&x.ok);i
  draw('talk',`${hd(esc(f.name))}${tabs()}<div class="sheet"><section id="talkl">${log.map(l=>`<div class="log ${l.me?'mine':''}"><small>${ago(l.at)}</small><p>${esc(l.text)}</p></div>`).join('')||`<p class="none">${$t('עוד לא כתבתם')}</p>`}</section>
  ${planned(plan.map(l=>({who:f.name,at:l.at,text:l.text,id:l.n,topic:l.topic})))}
  <section id="write">${whenBox()}<div class="tabs" id="ncats">${talkCats().map(([k,t])=>`<button data-nc="${k}" aria-pressed="${k==talkCat}">${t}</button>`).join('')}</div>
- <div id="notes">${talkNotes().map((t,i)=>`<button class="pn" data-nt="${i}"><span>${esc(t)}</span><small>${when?$t('לתזמן'):$t('לשלוח')}</small></button>`).join('')}</div></section>
+ <div id="notes">${talkNotes().map((t,i)=>`<button class="pn" data-nt="${i}"><span>${esc(t)}</span><i class="go">${LEFT}</i></button>`).join('')}</div></section>
  <div class="stack"><button class="big alt del" data-rm="${to}">${$t('להסיר את {0}',esc(f.name))}</button></div></div>`,to);
  $('#ncats').scrollLeft=nx}
 const again=()=>view=='talk'?talkPage():friends();
@@ -601,7 +605,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='8.2',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='8.3',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -677,6 +681,12 @@ function fillCard(){const q=sending,claude=N&&N.inClaude,ok=claude?[]:(soc().fri
 function ask(title,note,list){closeCard();$('#toast').hidden=true;const el=document.createElement('div');el.id='card';el.setAttribute('role','dialog');el.setAttribute('aria-label',title);
  el.innerHTML=`<form><div class="ch"><h2>${title}</h2><button type="button" data-cx aria-label="${$t('סגירה')}">×</button></div><p class="note">${note}</p>${list.map(([t,f,c],i)=>typeof f=='string'?`<a class="big ${c||''}" data-i="${i}" href="${f}">${t}</a>`:`<button type="button" class="big ${c||''}" data-i="${i}">${t}</button>`).join('')}</form>`;
  el.addEventListener('submit',e=>e.preventDefault());el.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(e.target==el||b||e.target.closest('[data-cx]'))closeCard();if(b&&typeof list[b.dataset.i][1]!='string')list[b.dataset.i][1]()});document.body.append(el)}
+// A note's arrow asks who it is for: someone else, or a reminder of one's own.
+function noteCard(text,label,send){ask($t('מה לעשות עם זה?'),esc(text),[[label,send],[$t('לשים לעצמי תזכורת'),()=>keepNote(text),'alt']])}
+// From the library it becomes that reminder, saying this wording first; anything else becomes a reminder of its own.
+function keepNote(text){const t=LIB.find(t=>t.msgs.some(m=>$t(m)==text)),had=S.items.find(x=>t?x.id==t.id:x.msgs[0]==text),before=JSON.stringify(S.items);let x=had;
+ if(x){x.msgs=[text,...x.msgs.filter(m=>m!=text)];x.on=true}else{x=t?{...make(t,S.quiz||BASE),msgs:[text]}:{...make({id:'u'+Date.now(),days:[0,1,2,3,4,5,6],msgs:[],name:'',times:()=>[600]},S.quiz||BASE),name:text.slice(0,30),msgs:[text]};S.items.push(x)}
+ save();const y=scrollY;if(view=='cat')catPage();else if(view=='talk')talkPage();scrollTo(0,y);const q=next([x]);toast(q?$t('נזכיר לך: {0}',day(q.x.getTime())):$t('נשמר'),$t('ביטול'),()=>{S.items=JSON.parse(before);save();const y=scrollY;window.refresh();scrollTo(0,y)});if(N&&!N.allowed())N.askPermission()}
 // The library back to where it began: as the quiz chose, or empty. What a person wrote themselves stays.
 function resetLib(){const done=(t,f)=>()=>{const old=JSON.stringify(S.items),y=scrollY;S.items=S.items.filter(x=>!LIB.some(q=>q.id==x.id));f();save();if(view=='lib'){lib();scrollTo(0,y)}toast(t,$t('ביטול'),()=>{S.items=JSON.parse(old);save();if(view=='lib'){const y=scrollY;lib();scrollTo(0,y)}else if(view=='home')home()})};
  ask($t('איפוס המאגר'),$t('התראות שכתבת בעצמך נשארות.'),[...(S.quiz?[[$t('לחזור למה שהשאלון בחר'),done($t('המאגר חזר לבחירות מהשאלון'),()=>apply(S.quiz))]]:[]),[$t('לרוקן את המאגר'),done($t('המאגר ריק. אפשר לבחור מחדש.'),()=>{}),'alt del']])}
@@ -749,11 +759,11 @@ let catKey='',catQ='',catFrom='home',editCat='';
 // Every note of the category: each reminder with all of its wordings, and each wording can be sent as it is.
 const catRows=()=>{const q=catQ.trim().toLowerCase(),has=a=>!q||a.filter(Boolean).join(' ').toLowerCase().includes(q),own=S.items.filter(r=>r.cat==catKey&&r.id!='bday'&&!LIB.some(t=>t.id==r.id)&&has([r.name,r.note,...r.msgs]));
  const L=LIB.filter(t=>t.cat==catKey).map(t=>{const x=S.items.find(i=>i.id==t.id),name=x?x.name:$t(t.name),all=t.msgs.map((m,i)=>[$t(m),i]),m=has([name])?all:all.filter(a=>has([a[0]]));if(!m.length)return'';
-  return`<div class="grp"><div class="gh"><h3>${esc(name)}</h3><button class="pick" data-l="${t.id}" aria-pressed="${!!x}" aria-label="${x?$t('הסרת'):$t('הוספת')} ${esc(name)}">${x?'✓':'+'}</button></div>${m.map(([text,i])=>`<div class="tpl"><p>${esc(text)}</p><button class="ns" data-tsend="${t.id}" data-m="${i}" aria-label="${$t('לשלוח את {0} לחבר',esc(text))}">${$t('שליחה')}</button></div>`).join('')}</div>`}).join('');
+  return`<div class="grp"><div class="gh"><h3>${esc(name)}</h3><button class="pick" data-l="${t.id}" aria-pressed="${!!x}" aria-label="${x?$t('הסרת'):$t('הוספת')} ${esc(name)}">${x?'✓':'+'}</button></div>${m.map(([text,i])=>`<div class="tpl"><p>${esc(text)}</p><button class="go" data-nx="${t.id}" data-m="${i}" aria-label="${$t('מה לעשות עם זה?')} ${esc(text)}">${LEFT}</button></div>`).join('')}</div>`}).join('');
  return(own.length?`<h3>${$t('מה שכתבת')}</h3>${own.map(row).join('')}`:'')+L||`<p class="none">${$t('לא נמצא כלום.')}</p>`};
 // A page of its own: the app's header and tabs make way for one header with the way back.
 function catPage(){cur=null;view='cat';
- draw('cat',`<header class="hd"><button class="bk" id="back" aria-label="${$t('חזרה')}">${CHEV}</button><h1>${$t(CATS[catKey])}</h1></header><div class="sheet"><input id="cq" class="inp" type="search" enterkeyhint="search" autocomplete="off" value="${esc(catQ)}" placeholder="${$t('לחפש ב{0}',$t(CATS[catKey]))}" aria-label="${$t('לחפש ב{0}',$t(CATS[catKey]))}"><p class="note">${$t('פלוס שומר reminder לעצמך. שליחה שולחת note לחבר.')}</p><div id="clist">${catRows()}</div><button class="big" data-own="${catKey}">${$t('לכתוב התראה משלי')}</button></div>`,catKey)}
+ draw('cat',`<header class="hd"><button class="bk" id="back" aria-label="${$t('חזרה')}">${CHEV}</button><h1>${$t(CATS[catKey])}</h1></header><div class="sheet"><input id="cq" class="inp" type="search" enterkeyhint="search" autocomplete="off" value="${esc(catQ)}" placeholder="${$t('לחפש ב{0}',$t(CATS[catKey]))}" aria-label="${$t('לחפש ב{0}',$t(CATS[catKey]))}"><p class="note">${$t('החץ ליד note שואל: לשלוח למישהו, או לשים לעצמך תזכורת.')}</p><div id="clist">${catRows()}</div><button class="big" data-own="${catKey}">${$t('לכתוב התראה משלי')}</button></div>`,catKey)}
 function toCat(k,from){catKey=k;catQ='';catFrom=from;catPage();scrollTo(0,0)}
 function lib(){cur=null;view='lib';
  draw('lib',`${hd($t('קטגוריות'),`<button class="x" id="lreset">${$t('איפוס')}</button>`)}${tabs()}<div class="sheet">${searchBox()}<div class="browse" ${find.trim()?'hidden':''}><p class="note">${$t('בוחרים קטגוריה ומוסיפים.')}</p>${CHAT?`<button class="big alt" id="talk">${$t('לספר ל־zanzullie ושהוא יציע')}</button>`:''}
@@ -830,7 +840,8 @@ app.addEventListener('click',e=>{if(e.target.closest('.wm')&&view=='home')return
  if(d.mine){if(d.mine==view)return;if(d.mine=='cal'){calDay='';cal();return scrollTo(0,0)}home();return toList()}
  if(b.id=='fadd'||b.id=='fadd2')return addSheet();
  if(d.nc){talkCat=d.nc;const y=scrollY;talkPage();return scrollTo(0,y)}
- if(d.nt){const t=talkNotes()[d.nt],at=whenAt();if(t&&at>=0)go('send',to,at+'|'+t.slice(0,240));return}
+ if(d.nt){const t=talkNotes()[d.nt],f=(soc().friends||[]).find(f=>f.topic==to);if(t&&f)noteCard(t,when?$t('לתזמן ל{0}',esc(f.name)):$t('לשלוח ל{0}',esc(f.name)),()=>{const at=whenAt();if(at>=0)go('send',f.topic,at+'|'+t.slice(0,240))});return}
+ if(d.nx){const t=LIB.find(t=>t.id==d.nx),text=$t(t.msgs[d.m]);return noteCard(text,$t('לשלוח למישהו'),()=>card({...(S.items.find(x=>x.id==t.id)||make(t,S.quiz||BASE)),msgs:[text],note:''}))}
  if('to' in d){to=d.to;return turn('page',1,()=>{talkPage();const w=$('#write');scrollTo(0,Math.max(0,w.getBoundingClientRect().top+scrollY-innerHeight*.45))})}
  if(d.ac)return go('accept',d.ac);
  if(d.rm){if(b.dataset.sure||b.closest('.req,.m')){if(N)N.socialRemove(d.rm);to='';again();return toast($t('הוסר'))}b.dataset.sure=1;b.textContent=$t('בטוח? לחיצה נוספת מסירה');return}

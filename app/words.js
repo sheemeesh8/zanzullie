@@ -772,5 +772,11 @@ const WORDS={
 "שלי":["Mine","À moi","Mío"],
 "כל הקטגוריות":["All categories","Toutes les catégories","Todas las categorías"],
 "מהירים":["Quick", "Rapides", "Rápidas"],
-"תוזמן":["Scheduled", "Programmé", "Programado"]
+"תוזמן":["Scheduled", "Programmé", "Programado"],
+"מה לעשות עם זה?":["What should we do with this?", "Qu’en fait-on ?", "¿Qué hacemos con esto?"],
+"לשים לעצמי תזכורת":["Remind myself", "Me le rappeler", "Recordármelo"],
+"לשלוח למישהו":["Send to someone", "Envoyer à quelqu’un", "Enviar a alguien"],
+"לשלוח ל{0}":["Send to {0}", "Envoyer à {0}", "Enviar a {0}"],
+"לתזמן ל{0}":["Schedule to {0}", "Programmer pour {0}", "Programar para {0}"],
+"החץ ליד note שואל: לשלוח למישהו, או לשים לעצמך תזכורת.":["The arrow beside a note asks: send it to someone, or remind yourself.", "La flèche près d’une note demande : l’envoyer, ou vous le rappeler.", "La flecha junto a una nota pregunta: ¿enviarla o recordártela?"]
 };
