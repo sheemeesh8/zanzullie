@@ -447,16 +447,6 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 [data-night] .ps-c i{--e:#1d1d1b;background:linear-gradient(155deg,#3a3a37,#2a2a28)}
 [data-night] .ps-c i::before{opacity:.12}
 [data-night] .ps-c.on i{--e:#a9b69c;background:linear-gradient(155deg,#eef3e8,#cdd9c2);box-shadow:inset 0 1.5px 0 #fff,0 2px 0 var(--e),0 4px 0 var(--e),0 6px 0 var(--e),0 8px 0 var(--e),0 9px 0 #8d9a80,0 34px 38px -14px rgba(0,0,0,.85)}
-/* blobby: the cards keep their shape, and soft liquid blobs drift slowly inside them */
-.ps-bl{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
-.ps-bl u{position:absolute;text-decoration:none;border-radius:44% 56% 62% 38%/50% 42% 58% 50%;background:radial-gradient(circle at 35% 30%,#e9f1e3,#cbdabd 70%,#b9cca9);opacity:.75;animation:blob 11s ease-in-out infinite}
-.ps-bl u:nth-child(1){width:74%;height:52%;inset-inline-end:-24%;bottom:-12%}
-.ps-bl u:nth-child(2){width:36%;height:28%;inset-inline-start:-10%;bottom:12%;animation-duration:8s;animation-delay:-3s}
-.ps-bl u:nth-child(3){width:18%;height:14%;inset-inline-end:22%;bottom:36%;animation-duration:13s;animation-delay:-6s}
-.ps-c.on .ps-bl u{background:radial-gradient(circle at 35% 30%,#a9c795,#6f8f62 60%,#4d6841);opacity:.62}
-.ps-c b,.ps-c small{position:relative}
-@keyframes blob{0%,100%{transform:translate(0,0) rotate(0) scale(1);border-radius:44% 56% 62% 38%/50% 42% 58% 50%}33%{transform:translate(-9%,-12%) rotate(40deg) scale(1.1);border-radius:62% 38% 44% 56%/40% 60% 40% 60%}66%{transform:translate(8%,-4%) rotate(-25deg) scale(.92);border-radius:38% 62% 54% 46%/62% 46% 54% 38%}}
-@media(prefers-reduced-motion:reduce){.ps-bl u{animation:none}}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -657,7 +647,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='9.9',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='10.0',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -679,7 +669,7 @@ function reel(){if(calm)return;if(!got)got=fetch('hero.mp4').then(r=>{if(!r.ok)t
 new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;roll()}).observe(film);document.addEventListener('visibilitychange',roll);addEventListener('scroll',roll,{passive:true});
 if(/iP(hone|ad|od)/.test(navigator.userAgent)){const v=$('meta[name=viewport]');v.content+=',maximum-scale=1'}
 let psAt=0;const psCats=()=>Object.keys(CATS);
-function slider(){const el=$('.ps'),rail=el.querySelector('.ps-rail'),cs=[...rail.children],keys=psCats();cs.forEach(c=>{if(!c.querySelector('.ps-bl'))c.firstChild.insertAdjacentHTML('afterbegin','<span class="ps-bl" aria-hidden="true"><u></u><u></u><u></u></span>')});let raf=0,cur=-1,want=0,W=[],X=[],RW=0,gap=8;
+function slider(){const el=$('.ps'),rail=el.querySelector('.ps-rail'),cs=[...rail.children],keys=psCats();let raf=0,cur=-1,want=0,W=[],X=[],RW=0,gap=8;
  const geo=()=>{RW=rail.clientWidth;gap=parseFloat(getComputedStyle(rail).columnGap)||8;cs.forEach((c,i)=>{W[i]=c.offsetWidth||1;X[i]=c.offsetLeft+W[i]/2})};
  // on a phone the card at rest sits by the starting edge, with more of the next one showing
  const rest=()=>innerWidth<900?(LANG=='he'?RW-16-W[0]/2:16+W[0]/2):RW/2;
