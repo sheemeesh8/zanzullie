@@ -428,9 +428,6 @@ S.items=S.items.filter(x=>!x.date||x.date>=ymd(plusDays(new Date,-1)));for(const
 function wakeHer(){const q=S.quiz||BASE,old=JSON.stringify(S.zan);S.zan={on:true,much:+q.much||2,seed:Math.floor(Math.random()*1e5),...S.zan,wake:+q.wake,sleep:+q.sleep,lines:ZAN.map(l=>[l[0],l[1],$t(l[2]),...l.slice(3)])};return old!=JSON.stringify(S.zan)}
 const save=keep=>{if(!keep)S.at=Date.now();const j=JSON.stringify(S);try{N?N.save(j):localStorage.dnf=j}catch(e){}};
 const picks=a=>QUIZ.filter(q=>q.multi).flatMap(q=>q.o.filter(o=>(a[q.k]||[]).includes(o[0])).flatMap(o=>o[2]));
-// Own reminders and edited texts survive a second run of the quiz.
-function apply(a){const ids=picks(a),old=S.items,own=old.filter(x=>!LIB.some(t=>t.id==x.id));
- S.items=[...own,...LIB.filter(t=>ids.includes(t.id)).map(t=>{const n=make(t,a),o=old.find(x=>x.id==t.id);return o?{...n,name:o.name,note:o.note,cat:o.cat,msgs:o.msgs}:n})];S.quiz=a;wakeHer();save()}
 if(S.quiz&&wakeHer())save(true);
 let shown='',tm;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,MO='cubic-bezier(.22,1,.36,1)';
@@ -604,7 +601,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='8.4',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='8.5',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -689,7 +686,7 @@ function keepNote(text,cat){const t=LIB.find(t=>t.msgs.some(m=>$t(m)==text)),had
  save();const y=scrollY;if(view=='cat')catPage();else if(view=='talk')talkPage();scrollTo(0,y);const q=next([x]);toast(q?$t('נזכיר לך: {0}',day(q.x.getTime())):$t('נשמר'),$t('ביטול'),()=>{S.items=JSON.parse(before);save();const y=scrollY;window.refresh();scrollTo(0,y)});if(N&&!N.allowed())N.askPermission()}
 // The library back to where it began: as the quiz chose, or empty. What a person wrote themselves stays.
 function resetLib(){const done=(t,f)=>()=>{const old=JSON.stringify(S.items),y=scrollY;S.items=S.items.filter(x=>!LIB.some(q=>q.id==x.id));f();save();if(view=='lib'){lib();scrollTo(0,y)}toast(t,$t('ביטול'),()=>{S.items=JSON.parse(old);save();if(view=='lib'){const y=scrollY;lib();scrollTo(0,y)}else if(view=='home')home()})};
- ask($t('איפוס המאגר'),$t('התראות שכתבת בעצמך נשארות.'),[...(S.quiz?[[$t('לחזור למה שהשאלון בחר'),done($t('המאגר חזר לבחירות מהשאלון'),()=>apply(S.quiz))]]:[]),[$t('לרוקן את המאגר'),done($t('המאגר ריק. אפשר לבחור מחדש.'),()=>{}),'alt del']])}
+ ask($t('איפוס המאגר'),$t('התראות שכתבת בעצמך נשארות.'),[[$t('לרוקן את המאגר'),done($t('המאגר ריק. אפשר לבחור מחדש.'),()=>{}),'alt del']])}
 // Someone's code opened as a link: nothing is sent before a yes, and a newcomer joins first.
 let guest='';try{guest=localStorage.zzguest||''}catch(e){}
 const keep=c=>{try{c?localStorage.zzguest=c:localStorage.removeItem('zzguest')}catch(e){}};
@@ -804,7 +801,7 @@ function me(){cur=null;view='me';const u=S.user||{};
  <div class="duo"><div class="srow"><span>${$t('שפה')}</span></div>${langs()}</div>
  ${acc('p-who',$t('הפרטים שלי'),esc(u.name||''),`<label class="f" style="margin-top:0"><small>${$t('שם')}</small><input id="uname" maxlength="30" value="${esc(u.name||'')}"></label><p class="note" style="margin-top:22px">${$t('יום הולדת')}</p>${bdayPick(u.bday)}<p class="note">${$t('הפרטים נשמרים {0}.',N&&N.inClaude?$t('בחשבון שלך'):$t('רק במכשיר הזה. במכשיר אחר צריך להירשם מחדש'))}</p>`)}
  ${acc('p-zan',$t('zanzullie קופץ לבד'),S.zan&&S.zan.on?['',$t('קצת'),$t('מדי פעם'),$t('הרבה')][S.zan.much]:$t('לא'),`<div class="zf">${[['0',$t('לא')],['1',$t('קצת')],['2',$t('מדי פעם')],['3',$t('הרבה')]].map(([k,t])=>`<button data-zm="${k}" aria-pressed="${k==(S.zan&&S.zan.on?S.zan.much:0)}">${t}</button>`).join('')}</div>`)}
- ${acc('p-quiz',$t('שאלון ההרגלים'),$t('{0} פעילות',S.items.filter(x=>x.on&&x.id!='bday').length),`<p class="note" style="margin:0 0 14px">${$t('לפי התשובות נבחרות ההתראות והשעות. מה שכתבת בעצמך נשאר.')}</p><button class="big" id="quiz">${$t('למלא שוב את השאלון')}</button>`)}
+ ${acc('p-quiz',$t('שאלון ההרגלים'),$t('{0} פעילות',S.items.filter(x=>x.on&&x.id!='bday').length),`<p class="note" style="margin:0 0 14px">${$t('לפי התשובות נקבעות השעות. תזכורות מוסיפים רק בעצמך.')}</p><button class="big" id="quiz">${$t('למלא שוב את השאלון')}</button>`)}
  ${N&&N.web?acc('p-cal',$t('שיקפוץ גם כשהאתר סגור'),'',`<p class="note" style="margin:0 0 14px">${$t('הדפדפן מתריע רק כשהאתר פתוח. קובץ יומן מעביר את ההתראות הפעילות ליומן של הטלפון או המחשב, לחודשיים קדימה.')}</p><button class="big" id="cal">${$t('להוסיף ליומן')}</button>`):''}
  ${acc('p-app',$t('האפליקציה'),VER,`<p class="note" style="margin:0">${N&&N.web?$t('האתר מתעדכן לבד בכל פתיחה.'):$t('האפליקציה מתעדכנת לבד, בלי להתקין שוב.')}</p>${getApp()}`)}
  ${acc('p-wipe',$t('מחיקת הפרופיל'),'',`<p class="note" style="margin:0 0 10px">${$t('מוחק מהמכשיר את הפרטים, ההתראות והחברים. אי אפשר לשחזר.')}</p><button class="big del" id="wipe">${$t('למחוק את הפרופיל וההתראות')}</button>`)}
@@ -814,7 +811,7 @@ function quiz(){cur=null;view='quiz';const q=QUIZ[qi],v=ans[q.k];
  <h1>${$t(q.q)}</h1>${q.multi?`<p class="hi">${$t('אפשר לבחור כמה, או כלום')}</p>`:''}
  <div class="opts ${q.multi?'two':''}">${q.o.map(o=>`<button data-o="${o[0]}" aria-pressed="${q.multi?(v||[]).includes(o[0]):v==o[0]}">${$t(o[1])}</button>`).join('')}</div>${q.multi?`<button class="big" id="qnext">${qi==QUIZ.length-1?$t('סיימנו'):$t('הלאה')}</button>`:''}</div>`,qi)}
 const startQuiz=()=>{qi=0;ans=JSON.parse(JSON.stringify(S.quiz||{}));quiz();scrollTo(0,0)};
-function qnext(){if(++qi<QUIZ.length){quiz();return scrollTo(0,0)}const old=JSON.stringify(S),had=!!S.quiz;if(had)apply(ans);else{S.quiz=ans;wakeHer();save()}party();save();filter='all';if(joining)return join(3);home();scrollTo(0,0);
+function qnext(){if(++qi<QUIZ.length){quiz();return scrollTo(0,0)}const old=JSON.stringify(S),had=!!S.quiz;S.quiz=ans;wakeHer();save();party();save();filter='all';if(joining)return join(3);home();scrollTo(0,0);
  if(N&&!N.allowed())N.askPermission();if(had)toast($t('{0} התראות מוכנות',S.items.length),had?$t('ביטול'):'',had?()=>{S=JSON.parse(old);save();home()}:null)}
 function edit(r){cur=r;view='edit';const y=scrollY;
  draw('edit',`${hd($t('עריכה'),`<button class="sw" role="switch" aria-checked="${r.on}" aria-label="${$t('פעיל')}" data-sw="${esc(r.id)}"><i></i></button>`)}${tabs()}
