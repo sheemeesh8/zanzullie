@@ -434,6 +434,9 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 #btalk{display:flex;align-items:center;gap:6px;width:100%;background:#fff;border-radius:999px;padding:4px;padding-inline-start:18px;box-shadow:0 10px 28px -18px rgba(60,50,30,.5)}
 #bin{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:#1f201c;outline:0;min-height:44px}
 #btalk button{min-height:44px;padding:0 18px;border-radius:999px;background:#2e2f2b;color:#fff;font-size:12.5px}
+/* the page that rises over the first screen has round corners */
+@media(max-width:899px){[data-v=home] #app>.ps{z-index:1;border-radius:32px 32px 0 0;margin-top:-30px;box-shadow:0 -12px 30px -22px rgba(60,50,30,.45)}
+#buddy{padding-bottom:42px}}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -635,7 +638,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='9.5',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='9.6',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -865,8 +868,11 @@ function budVoice(text){if(!window.speechSynthesis)return;try{speechSynthesis.ca
 // What it says, and what can be done about it.
 function budSay(text,acts=[],aloud){const o=bud;o.text=text;o.acts=acts;o.talkTill=performance.now()+Math.min(4200,500+text.length*55);o.jump=performance.now();
  const s=o.el.querySelector('#bsay');s.textContent=text;const a=o.el.querySelector('#bacts');a.innerHTML=acts.map(([t],i)=>`<button type="button" data-ba="${i}">${esc(t)}</button>`).join('');if(aloud)budVoice(text);budRun()}
+// The answers to the quiz tilt what it suggests; they add nothing by themselves.
+const LIKES={goal:{health:'body',calm:'daily',order:'home',ties:'friends',focus:'work',love:'love'},day:{home:'home',office:'work',study:'study',road:'daily'},food:{skip:'body',snack:'body'},sport:{0:'fit',2:'fit',4:'fit'},relax:{walk:'fit',music:'fun',talk:'friends',breathe:'body',wash:'daily',nap:'body'},weekend:{family:'family',friends:'friends',out:'fun',rest:'daily',chores:'home',nature:'fit'},tone:{funny:'fun',warm:'love'},life:{study:'study',work:'work',shift:'work',gym:'fit',pet:'home',car:'daily'},mood:{love:'love',fun:'fun',am:'daily'}};
+const liked=()=>Object.entries(LIKES).flatMap(([k,m])=>[].concat((S.quiz||{})[k]??[]).map(v=>m[v]).filter(Boolean));
 function budIdea(aloud){const h=new Date().getHours(),pool=h<11?['daily','body','fit','love']:h<17?['work','study','body','friends']:h<22?['home','family','friends','fit','fun']:['body','daily','love'];
- const k=pool[Math.random()*pool.length|0],L=notesOf(k),t=L[Math.random()*L.length|0];
+ const all=[...pool,...liked()],k=all[Math.random()*all.length|0],L=notesOf(k),t=L[Math.random()*L.length|0];
  budSay(t,[[$t('תזכיר לי'),()=>{keepNote(t,k);budSay($t('סגור, אזכיר לך.'),[[$t('עוד רעיון'),()=>budIdea(true)]])}],[$t('לשלוח לחבר'),()=>card({id:'free',cat:k,name:t.slice(0,30),msgs:[t],note:'',times:[],days:[]})],[$t('עוד רעיון'),()=>budIdea(true)]],aloud)}
 function budHear(v){const q=S.quiz||BASE,a=guess(v,new Date,{wake:+q.wake,sleep:+q.sleep}),ideas=(a.ideas||[]).map(x=>tidyIdea(x,CATS,new Date)).filter(Boolean).slice(0,3);
  budSay(a.say,[...ideas.map(g=>['+ '+g.name,()=>{const{id,...rest}=g;S.items.push({color:RED,on:true,days:[],...rest,id:'r'+Date.now(),times:g.times.slice(),msgs:g.msgs.slice()});save();home();if(N&&!N.allowed())N.askPermission();budSay($t('הוספתי: {0}',g.name),[[$t('עוד רעיון'),()=>budIdea(true)]],true)}]),...(a.care?[]:[[$t('עוד רעיון'),()=>budIdea(true)]])],true)}
@@ -943,7 +949,7 @@ function quiz(){cur=null;view='quiz';const q=QUIZ[qi],v=ans[q.k];
  <div class="opts ${q.multi?'two':''}">${q.o.map(o=>`<button data-o="${o[0]}" aria-pressed="${q.multi?(v||[]).includes(o[0]):v==o[0]}">${$t(o[1])}</button>`).join('')}</div>${q.multi?`<button class="big" id="qnext">${qi==QUIZ.length-1?$t('סיימנו'):$t('הלאה')}</button>`:''}</div>`,qi)}
 const startQuiz=()=>{qi=0;ans=JSON.parse(JSON.stringify(S.quiz||{}));quiz();scrollTo(0,0)};
 function qnext(){if(++qi<QUIZ.length){quiz();return scrollTo(0,0)}const old=JSON.stringify(S),had=!!S.quiz;S.quiz=ans;wakeHer();save();party();save();filter='all';if(joining)return join(3);home();scrollTo(0,0);
- if(N&&!N.allowed())N.askPermission();if(had)toast($t('{0} התראות מוכנות',S.items.length),had?$t('ביטול'):'',had?()=>{S=JSON.parse(old);save();home()}:null)}
+ if(N&&!N.allowed())N.askPermission();if(had)toast($t('התשובות נשמרו'),$t('ביטול'),()=>{S=JSON.parse(old);save();home()})}
 function edit(r){cur=r;view='edit';const y=scrollY;
  draw('edit',`${hd($t('עריכה'),`<button class="sw" role="switch" aria-checked="${r.on}" aria-label="${$t('פעיל')}" data-sw="${esc(r.id)}"><i></i></button>`)}${tabs()}
  <div class="who"><input id="name" value="${esc(r.name)}" placeholder="${$t('איך קוראים לזה?')}" maxlength="40" aria-label="${$t('שם')}"></div>
