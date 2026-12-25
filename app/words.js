@@ -864,5 +864,7 @@ const WORDS={
 "כמה נעים לשלוח התראות לאחרים?":["Do you like sending notifications to others?", "Tu aimes envoyer des notifications ?", "¿Te gusta enviar avisos a otros?"],
 "כל הזמן":["All the time", "Tout le temps", "Siempre"],
 "בעיקר לעצמי":["Mostly to myself", "Surtout à moi", "Sobre todo a mí"],
-"התשובות נשמרו":["Answers saved", "Réponses enregistrées", "Respuestas guardadas"]
+"התשובות נשמרו":["Answers saved", "Réponses enregistrées", "Respuestas guardadas"],
+"לחפש בכל הקטגוריות":["Search all categories", "Chercher dans toutes les catégories", "Buscar en todas las categorías"],
+"ועוד {0}. כדאי לדייק את החיפוש.":["{0} more. Try a narrower search.", "Encore {0}. Précise ta recherche.", "{0} más. Afina la búsqueda."]
 };
