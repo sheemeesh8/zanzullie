@@ -733,5 +733,8 @@ const WORDS={
 "להסיר?":["Remove?","Retirer ?","¿Quitar?"],
 "למי ששלחת":["Sent to","Envoyé à","Enviado a"],
 "עוד לא שלחת כלום.":["You haven’t sent anything yet.","Vous n’avez encore rien envoyé.","Aún no has enviado nada."],
-"נשלחו":["Sent","Envoyés","Enviados"]
+"נשלחו":["Sent","Envoyés","Enviados"],
+"פותח…":["Opening…","Ouverture…","Abriendo…"],
+"נפתח":["Opened","Ouvert","Abierto"],
+"להוסיף חבר":["Add friend","Ajouter un ami","Añadir amigo"]
 };
