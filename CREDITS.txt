@@ -1,6 +1,6 @@
 zanzullie: what it borrows
 
-The picture on the first screen was generated for this app with Canva.
+The film on the first screen was supplied by the owner of the app.
 The QR code is drawn with qrcode-generator, Copyright (c) 2009 Kazuhiko Arase (http://www.d-project.com), MIT licence. "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
 It is read with jsQR 1.4.0 (https://github.com/cozmo/jsQR), Apache License 2.0, in jsqr-license.txt; minified, otherwise unchanged.
 Fonts: Raleway, Outfit, Poppins and Noto Sans Hebrew, SIL Open Font License 1.1.

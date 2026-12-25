@@ -1,8 +1,8 @@
 {
- "v": 58,
+ "v": 59,
  "shell": 14,
  "files": {
-  "index.html": "0c62dfdd969e966a27383abf4005fe96bceb701655eeae9ef0ed431cf9be22e8",
+  "index.html": "59e154763a9dea84bbeb15935ce6759b31e617dd8f937e18a2efe986ed77e7b6",
   "library.js": "5cd357217ef72844fd9f23342b0e4729ef30a8d8528e9bf2b3496b28c6a1fc98",
   "brain.js": "ab89ddedee2815e2c66b21f0dabe989b61284322941165d3b7cead0635a63aad",
   "noto-he.woff2": "8dd0a0bc744eca2c6d5d618bf002f8ef98b2948b31020e3cb64fe3587c9abb74",
@@ -10,8 +10,9 @@
   "outfit-la.woff2": "6c18d579fd87c3776be068b762cbc83fde3acb543d49eabd3ade842eb987e887",
   "raleway-la.woff2": "b1bef1f03a77a36fc257c5525e32a1dd621bb6f935b743a419da7ed0b18dc8f5",
   "words.js": "1ae96c82a5b6a224379be1eacbbb7a001192dcccd436eee8e84f1d64a8c96acb",
-  "hero.webp": "caaa78aeee6d083d7049a9b3f78cb606cab73a504132f7aa4274d1422b0ea5fd",
+  "hero.webp": "da77f6c0d877d051eba9fa917dbc022c027273b2a0dd8a2690dc336147c59593",
   "qrgen.js": "a9d05d87a8f44389715ecea4b823542d3d5bb7477014fb8d6a8a4e99bb9ce04f",
-  "jsqr.js": "6b03d66adb51831d653d2c4caa6d078fd850b0260e21545929f73f7d1465c5e1"
+  "jsqr.js": "6b03d66adb51831d653d2c4caa6d078fd850b0260e21545929f73f7d1465c5e1",
+  "hero.mp4": "1ec9d19f0dd771b882ce795392655bf0bec8026b9000a63f35d0907f62348012"
  }
 }
