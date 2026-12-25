@@ -444,7 +444,7 @@ const soc=()=>{try{return JSON.parse(N?N.social():localStorage.soc||'{}')}catch(
 const nav=()=>'';
 const BURGER='<svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 1h24M0 8h24M0 15h24"/></svg>',CHEV='<svg viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 1 1 9l8 8"/></svg>',ARROW='<svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M26 7H1M7 1L1 7l6 6"/></svg>';
 // The header: the menu everywhere, the name at home, and elsewhere the page's title with the way back.
-const hd=(title,extra='')=>`<header class="hd">${title?`<button class="bk" id="back" aria-label="${$t('חזרה')}">${CHEV}</button><h1>${title}</h1>${extra}`:'<div class="wm"><b>ZANZULLIE</b></div>'}<button class="mn" id="menub" aria-label="${$t('תפריט')}">${BURGER}${soc().unread?'<em></em>':''}</button></header>`;
+const hd=(title,extra='')=>`<header class="hd">${title?`<h1>${title}</h1>${extra}`:'<div class="wm"><b>ZANZULLIE</b></div>'}<button class="mn" id="menub" aria-label="${$t('תפריט')}">${BURGER}${soc().unread?'<em></em>':''}</button></header>`;
 // The app's pages, as tabs under the header.
 let TABS;live(()=>TABS=[['home',$t('התראות')],['send',$t('לשלוח')],['chat',$t('צ׳אט')],['friends',$t('חברים')],['lib',$t('מאגר')],['me',$t('הגדרות')]]);
 // a request waits on the friends page; a message that arrived waits where messages are
@@ -548,7 +548,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='send')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='7.3',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='7.4',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
