@@ -285,6 +285,15 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 [data-night] .cg-d [aria-pressed=true]{color:var(--ondk)}
 /* one pane of glass over the film */
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04) 45%,rgba(255,255,255,.1));-webkit-backdrop-filter:blur(4px) saturate(160%);backdrop-filter:blur(4px) saturate(160%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);pointer-events:none}
+/* home on a phone, as Moravchick does it: the film fills the screen and stays put while the page slides up over it. The header lies on the film in white; the tabs come in once the film is crossed */
+@media(max-width:899px){
+[data-v=home] .hero{position:sticky;top:0;z-index:0;margin-top:calc(-1*var(--hh) - 1px);height:100vh;height:100svh}
+[data-v=home] #app>.sheet{margin-top:-6px;padding-top:6px}
+[data-v=home] #app>.ps,[data-v=home] #app>.sheet{position:relative;z-index:1;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+[data-v=home] .tb{position:fixed;inset:var(--hh) 0 auto;margin:0;padding-inline:20px;opacity:0;visibility:hidden;transition:opacity .15s linear,visibility .15s}
+[data-v=home].past .tb{opacity:1;visibility:visible}
+[data-v=home]:not(.past) #app>.hd{background:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,0)) border-box no-repeat;color:#fff;border-color:transparent}
+}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -347,8 +356,8 @@ if(!calm&&app.animate){let held=null;const rel=()=>{const e=held;held=null;if(!e
 // A new screen rises piece by piece, and what is below rises as it is reached. One that slid in is already in place, and a redraw stays still.
 // Where the picture ends: the header, the strip behind the clock and the buttons at the bottom each change as it passes them.
 const css=k=>parseFloat(ROOT.style.getPropertyValue(k))||0;let barNow='';
-function past(){const b=document.body.classList,pic=view=='home'&&innerWidth<900;b.toggle('past',view!='home'||scrollY>innerHeight-92-css('--st'));b.toggle('low',!pic||scrollY>css('--sb')/2);
- const low=!S.night&&!$('#scan:not([data-out])'),top=low,k=top+'|'+low;if(N&&N.icons&&k!=barNow){barNow=k;N.icons(top,low)}
+function past(){const b=document.body.classList,pic=view=='home'&&innerWidth<900;const h=$('.hero');b.toggle('past',view!='home'||!h||scrollY>=h.offsetHeight-css('--st')-44-36-2);b.toggle('low',!pic||scrollY>css('--sb')/2);
+ const low=!S.night&&!$('#scan:not([data-out])'),top=low&&!(pic&&!b.contains('past')),k=top+'|'+low;if(N&&N.icons&&k!=barNow){barNow=k;N.icons(top,low)}
  const m=$('meta[name=theme-color]');if(m){const v=S.night?'#131313':'#ffffff';if(m.content!=v)m.content=v}}
 // The app draws behind the phone's bars and says how tall they are; a browser says so itself.
 window.bars=(t,b)=>{ROOT.style.setProperty('--st',t+'px');ROOT.style.setProperty('--sb',b+'px');past()};
@@ -382,7 +391,7 @@ const hd=(title,extra='')=>`<header class="hd">${title?`<button class="bk" id="b
 let TABS;live(()=>TABS=[['home',$t('התראות')],['cal',$t('יומן')],['chat',$t('צ׳אט')],['friends',$t('חברים')],['lib',$t('מאגר')],['me',$t('הגדרות')]]);
 const tabs=()=>`<nav class="tb" aria-label="${$t('דפי האפליקציה')}">${TABS.map(([k,t])=>`<button data-go="${k}" aria-current="${view==k||(view=='edit'&&k=='home')}">${t}${k=='friends'&&soc().unread?`<em>${soc().unread}</em>`:''}</button>`).join('')}<i class="tl"></i></nav>`;
 // Where the list was left, to come back to it. The tab goes to the list itself, under the picture, and a second press goes back up.
-let homeY=0;const leaving=()=>{if(view=='home')homeY=scrollY},listY=()=>innerWidth<900?Math.max(0,$('.hero').offsetTop+$('.hero').offsetHeight-$('.hd').offsetHeight-$('.tb').offsetHeight):0,toList=()=>scrollTo(0,listY());
+let homeY=0;const leaving=()=>{if(view=='home')homeY=scrollY},listY=()=>innerWidth<900?Math.max(0,$('.ps').offsetTop-$('.hd').offsetHeight-$('.tb').offsetHeight):0,toList=()=>scrollTo(0,listY());
 const goTo=(k,first,then)=>{if(k=='home'&&view=='home'){const y=listY();return scrollTo({top:scrollY<y-4?y:0,behavior:calm?'auto':'smooth'})}leaving();calAt=-1;if(k=='cal'&&view!='cal')calDay='';const at=x=>TABS.findIndex(t=>t[0]==x),a=at(view),b=at(k),same=view==k;turn(a>=0&&b>=0?'slide':'page',same?0:a<0?(b<0?1:-1):b<0?1:Math.sign(b-a),()=>{if(first)first();({home,cal,chat,friends,lib,quiz:startQuiz,me})[k]();if(k=='home')toList();else scrollTo(0,k=='chat'?9e9:0);if(then)then()})};
 let calAt=-1;const back=()=>{if(view=='edit'&&calAt>=0){const y=calAt;calAt=-1;return turn('page',-1,()=>{cal();scrollTo(0,y)})}const y=homeY,a=TABS.findIndex(t=>t[0]==view);turn(a>0?'slide':'page',-1,()=>{home();y<0?toList():scrollTo(0,y)})};
 // A row that opens in place. Which ones are open survives a redraw.
@@ -461,7 +470,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if(view=='friends'&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;friends();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='6.1',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='6.2',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -478,9 +487,9 @@ love:'<path d="M12 20.3C6.5 16.5 3 13.2 3 9.2A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 9
 fun:'<circle cx="12" cy="12" r="9"/><path d="M8.5 9.5h.01M15.5 9.5h.01M7.8 14a4.8 4.8 0 0 0 8.4 0"/>'};
 // The film in the hero: fetched whole, so it also plays inside the Android app, and moving only while it can be seen.
 const film=document.createElement('video');film.muted=film.loop=film.playsInline=true;film.setAttribute('muted','');film.setAttribute('playsinline','');film.setAttribute('aria-hidden','true');film.tabIndex=-1;film.onplaying=()=>film.classList.add('on');
-let got=null,seen=true;const roll=()=>{if(!film.src)return;if(film.isConnected&&seen&&!document.hidden){if(film.paused)film.play().catch(()=>{})}else film.pause()};
+let got=null,seen=true;const roll=()=>{if(!film.src)return;if(film.isConnected&&seen&&!document.hidden&&(innerWidth>=900||scrollY<film.parentNode.offsetHeight-60)){if(film.paused)film.play().catch(()=>{})}else film.pause()};
 function reel(){if(calm)return;if(!got)got=fetch('hero.mp4').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{film.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}))}).catch(()=>{got=null});got.then(roll)}
-new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;roll()}).observe(film);document.addEventListener('visibilitychange',roll);
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;roll()}).observe(film);document.addEventListener('visibilitychange',roll);addEventListener('scroll',roll,{passive:true});
 if(/iP(hone|ad|od)/.test(navigator.userAgent)){const v=$('meta[name=viewport]');v.content+=',maximum-scale=1'}
 let psAt=0;const psCats=()=>Object.keys(CATS);
 function slider(){const el=$('.ps'),rail=el.querySelector('.ps-rail'),cs=[...rail.children],keys=psCats();let raf=0,cur=-1,want=0,W=[],X=[],RW=0,gap=8;
