@@ -449,19 +449,6 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 #nsout small::after{content:none!important}
 #nsr .inp{background:var(--lift);box-shadow:0 8px 22px -10px rgba(30,32,28,.4),inset 0 0 0 1px rgba(127,127,127,.16)}
 #buddy .babout{font-size:12.5px;line-height:1.3;max-width:300px;margin:0}
-#dressb{flex:none;margin-top:6px;min-height:40px;padding:5px 0;border:0;border-bottom:2px solid #6f8f62;border-radius:0;background:none;color:inherit;font-size:14px;font-weight:500}
-#dress{position:fixed;left:0;right:0;bottom:0;z-index:40;max-width:520px;margin:0 auto;padding:10px 12px calc(12px + var(--sb));border-radius:26px 26px 0 0;background:var(--lift);color:var(--ink);box-shadow:0 -14px 34px -16px rgba(30,32,28,.45)}
-#dress button{min-height:40px;border:0;border-radius:999px;font-size:13px;color:var(--ink);background:var(--mist);white-space:nowrap}
-.dtabs{display:flex;gap:6px;margin-bottom:10px}
-#dress .dtabs button{flex:1;background:none;padding:0 4px}
-#dress .dtabs button[aria-pressed=true]{background:var(--mist);font-weight:600}
-#dress .dtabs .dok{background:#2e2f2b;color:#fff}
-.dopts{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:max-content;gap:8px;overflow-x:auto;padding:3px;overscroll-behavior:contain}
-#dress .dopts button{padding:0 16px}
-#dress .dopts button[aria-pressed=true]{background:#2e2f2b;color:#fff}
-.dopts.dsw{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:400px;margin:0 auto}
-#dress .dopts.dsw button,#dress .dopts.dsw button[aria-pressed=true]{width:42px;height:42px;padding:0;background:var(--c);box-shadow:inset 0 0 0 1px rgba(127,127,127,.35)}
-#dress .dopts.dsw button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--lift),0 0 0 2px var(--ink)}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -666,7 +653,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='11.5',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='11.6',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -836,7 +823,7 @@ function budGL(cv){const test=document.createElement('canvas');if(!(test.getCont
   hemi=new T.HemisphereLight(0xf4f7ee,0x8a8f7d,.85);sun=new T.DirectionalLight(0xfff2dd,2.6);sun.position.set(1.8,9,3);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-4,right:4,top:8,bottom:-2,far:25});sun.shadow.bias=-.0004;
   fill=new T.DirectionalLight(0xdceaff,.55);fill.position.set(-5,3.5,-3);glow=new T.PointLight(0xffc37a,0,9,1.6);glow.position.set(0,4,.9);scene.add(hemi,sun,fill,glow);
   const ground=new T.Mesh(new T.CircleGeometry(5,48),new T.ShadowMaterial({opacity:.2}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-  P=window.buildPlant(scene);draw.parts=P;setTimeout(dressPlant)};
+  P=window.buildPlant(scene);};
  const draw=(t,bl,m,j)=>{if(!R){if(!dead)loadPlant().then(()=>{if(!R){init();bud.drawn=0;budRun()}}).catch(()=>{dead=true});return}
   const cw=cv.clientWidth,ch=cv.clientHeight;if(!cw||!ch)return;if(cw!=w||ch!=h){w=cw;h=ch;R.setSize(w,h,false);camera.aspect=w/h;
    const half=Math.max(2.75,1.9/camera.aspect),far=half/Math.tan(17*Math.PI/180);camera.position.set(0,2.45+far*.16,far);camera.lookAt(0,2.45,0);camera.updateProjectionMatrix()}
@@ -847,83 +834,6 @@ function budGL(cv){const test=document.createElement('canvas');if(!(test.getCont
   P.model.rotation.y=st.yaw;P.model.position.y=j*1.6;R.render(scene,camera)};
  draw.st=st;draw.light=()=>{night=night?0:1;return night};
  return draw}
-// Dressing the plant: 15 pot colours, 15 leaf colours, 15 outfits and 15 accessories. The choice is kept in S.look.
-const POTS=['#ffffff','#e6d3b8','#d9b08c','#c9705a','#c23b3b','#f08a3c','#f2c440','#9cc36b','#4f8f6b','#5fb7b7','#5b8fd9','#35518f','#9b7bd1','#ee9fc0','#4a4a48'];
-const LEAF=['#1f7038','#5f8f2a','#8fae2b','#b9a526','#d98a1f','#c2541f','#b32d35','#d9518a','#a04fa8','#6c52c4','#3f63c9','#2b8fb8','#1f9c86','#8fbfa6','#3f4a44'];
-const WEAR=['סוודר פסים','שמלת נקודות','קפוצ׳ון','חליפה','אוברול ג׳ינס','פלנל משבצות','חולצת כדורגל','חולצת הוואי','סוודר חורף','סינר','קשת בענן','חצאית טוטו','חלוק רופא','פיג׳מת כוכבים','גיבור על'];
-const ACCS=[['כובע מסיבה','head'],['כתר','head'],['כובע בוקרים','head'],['מגבעת','head'],['כובע מצחייה','head'],['כובע צמר','head'],['כובע חורף אדום','head'],['כובע שף','head'],['משקפי שמש','eyes'],['משקפיים עגולים','eyes'],['משקפי לב','eyes'],['שפם','mouth'],['פפיון','neck'],['אוזניות','ears'],['פרח','side']];
-const look=()=>{const l=S.look||{};return{pot:l.pot||0,leaf:l.leaf||0,wear:l.wear||0,acc:l.acc||[]}};
-// the pot's radius at a height, after the model's profile
-const potR=y=>{const p=[[0,.8],[.07,.86],[.35,.9],[.9,.95],[1.45,1.01],[1.95,1.08],[2.16,1.13],[2.3,1.17]];for(let i=1;i<p.length;i++)if(y<=p[i][0]){const[a,ra]=p[i-1],[b,rb]=p[i];return ra+(rb-ra)*(y-a)/(b-a)}return 1.17};
-function wearArt(n){const c=document.createElement('canvas');c.width=1024;c.height=256;const g=c.getContext('2d'),F=512;
- const fill=(col,x=0,y=0,w=1024,h=256)=>{g.fillStyle=col;g.fillRect(x,y,w,h)},dot=(x,y,r,col)=>{g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
- const poly=(col,pts)=>{g.fillStyle=col;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()};
- const star=(x,y,r,col)=>poly(col,[...Array(10)].map((_,i)=>[x+Math.sin(i*Math.PI/5)*(i%2?r*.45:r),y-Math.cos(i*Math.PI/5)*(i%2?r*.45:r)]));
- const buttons=col=>{for(let y=60;y<230;y+=44)dot(F,y,8,col)};
- [()=>{fill('#f4efe2');for(let y=0;y<256;y+=56)fill('#2f4a7a',0,y,1024,28)},
-  ()=>{fill('#d8435c');for(let y=22,r=0;y<256;y+=44,r++)for(let x=r%2*32;x<1024;x+=64)dot(x,y,11,'#fff')},
-  ()=>{fill('#7d8590');fill('#69707a',0,0,1024,26);g.fillStyle='#69707a';g.fillRect(F-110,140,220,80);for(const s of[-1,1]){fill('#eee',F+s*26-3,26,6,84);dot(F+s*26,112,7,'#eee')}},
-  ()=>{fill('#22242b');poly('#fff',[[F-70,0],[F+70,0],[F,170]]);poly('#b0232f',[[F-14,18],[F+14,18],[F+24,128],[F,160],[F-24,128]]);poly('#3a3d47',[[F-70,0],[F-10,175],[F-100,90]]);poly('#3a3d47',[[F+70,0],[F+10,175],[F+100,90]]);buttons('#22242b')},
-  ()=>{fill('#f2d9a0');fill('#3f6ea5',0,120,1024,136);fill('#3f6ea5',F-90,50,180,80);for(const s of[-1,1]){fill('#3f6ea5',F+s*90-14,0,28,70);dot(F+s*72,70,11,'#f2c440')}g.strokeStyle='#d9a441';g.setLineDash([9,7]);g.lineWidth=4;g.strokeRect(F-50,140,100,66)},
-  ()=>{fill('#b0302f');g.globalAlpha=.45;for(let x=0;x<1024;x+=64)fill('#1c1c1c',x,0,28,256);for(let y=0;y<256;y+=64)fill('#1c1c1c',0,y,1024,28);g.globalAlpha=1;for(let x=40;x<1024;x+=64)fill('#f2d27a',x,0,4,256)},
-  ()=>{fill('#f2c440');fill('#1d5f3a',0,0,1024,40);fill('#1d5f3a',0,226,1024,30);g.fillStyle='#1d5f3a';g.font='bold 130px sans-serif';g.textAlign='center';g.fillText('10',F,184)},
-  ()=>{fill('#1f8a8a');for(let y=40,r=0;y<256;y+=80,r++)for(let x=r%2*60+30;x<1024;x+=120){for(let k=0;k<5;k++)dot(x+Math.cos(k*1.257)*17,y+Math.sin(k*1.257)*17,14,r%2?'#ff9f43':'#ff6f91');dot(x,y,10,'#ffe66d')}},
-  ()=>{fill('#1f5c46');fill('#b0232f',0,0,1024,44);fill('#b0232f',0,212,1024,44);for(const y of[66,190]){g.strokeStyle='#fff';g.lineWidth=10;g.beginPath();for(let x=0;x<=1024;x+=32)g.lineTo(x,y+(x/32%2?16:-6));g.stroke()}for(let x=64;x<1024;x+=128){star(x,130,28,'#fff')}},
-  ()=>{g.clearRect(0,0,1024,256);fill('#c9705a',F-150,70,300,186);fill('#c9705a',F-80,20,160,60);fill('#c9705a',0,110,1024,18);fill('#c9705a',F-76,0,14,30);fill('#c9705a',F+62,0,14,30);g.strokeStyle='#fff';g.lineWidth=6;g.strokeRect(F-70,140,140,70)},
-  ()=>{['#e5484d','#f5862e','#f2c440','#46a758','#3e8ed0','#5b5bd6','#9d5bd2'].forEach((col,i)=>fill(col,0,i*256/7,1024,256/7+1))},
-  ()=>{fill('#f6a5c0');for(let x=0;x<1024;x+=36){fill('#ee8aae',x,40,16,216);dot(x+18,250,18,'#fbc6d8')}fill('#d9668f',0,0,1024,34)},
-  ()=>{fill('#fafafa');poly('#9fd0d6',[[F-60,0],[F+60,0],[F,110]]);fill('#c9ced4',F-2,110,4,146);buttons('#8b9299');g.strokeStyle='#2f3540';g.lineWidth=9;g.beginPath();g.moveTo(F-80,0);g.quadraticCurveTo(F-90,150,F-40,165);g.stroke();dot(F-36,166,17,'#2f3540');fill('#d8435c',F+80,120,22,52);fill('#d8435c',F+65,135,52,22)},
-  ()=>{fill('#2b3566');for(let y=34,r=0;y<256;y+=62,r++)for(let x=r%2*48+20;x<1024;x+=96)star(x,y,17,'#ffe58a');buttons('#fff')},
-  ()=>{fill('#2452c4');fill('#c92a34',0,196,1024,60);fill('#f2c440',0,184,1024,14);poly('#f2c440',[[F-80,40],[F+80,40],[F+56,120],[F,165],[F-56,120]]);g.fillStyle='#c92a34';g.font='bold 92px sans-serif';g.textAlign='center';g.fillText('Z',F,124)}
- ][n-1]();return c}
-function wearMesh(T,n){const top=n==10?1.98:n==12?1.15:2.02,bot=.1,pts=[];for(let i=0;i<=24;i++){const y=bot+(top-bot)*i/24;pts.push(new T.Vector2(potR(y)+.028+(n==12?(1-i/24)*.42:0),y))}
- const tex=new T.CanvasTexture(wearArt(n));tex.anisotropy=8;if(T.SRGBColorSpace)tex.colorSpace=T.SRGBColorSpace;
- const m=new T.Mesh(new T.LatheGeometry(pts,72,Math.PI,Math.PI*2),new T.MeshStandardMaterial({map:tex,roughness:.85,side:T.DoubleSide,transparent:true,alphaTest:.5}));m.castShadow=true;return m}
-function accMesh(T,n){const g=new T.Group(),mat=(c,o)=>new T.MeshStandardMaterial({color:c,roughness:.55,...o});
- const add=(geo,c,x=0,y=0,z=0,o)=>{const m=new T.Mesh(geo,mat(c,o));m.position.set(x,y,z);m.castShadow=true;g.add(m);return m};
- const cyl=(a,b,h,c,x,y,z,o)=>add(new T.CylinderGeometry(a,b,h,40),c,x,y,z,o),ball=(r,c,x,y,z)=>add(new T.SphereGeometry(r,20,16),c,x,y,z),ring=(r,t,c,x,y,z,arc)=>add(new T.TorusGeometry(r,t,12,40,arc),c,x,y,z),flat=(r,c,x,y,z)=>{const m=ring(r,.05,c,x,y,z);m.rotation.x=Math.PI/2;return m};
- const heart=(x,y,z,c)=>{const s=new T.Shape();s.moveTo(0,-.2);s.bezierCurveTo(-.34,.02,-.24,.26,0,.1);s.bezierCurveTo(.24,.26,.34,.02,0,-.2);add(new T.ExtrudeGeometry(s,{depth:.05,bevelEnabled:false}),c,x,y,z)};
- const Y=3.6,E=3.08,Z=1.2,temples=c=>{for(const s of[-1,1]){const b=add(new T.BoxGeometry(.05,.05,.85),c,s*.58,E+.03,.82);b.rotation.y=s*.12}};
- [()=>{add(new T.ConeGeometry(.55,1.1,40),'#e5484d',0,Y+.5,0);for(const[y,r]of[[.25,.43],[.6,.26]])flat(r,'#ffe58a',0,Y+y,0);ball(.14,'#ffe58a',0,Y+1.1,0)},
-  ()=>{cyl(.62,.56,.28,'#f2c440',0,Y+.16,0,{metalness:.6,roughness:.3});for(let i=0;i<8;i++){const a=i*Math.PI/4,x=Math.sin(a)*.57,z=Math.cos(a)*.57;add(new T.ConeGeometry(.13,.34,4),'#f2c440',x,Y+.46,z,{metalness:.6,roughness:.3});ball(.06,i%2?'#d8435c':'#3e8ed0',x,Y+.66,z)}},
-  ()=>{cyl(1.05,1.05,.07,'#8a5a32',0,Y+.04,0);cyl(.5,.62,.6,'#8a5a32',0,Y+.36,0);cyl(.6,.63,.12,'#4a2f1a',0,Y+.14,0);for(const s of[-1,1]){const b=add(new T.BoxGeometry(.3,.06,1.2),'#8a5a32',s*.98,Y+.17,0);b.rotation.z=s*.55}},
-  ()=>{cyl(.82,.82,.07,'#17181c',0,Y+.04,0);cyl(.54,.52,.85,'#17181c',0,Y+.48,0);cyl(.545,.535,.16,'#b0232f',0,Y+.17,0)},
-  ()=>{add(new T.SphereGeometry(.7,32,16,0,Math.PI*2,0,Math.PI/2),'#2452c4',0,Y,0).scale.y=.75;const b=cyl(.5,.5,.06,'#2452c4',0,Y+.03,.66);b.scale.z=1.1;ball(.08,'#fff',0,Y+.53,0)},
-  ()=>{add(new T.SphereGeometry(.72,32,16,0,Math.PI*2,0,Math.PI/2),'#4f8f6b',0,Y,0);flat(.72,'#f4efe2',0,Y+.04,0).scale.set(1,1,2.2);ball(.2,'#f4efe2',0,Y+.82,0)},
-  ()=>{const c=add(new T.ConeGeometry(.66,1.05,40),'#c92a34',0,Y+.55,0);c.rotation.z=-.22;flat(.66,'#fff',0,Y+.06,0).scale.set(1,1,2.6);ball(.18,'#fff',.16,Y+1.07,0)},
-  ()=>{cyl(.52,.5,.45,'#f7f7f5',0,Y+.24,0);for(const[x,z]of[[0,0],[.38,0],[-.38,0],[0,.36],[0,-.36]])ball(.36,'#fff',x,Y+.64,z)},
-  ()=>{for(const s of[-1,1]){const l=cyl(.27,.27,.05,'#101114',s*.33,E,Z,{metalness:.5,roughness:.15});l.rotation.x=Math.PI/2;ring(.27,.035,'#2b2d33',s*.33,E,Z+.02)}add(new T.BoxGeometry(.18,.05,.04),'#2b2d33',0,E+.08,Z);temples('#2b2d33')},
-  ()=>{for(const s of[-1,1]){ring(.25,.035,'#d9a441',s*.32,E,Z);const l=cyl(.24,.24,.02,'#cfe8ff',s*.32,E,Z,{transparent:true,opacity:.35});l.rotation.x=Math.PI/2}add(new T.BoxGeometry(.16,.04,.04),'#d9a441',0,E+.05,Z);temples('#d9a441')},
-  ()=>{heart(-.33,E,Z,'#e5484d');heart(.33,E,Z,'#e5484d');add(new T.BoxGeometry(.3,.045,.04),'#b0232f',0,E+.07,Z+.02);temples('#b0232f')},
-  ()=>{for(const s of[-1,1]){const a=ball(.16,'#2a1a10',s*.17,2.74,1.17);a.scale.set(1.5,.6,.55);a.rotation.z=s*.28;ball(.06,'#2a1a10',s*.44,2.81,1.15)}},
-  ()=>{const z=potR(1.82)+.1;for(const s of[-1,1]){const c=add(new T.ConeGeometry(.24,.46,24),'#c92a34',s*.25,1.82,z);c.rotation.z=s*Math.PI/2;c.scale.z=.45}ball(.11,'#8f1c25',0,1.82,z+.03)},
-  ()=>{ring(1.2,.07,'#22242b',0,3.02,0,Math.PI).rotation.z=0;for(const s of[-1,1]){const c=cyl(.34,.34,.24,'#e5484d',s*1.2,3.0,0);c.rotation.z=Math.PI/2;const p=cyl(.27,.27,.3,'#22242b',s*1.18,3.0,0);p.rotation.z=Math.PI/2}},
-  ()=>{const x=.72,y=3.5,z=.86;for(let k=0;k<6;k++){const p=ball(.15,'#ff6f91',x+Math.cos(k*1.047)*.19,y+Math.sin(k*1.047)*.19,z);p.scale.z=.4}ball(.11,'#ffd23f',x,y,z+.07)}
- ][n-1]();return g}
-let worn=[];
-function dressPlant(){const P=bud&&bud.draw&&bud.draw.parts,T=window.THREE;if(!P||!T)return;const L=look(),m=P.model;
- if(!P.pot){m.traverse(o=>{const t=o.geometry&&o.geometry.type;if(o.isInstancedMesh)P.leaves=o;else if(t=='LatheGeometry'&&!P.pot)P.pot=o;else if(t=='TorusGeometry'&&!P.rim)P.rim=o;else if(t=='CylinderGeometry'&&o.material.color&&o.material.color.getHex()==0x14401f)P.core=o});P.base=[...P.leaves.instanceColor.array];P.rimHex=P.rim.material.color.getHex();P.coreHex=P.core.material.color.getHex()}
- worn.forEach(o=>{m.remove(o);o.traverse(x=>{if(x.geometry)x.geometry.dispose();if(x.material){if(x.material.map)x.material.map.dispose();x.material.dispose()}})});worn=[];
- P.pot.material.color.set(POTS[L.pot]);P.rim.material.color.set(P.rimHex).multiply(new T.Color(POTS[L.pot]));
- const a=P.leaves.instanceColor.array,to=new T.Color(LEAF[L.leaf]),h={},b={},c=new T.Color(),ref=new T.Color(LEAF[0]).getHSL({});to.getHSL(h);
- for(let i=0;i<a.length;i+=3){if(!L.leaf){a[i]=P.base[i];a[i+1]=P.base[i+1];a[i+2]=P.base[i+2];continue}c.setRGB(P.base[i],P.base[i+1],P.base[i+2]).getHSL(b);c.setHSL(h.h,h.s,Math.min(.85,h.l*(b.l/ref.l))).toArray(a,i)}
- P.leaves.instanceColor.needsUpdate=true;if(L.leaf)P.core.material.color.copy(to).multiplyScalar(.35);else P.core.material.color.set(P.coreHex);
- if(L.wear)worn.push(wearMesh(T,L.wear));for(const n of L.acc)if(ACCS[n-1])worn.push(accMesh(T,n));worn.forEach(o=>m.add(o));bud.drawn=0;budRun()}
-let dressTab='pot';
-function closeDress(){const d=$('#dress');if(d){d.remove();document.body.classList.remove('dressing')}}
-function openDress(){closeDress();scrollTo(0,0);const d=document.createElement('div');d.id='dress';d.setAttribute('role','dialog');d.setAttribute('aria-label',$t('להלביש את העציץ'));document.body.append(d);document.body.classList.add('dressing');
- const paint=()=>{const L=look(),colour=dressTab=='pot'||dressTab=='leaf',list=dressTab=='pot'?POTS:dressTab=='leaf'?LEAF:dressTab=='wear'?WEAR:ACCS.map(x=>x[0]);
-  const on=i=>colour?L[dressTab]==i:dressTab=='wear'?L.wear==i+1:L.acc.includes(i+1);
-  const old=d.querySelector('.dopts'),x=old&&old.dataset.t==dressTab?old.scrollLeft:null;
-  d.innerHTML=`<div class="dtabs">${[['pot','עציץ'],['leaf','עלים'],['wear','בגדים'],['acc','אביזרים']].map(([k,n])=>`<button type="button" data-t="${k}" aria-pressed="${dressTab==k}">${$t(n)}</button>`).join('')}<button type="button" class="dok">${$t('סיום')}</button></div><div class="dopts ${colour?'dsw':''}" data-t="${dressTab}">${colour?'':`<button type="button" data-o="-1" aria-pressed="${dressTab=='wear'?!L.wear:!L.acc.length}">${$t('בלי')}</button>`}${list.map((v,i)=>colour?`<button type="button" data-o="${i}" aria-pressed="${on(i)}" aria-label="${$t('צבע')} ${i+1}" style="--c:${v}"></button>`:`<button type="button" data-o="${i}" aria-pressed="${on(i)}">${$t(v)}</button>`).join('')}</div>`;
-  if(x!=null)d.querySelector('.dopts').scrollLeft=x};
- d.onclick=e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;if(b.className=='dok')return closeDress();if(b.dataset.t){dressTab=b.dataset.t;return paint()}
-  const i=+b.dataset.o,L=look();if(dressTab=='pot'||dressTab=='leaf')L[dressTab]=i;else if(dressTab=='wear')L.wear=i+1;else if(i<0)L.acc=[];
-  else{const n=i+1;L.acc=L.acc.includes(n)?L.acc.filter(k=>k!=n):[...L.acc.filter(k=>ACCS[k-1][1]!=ACCS[n-1][1]),n]}
-  S.look=L;save();paint();dressPlant()};
- paint()}
-document.addEventListener('click',e=>{if($('#dress')&&e.target.isConnected&&!e.target.closest('#dress,#dressb,#buddy canvas'))closeDress()},true);
-addEventListener('scroll',()=>{if(scrollY>60)closeDress()},{passive:true});
 function budRun(){const o=bud;if(!o||o.raf||!o.draw)return;const step=now=>{o.raf=0;const seen=view=='home'&&!document.hidden&&o.el.isConnected&&scrollY<o.el.offsetHeight;
   const t=now/1000,talking=now<o.talkTill,m=talking?.25+.7*Math.abs(Math.sin(now/95))*Math.abs(Math.sin(now/230)+.3):.06,bl=(t%3.7)<.14?.08:1,k=(now-o.jump)/600,j=k<1?Math.sin(k*Math.PI)*.14:0;
   o.lx+=((talking?0:o.tx)-o.lx)*.08;o.ly+=((talking?0:o.ty)-o.ly)*.08;
@@ -931,8 +841,8 @@ function budRun(){const o=bud;if(!o||o.raf||!o.draw)return;const step=now=>{o.ra
   if(seen&&!calm)o.raf=requestAnimationFrame(step)};o.raf=requestAnimationFrame(step)}
 function budMount(){const hero=$('.hero');if(!hero)return;
  if(!bud||bud.lang!=LANG){const el=document.createElement('div');el.id='buddy';
-  el.innerHTML=`<h2 class="bname"></h2><div class="bst"><canvas role="img" aria-label="${$t('עציץ עם תאורה סולארית')}"></canvas></div><p class="babout">${$t('zanzullie היא אפליקציית תזכורות. בוחרים התראה מוכנה מהקטגוריות, שמים אותה כתזכורת לעצמכם, או שולחים אותה לחבר כ־note.')}</p><button type="button" id="dressb">${$t('להלביש')}</button>`;
-  const cv=el.querySelector('canvas');bud={el,lang:LANG,draw:budGL(cv),talkTill:0,jump:-999,lx:0,ly:0,tx:0,ty:0,raf:0};if(!bud.draw){cv.remove();el.querySelector('#dressb').remove()}else el.querySelector('#dressb').onclick=openDress;
+  el.innerHTML=`<h2 class="bname"></h2><div class="bst"><canvas role="img" aria-label="${$t('עציץ עם תאורה סולארית')}"></canvas></div><p class="babout">${$t('zanzullie היא אפליקציית תזכורות. בוחרים התראה מוכנה מהקטגוריות, שמים אותה כתזכורת לעצמכם, או שולחים אותה לחבר כ־note.')}</p>`;
+  const cv=el.querySelector('canvas');bud={el,lang:LANG,draw:budGL(cv),talkTill:0,jump:-999,lx:0,ly:0,tx:0,ty:0,raf:0};if(!bud.draw)cv.remove();
   addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();bud.tx=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/160));bud.ty=Math.max(-1,Math.min(1,(r.top+r.height/2-e.clientY)/160))},{passive:true});
   hero.append(el)}
  else{hero.append(bud.el);bud.drawn=0;budRun()}
