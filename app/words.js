@@ -879,5 +879,6 @@ const WORDS={
 "חשבונות, חיסכון וקניות חכמות":["Bills, saving and smart buys", "Factures, épargne et achats malins", "Facturas, ahorro y compras"],
 "לכבות, לנוח ולקום בזמן":["Wind down, rest, wake on time", "Décrocher, dormir, se lever à l’heure", "Desconectar, descansar y madrugar"],
 "אוכל, טיולים וטיפול":["Food, walks and care", "Repas, balades et soins", "Comida, paseos y cuidados"],
-"אריזה, טיסות וטיולים":["Packing, flights and trips", "Valises, vols et escapades", "Maletas, vuelos y excursiones"]
+"אריזה, טיסות וטיולים":["Packing, flights and trips", "Valises, vols et escapades", "Maletas, vuelos y excursiones"],
+"zanzullie היא אפליקציית תזכורות. בוחרים התראה מוכנה מהקטגוריות, שמים אותה כתזכורת לעצמכם, או שולחים אותה לחבר כ־note.":["zanzullie is a reminders app. Pick a ready notification from the categories, keep it as your own reminder, or send it to a friend as a note.","zanzullie est une application de rappels. Choisissez une notification prête dans les catégories, gardez-la comme rappel ou envoyez-la à un ami en note.","zanzullie es una app de recordatorios. Elige una notificación de las categorías, guárdala como recordatorio o envíasela a un amigo como note."]
 };
