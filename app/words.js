@@ -381,6 +381,8 @@ const WORDS={
 "משפחה":["Family","Famille","Familia"],
 "לימודים":["Studies","Études","Estudios"],
 "עבודה":["Work","Travail","Trabajo"],
+"קטגוריות":["Categories","Catégories","Categorías"],
+"כושר":["Fitness","Sport","Fitness"],
 "גוף ובריאות":["Body and health","Corps et santé","Cuerpo y salud"],
 "בית וסידורים":["Home and errands","Maison et courses","Casa y recados"],
 "פרגונים":["Compliments","Compliments","Cumplidos"],

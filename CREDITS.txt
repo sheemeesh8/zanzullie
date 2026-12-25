@@ -1,7 +1,6 @@
 zanzullie: what it borrows
 
-The street on the first screen is made after "Cold Email Crowd Hero" by @floodesign (https://21st.dev/@floodesign/components/cold-email-crowd-hero), listed there under the MIT licence. It was rewritten for this app.
-The people are from Open Peeps by Pablo Stanley (https://www.openpeeps.com), drawn through react-peeps, Copyright (c) 2020-present, Emre Çakır, MIT licence.
+The picture on the first screen was generated for this app with Canva.
 The QR code is drawn with qrcode-generator, Copyright (c) 2009 Kazuhiko Arase (http://www.d-project.com), MIT licence. "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
 It is read with jsQR 1.4.0 (https://github.com/cozmo/jsQR), Apache License 2.0, in jsqr-license.txt; minified, otherwise unchanged.
 Fonts: Raleway, Outfit, Poppins and Noto Sans Hebrew, SIL Open Font License 1.1.
