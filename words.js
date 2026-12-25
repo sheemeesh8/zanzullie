@@ -739,5 +739,11 @@ const WORDS={
 "להוסיף חבר":["Add friend","Ajouter un ami","Añadir amigo"],
 "לשלוח לחברים":["Send to friends","Envoyer aux amis","Enviar a amigos"],
 "למי?":["To whom?","À qui ?","¿A quién?"],
-"כאן שולחים תזכורות לאחרים. קודם מצרפים חבר, ואחרי שהוא מאשר אפשר לשלוח.":["This is where you send reminders to others. Add a friend first; once they accept, you can send.","C’est ici qu’on envoie des rappels aux autres. Ajoutez d’abord un ami ; dès qu’il accepte, vous pouvez envoyer.","Aquí se envían recordatorios a otros. Primero añade un amigo; cuando acepte, podrás enviar."]
+"כאן שולחים תזכורות לאחרים. קודם מצרפים חבר, ואחרי שהוא מאשר אפשר לשלוח.":["This is where you send reminders to others. Add a friend first; once they accept, you can send.","C’est ici qu’on envoie des rappels aux autres. Ajoutez d’abord un ami ; dès qu’il accepte, vous pouvez envoyer.","Aquí se envían recordatorios a otros. Primero añade un amigo; cuando acepte, podrás enviar."],
+"הרשימה שלך ריקה. בוחרים מהקטגוריות מה להוסיף.":["Your list is empty. Choose what to add from the categories.","Votre liste est vide. Choisissez quoi ajouter dans les catégories.","Tu lista está vacía. Elige qué añadir en las categorías."],
+"בוחרים קטגוריה ומוסיפים.":["Choose a category and add.","Choisissez une catégorie et ajoutez.","Elige una categoría y añade."],
+"לבחור מהקטגוריות":["Choose from categories","Choisir dans les catégories","Elegir en las categorías"],
+"לחפש התראה או note":["Search a reminder or note","Chercher un rappel ou un mot","Buscar un recordatorio o una nota"],
+"מהקטגוריות":["From the categories","Dans les catégories","En las categorías"],
+"לא נמצא כלום.":["Nothing found.","Aucun résultat.","No se encontró nada."]
 };
