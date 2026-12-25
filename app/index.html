@@ -342,10 +342,6 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 @media(max-width:899px){.ps-rail{padding-inline:16px calc(100% - var(--cw) - 16px);scroll-padding-inline:16px}.ps-c{scroll-snap-align:start}}
 #cq{margin:4px 0 4px}
 #clist h3{font-size:12px;font-weight:500;color:var(--mute);margin:18px 0 4px}
-.tpl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--hair)}
-.tpl strong{display:block;font-weight:500}
-.tpl small{display:block;color:var(--mute);margin-top:2px}
-.tpl .ns{min-height:44px;font-size:12px;text-decoration:underline;text-decoration-color:#6f8f62;text-decoration-thickness:1.5px;text-underline-offset:7px}
 .cr{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;align-items:center;gap:12px;width:100%;min-height:58px;text-align:start;border-bottom:1px solid var(--hair);color:var(--ink)}
 .cr small{color:var(--mute)}
 .cr svg{width:16px;height:16px}
@@ -386,6 +382,12 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 .post footer{display:flex;gap:28px}
 .post footer button{min-height:44px;font-size:12.5px;color:var(--mute)}
 .post footer .snd{color:var(--ink)}
+.tpl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.tpl p{margin:0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.tpl .ns{min-height:44px;font-size:12px;text-decoration:underline;text-decoration-color:#6f8f62;text-decoration-thickness:1.5px;text-underline-offset:7px}
+.grp{padding-top:14px}
+.grp .gh{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#app .grp .gh h3{margin:0;font-size:15px;font-weight:600;color:var(--ink);letter-spacing:0}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -587,7 +589,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='8.0',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='8.1',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -732,10 +734,14 @@ function calTap(d){const y=scrollY,stay=()=>{cal();scrollTo(0,y)};
  if(i<0)S.items.push({id,cat:e.cat,name:$t(e.n),color:RED,on:true,date,days:[],times:[calTime(date)],msgs:[msg]});else{const x=S.items[i];x.date=date;x.on=true;if(!x.times.length||date==ymd(new Date))x.times=[calTime(date)];const auto=[$t('זה בעוד שבוע. הזמן להתארגן.'),$t('זה מחר. עדיין יש זמן להתכונן.'),$t(e.m)];if(x.msgs.length<2&&(!x.msgs[0]||auto.includes(x.msgs[0])))x.msgs=[msg]}
  save();stay();toast($t('נזכיר לך: {0}',dateName(date)+' '+S.items.find(x=>x.id==id).times[0]));if(N&&!N.allowed())N.askPermission()}
 let catKey='',catQ='',catFrom='home',editCat='';
-const catRows=()=>{const q=catQ.trim().toLowerCase(),has=a=>!q||a.filter(Boolean).join(' ').toLowerCase().includes(q),own=S.items.filter(r=>r.cat==catKey&&r.id!='bday'&&!LIB.some(t=>t.id==r.id)&&has([r.name,r.note,...r.msgs])),L=LIB.filter(t=>t.cat==catKey&&has([$t(t.name),...t.msgs.map(m=>$t(m))]));
- return(own.length?`<h3>${$t('מה שכתבת')}</h3>${own.map(row).join('')}<h3>${$t('מוכנות')}</h3>`:'')+L.map(t=>{const x=S.items.find(i=>i.id==t.id),name=x?x.name:$t(t.name);return`<div class="tpl"><div><strong>${esc(name)}</strong><small>${esc(x&&x.msgs[0]||$t(t.msgs[0]))}</small></div><button class="ns" data-tsend="${t.id}" aria-label="${$t('לשלוח את {0} לחבר',esc(name))}">${$t('שליחה')}</button><button class="pick" data-l="${t.id}" aria-pressed="${!!x}" aria-label="${x?$t('הסרת'):$t('הוספת')} ${esc(name)}">${x?'✓':'+'}</button></div>`}).join('')||(own.length?'':`<p class="none">${$t('לא נמצא כלום.')}</p>`)};
+// Every note of the category: each reminder with all of its wordings, and each wording can be sent as it is.
+const catRows=()=>{const q=catQ.trim().toLowerCase(),has=a=>!q||a.filter(Boolean).join(' ').toLowerCase().includes(q),own=S.items.filter(r=>r.cat==catKey&&r.id!='bday'&&!LIB.some(t=>t.id==r.id)&&has([r.name,r.note,...r.msgs]));
+ const L=LIB.filter(t=>t.cat==catKey).map(t=>{const x=S.items.find(i=>i.id==t.id),name=x?x.name:$t(t.name),all=t.msgs.map((m,i)=>[$t(m),i]),m=has([name])?all:all.filter(a=>has([a[0]]));if(!m.length)return'';
+  return`<div class="grp"><div class="gh"><h3>${esc(name)}</h3><button class="pick" data-l="${t.id}" aria-pressed="${!!x}" aria-label="${x?$t('הסרת'):$t('הוספת')} ${esc(name)}">${x?'✓':'+'}</button></div>${m.map(([text,i])=>`<div class="tpl"><p>${esc(text)}</p><button class="ns" data-tsend="${t.id}" data-m="${i}" aria-label="${$t('לשלוח את {0} לחבר',esc(text))}">${$t('שליחה')}</button></div>`).join('')}</div>`}).join('');
+ return(own.length?`<h3>${$t('מה שכתבת')}</h3>${own.map(row).join('')}`:'')+L||`<p class="none">${$t('לא נמצא כלום.')}</p>`};
+// A page of its own: the app's header and tabs make way for one header with the way back.
 function catPage(){cur=null;view='cat';
- draw('cat',`${hd($t(CATS[catKey]))}${tabs()}<div class="sheet"><input id="cq" class="inp" type="search" enterkeyhint="search" autocomplete="off" value="${esc(catQ)}" placeholder="${$t('לחפש ב{0}',$t(CATS[catKey]))}" aria-label="${$t('לחפש ב{0}',$t(CATS[catKey]))}"><p class="note">${$t('פלוס שומר reminder לעצמך. שליחה שולחת note לחבר.')}</p><div id="clist">${catRows()}</div><button class="big" data-own="${catKey}">${$t('לכתוב התראה משלי')}</button></div>`,catKey)}
+ draw('cat',`<header class="hd"><button class="bk" id="back" aria-label="${$t('חזרה')}">${CHEV}</button><h1>${$t(CATS[catKey])}</h1></header><div class="sheet"><input id="cq" class="inp" type="search" enterkeyhint="search" autocomplete="off" value="${esc(catQ)}" placeholder="${$t('לחפש ב{0}',$t(CATS[catKey]))}" aria-label="${$t('לחפש ב{0}',$t(CATS[catKey]))}"><p class="note">${$t('פלוס שומר reminder לעצמך. שליחה שולחת note לחבר.')}</p><div id="clist">${catRows()}</div><button class="big" data-own="${catKey}">${$t('לכתוב התראה משלי')}</button></div>`,catKey)}
 function toCat(k,from){catKey=k;catQ='';catFrom=from;catPage();scrollTo(0,0)}
 function lib(){cur=null;view='lib';
  draw('lib',`${hd($t('קטגוריות'),`<button class="x" id="lreset">${$t('איפוס')}</button>`)}${tabs()}<div class="sheet">${searchBox()}<div class="browse" ${find.trim()?'hidden':''}><p class="note">${$t('בוחרים קטגוריה ומוסיפים.')}</p>${CHAT?`<button class="big alt" id="talk">${$t('לספר ל־zanzullie ושהוא יציע')}</button>`:''}
@@ -816,7 +822,8 @@ app.addEventListener('click',e=>{if(e.target.closest('.wm')&&view=='home')return
  if(d.rm){if(b.dataset.sure||b.closest('.req,.m')){if(N)N.socialRemove(d.rm);to='';again();return toast($t('הוסר'))}b.dataset.sure=1;b.textContent=$t('בטוח? לחיצה נוספת מסירה');return}
  if(b.id=='ppick')return void pickPeople();
  if(d.cat)return turn('page',1,()=>toCat(d.cat,'lib'));
- if(d.tsend){const t=LIB.find(t=>t.id==d.tsend);return card(S.items.find(x=>x.id==t.id)||make(t,S.quiz||BASE))}
+ if(b.id=='back')return back();
+ if(d.tsend){const t=LIB.find(t=>t.id==d.tsend),x=S.items.find(x=>x.id==t.id)||make(t,S.quiz||BASE);return card(d.m?{...x,msgs:[$t(t.msgs[d.m])],note:''}:x)}
  if(d.own){editCat=view=='cat'?catKey:'';const x={id:'r'+Date.now(),cat:d.own,name:'',color:RED,on:true,times:['10:00'],days:[...EV],msgs:[]};S.items.push(x);save();homeY=-1;return turn('page',1,()=>{open(x);$('#name').focus()})}
  if(d.r){$('#msg').value=READY[d.r];return}
  if(d.c){filter=d.c;return home()}
