@@ -736,5 +736,8 @@ const WORDS={
 "נשלחו":["Sent","Envoyés","Enviados"],
 "פותח…":["Opening…","Ouverture…","Abriendo…"],
 "נפתח":["Opened","Ouvert","Abierto"],
-"להוסיף חבר":["Add friend","Ajouter un ami","Añadir amigo"]
+"להוסיף חבר":["Add friend","Ajouter un ami","Añadir amigo"],
+"לשלוח לחברים":["Send to friends","Envoyer aux amis","Enviar a amigos"],
+"למי?":["To whom?","À qui ?","¿A quién?"],
+"כאן שולחים תזכורות לאחרים. קודם מצרפים חבר, ואחרי שהוא מאשר אפשר לשלוח.":["This is where you send reminders to others. Add a friend first; once they accept, you can send.","C’est ici qu’on envoie des rappels aux autres. Ajoutez d’abord un ami ; dès qu’il accepte, vous pouvez envoyer.","Aquí se envían recordatorios a otros. Primero añade un amigo; cuando acepte, podrás enviar."]
 };
