@@ -401,10 +401,7 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 .pn i{font-style:normal}
 .free{display:flex;align-items:center;gap:10px;margin:6px 0 4px;padding-block:4px;padding-inline:16px 4px;border-radius:18px;background:var(--mist)}
 .free .inp{flex:1;min-width:0;border:0;background:none;resize:none;field-sizing:content;max-height:120px}
-.hd .gear{margin-inline-start:auto}
-#cats{margin-bottom:10px}
-.mh{margin:30px 0 0;font-size:15px}
-.hd .gear svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+[data-v=home] #app>.sheet{min-height:100vh;min-height:100svh}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -432,7 +429,7 @@ if(!S||!S.items)S={v:1,items:[],quiz:null};
 const ROOT=document.documentElement;if(S.lang&&LANGS[S.lang])setLang(S.lang);ROOT.lang=LANG;ROOT.dir=LANG=='he'?'rtl':'ltr';ROOT.toggleAttribute('data-night',!!S.night);LIVE.forEach(f=>f());
 S.items=S.items.filter(x=>!x.date||x.date>=ymd(plusDays(new Date,-1)));for(const x of S.items)x.color=RED;
 // zanzullie keeps the hours of the quiz, and her own dice.
-function wakeHer(){const q=S.quiz||BASE,old=JSON.stringify(S.zan);S.zan={on:true,much:+q.much||2,seed:Math.floor(Math.random()*1e5),...S.zan,wake:+q.wake,sleep:+q.sleep,lines:ZAN.map(l=>[l[0],l[1],$t(l[2]),...l.slice(3)])};return old!=JSON.stringify(S.zan)}
+function wakeHer(){const q=S.quiz||BASE,old=JSON.stringify(S.zan);S.zan={on:false,much:+q.much||2,seed:Math.floor(Math.random()*1e5),...S.zan,wake:+q.wake,sleep:+q.sleep,lines:ZAN.map(l=>[l[0],l[1],$t(l[2]),...l.slice(3)])};return old!=JSON.stringify(S.zan)}
 const save=keep=>{if(!keep)S.at=Date.now();const j=JSON.stringify(S);try{N?N.save(j):localStorage.dnf=j}catch(e){}};
 const picks=a=>QUIZ.filter(q=>q.multi).flatMap(q=>q.o.filter(o=>(a[q.k]||[]).includes(o[0])).flatMap(o=>o[2]));
 if(!S.slim){S.slim=1;if(S.zan)S.zan.on=false;if(S.quiz)save(true)}if(S.quiz&&wakeHer())save(true);
@@ -499,9 +496,9 @@ const soc=()=>{try{return JSON.parse(N?N.social():localStorage.soc||'{}')}catch(
 const nav=()=>'';
 const BURGER='<svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 1h24M0 8h24M0 15h24"/></svg>',CHEV='<svg viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 1 1 9l8 8"/></svg>',ARROW='<svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M26 7H1M7 1L1 7l6 6"/></svg>';
 // The header: the menu everywhere, the name at home, and elsewhere the page's title with the way back.
-const hd=(title,extra='')=>`<header class="hd">${title?`<h1>${title}</h1>${extra}`:'<div class="wm"><b>ZANZULLIE</b></div>'}${view=='home'?`<button class="gear" data-go="me" aria-label="${$t('הגדרות')}">${ic('<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>','')}</button>`:''}</header>`;
+const hd=(title,extra='')=>`<header class="hd">${title?`<h1>${title}</h1>${extra}`:'<div class="wm"><b>ZANZULLIE</b></div>'}<button class="mn" id="menub" aria-label="${$t('תפריט')}">${BURGER}${soc().unread?'<em></em>':''}</button></header>`;
 // The app's pages, as tabs under the header.
-const CHAT=false;let TABS;live(()=>TABS=[['home',$t('התראות')],...(CHAT?[['chat',$t('צ׳אט')]]:[]),['friends',$t('צ׳אט')]]);
+const CHAT=false;let TABS;live(()=>TABS=[['home',$t('התראות')],...(CHAT?[['chat',$t('צ׳אט')]]:[]),['friends',$t('צ׳אט')],['me',$t('הגדרות')]]);
 // a request waits on the friends page; a message that arrived waits where messages are
 const unreadAt=()=>'friends';
 const mineBar=()=>`<div class="ftabs two">${[['home',$t('ההתראות שלי')],['cal',$t('לוח שנה')]].map(([k,t])=>`<button data-mine="${k}" aria-pressed="${(view=='cal'?'cal':'home')==k}">${t}</button>`).join('')}</div>`;
@@ -579,10 +576,10 @@ function friends(){cur=null;view='friends';if(N&&N.inClaude)return wa();let d=so
 let talkCat='daily';
 const talkCats=()=>Object.keys(CATS).map(k=>[k,$t(CATS[k])]),talkNotes=()=>notesOf(talkCat);
 function talkPage(){const d=soc(),f=(d.friends||[]).find(x=>x.topic==to&&x.ok);if(!f){to='';return friends()}cur=null;view='talk';if(N)N.socialRead();
- const all=logOf(d).filter(l=>l.topic==to),plan=all.filter(l=>l.me&&l.at>Date.now()),log=all.filter(l=>!(l.me&&l.at>Date.now())).slice(-40); when='';const nx=$('#ncats')?$('#ncats').scrollLeft:0;
+ const all=logOf(d).filter(l=>l.topic==to),plan=all.filter(l=>l.me&&l.at>Date.now()),log=all.filter(l=>!(l.me&&l.at>Date.now())).slice(-40); const nx=$('#ncats')?$('#ncats').scrollLeft:0;
  draw('talk',`${hd(esc(f.name))}${tabs()}<div class="sheet"><section id="talkl">${log.map(l=>`<div class="log ${l.me?'mine':''}"><small>${ago(l.at)}</small><p>${esc(l.text)}</p></div>`).join('')||`<p class="none">${$t('עוד לא כתבתם')}</p>`}</section>
  ${planned(plan.map(l=>({who:f.name,at:l.at,text:l.text,id:l.n,topic:l.topic})))}
- <section id="write"><div class="tabs" id="ncats">${talkCats().map(([k,t])=>`<button data-nc="${k}" aria-pressed="${k==talkCat}">${t}</button>`).join('')}</div>
+ <section id="write">${whenBox()}<div class="tabs" id="ncats">${talkCats().map(([k,t])=>`<button data-nc="${k}" aria-pressed="${k==talkCat}">${t}</button>`).join('')}</div>
  <div id="notes">${talkNotes().map((t,i)=>`<button class="pn" data-nt="${i}"><span>${esc(t)}</span><i class="go">${LEFT}</i></button>`).join('')}</div></section>
  <div class="stack"><button class="big alt del" data-rm="${to}">${$t('להסיר את {0}',esc(f.name))}</button></div></div>`,to);
  $('#ncats').scrollLeft=nx}
@@ -606,7 +603,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='9.1',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='9.2',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -655,7 +652,7 @@ function home(){cur=null;view='home';const ok=!N||N.allowed();
  draw('home',`${hd()}${tabs()}<div class="hero"></div>
  <section class="ps" aria-label="${$t('קטגוריות')}"><div class="ps-h"><h2>${$t('קטגוריות')}</h2><button data-go="lib">${$t('כל הקטגוריות')}</button></div><div class="ps-rail">${psCats().map(k=>`<button class="ps-c" aria-label="${$t(CATS[k])}"><i><span class="ps-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg></span><b>${$t(CATS[k])}</b><small>${LIB.filter(x=>x.cat==k).slice(0,3).map(x=>$t(x.name)).join(', ')}</small><span class="ps-go">${LEFT}</span></i></button>`).join('')}</div></section>
  <div class="sheet">${ok?'':`<div class="warn">${$t('בלי אישור להתראות שום דבר לא יקפוץ.')}<br><button id="perm">${$t('לאשר התראות')}</button></div>`}
- ${list.length?`<h2 class="mh">${$t('התזכורות שלי')}</h2>${list.map(post1).join('')}`:''}</div>`);if(guest)setTimeout(meet,900)}
+ ${mineBar()}${searchBox()}<div class="browse" ${find.trim()?'hidden':''}><div class="lh"><button class="nw" id="lib" style="margin-inline-start:auto">${$t('התראה חדשה')}</button></div>${list.map(post1).join('')||`<p class="none">${$t('עוד אין פה התראות.')}</p><button class="big" data-go="lib">${$t('לבחור מהקטגוריות')}</button>`}</div></div>`);if(guest)setTimeout(meet,900)}
 let picked=[];const invited=new Set,pkey=p=>String(p.tel).replace(/\D/g,'')||String(p.name).toLowerCase(),canPick=()=>!!(navigator.contacts&&navigator.contacts.select);
 const smsURL=tel=>`sms:${String(tel||'').replace(/[^\d+]/g,'')}?body=${encodeURIComponent($t('בוא/י נשלח התראות אחד לשני ב־zanzullie. פותחים את הקישור ומאשרים:\n')+link())}`;
 async function pickPeople(){let got;try{got=await navigator.contacts.select(['name','tel'],{multiple:true})}catch(e){return toast($t('בלי גישה לאנשי הקשר אי אפשר להציג אותם.'))}
@@ -768,7 +765,7 @@ function lib(){cur=null;view='lib';
  draw('lib',`${hd($t('קטגוריות'),`<button class="x" id="lreset">${$t('איפוס')}</button>`)}${tabs()}<div class="sheet">${searchBox()}<div class="browse" ${find.trim()?'hidden':''}><p class="note">${$t('בוחרים קטגוריה ומוסיפים.')}</p>${CHAT?`<button class="big alt" id="talk">${$t('לספר ל־zanzullie ושהוא יציע')}</button>`:''}
  <div style="margin-top:18px">${Object.keys(CATS).map(c=>{return`<button class="cr" data-cat="${c}"><span>${$t(CATS[c])}</span><small>${notesOf(c).length}</small>${LEFT}</button>`}).join('')}</div></div></div>`)}
 // Joining: hello, a name, a birthday, the habits quiz, permission, done. Nothing leaves the device.
-let js=0,joining=false;let MON;live(()=>MON=[$t('ינואר'),$t('פברואר'),$t('מרץ'),$t('אפריל'),$t('מאי'),$t('יוני'),$t('יולי'),$t('אוגוסט'),$t('ספטמבר'),$t('אוקטובר'),$t('נובמבר'),$t('דצמבר')]);const STEPS=()=>2;
+let js=0,joining=false;let MON;live(()=>MON=[$t('ינואר'),$t('פברואר'),$t('מרץ'),$t('אפריל'),$t('מאי'),$t('יוני'),$t('יולי'),$t('אוגוסט'),$t('ספטמבר'),$t('אוקטובר'),$t('נובמבר'),$t('דצמבר')]);const STEPS=()=>3+QUIZ.length;
 const langs=c=>`<div class="zf langs ${c||''}" role="group" aria-label="${$t('שפה')}">${Object.entries(LANGS).map(([k,n])=>`<button data-lang="${k}" lang="${k}" aria-pressed="${LANG==k}">${n}</button>`).join('')}</div>`;
 // Another language: what came from the library is retold in it, what a person wrote stays as written.
 function speak(l){if(l==LANG||!LANGS[l])return;const from=LANG;S.lang=l;setLang(l);ROOT.lang=l;ROOT.dir=l=='he'?'rtl':'ltr';LIVE.forEach(f=>f());
@@ -790,7 +787,7 @@ function join(k){js=k;joining=true;cur=null;view='join';const u=S.user||{},nm=es
  :`<div class="qz join"><span class="orb" style="margin:0 auto"><i></i></span><h1 style="margin-top:26px">${$t('זהו, {0}. הכול מוכן.',nm)}</h1><p class="hi">${$t('הרשימה שלך ריקה. בוחרים מהקטגוריות מה להוסיף.')}</p><button class="big" id="jgo">${$t('להיכנס')}</button></div>`,k);
  if(k==1&&matchMedia('(pointer:fine)').matches)$('#jname').focus()}
 function jnext(){if(js==0)return join(1);
- if(js==1){const v=$('#jname').value.trim();if(!v){toast($t('צריך שם, אפילו כינוי'));return $('#jname').focus()}S.user={...(S.user||{since:ymd(new Date)}),name:v};S.quiz=S.quiz||{wake:'465',sleep:'1380',much:'2'};S.zan=S.zan||{on:false};save();$('#toast').hidden=true;return join(3)}
+ if(js==1){const v=$('#jname').value.trim();if(!v){toast($t('צריך שם, אפילו כינוי'));return $('#jname').focus()}S.user={...(S.user||{since:ymd(new Date)}),name:v};save();$('#toast').hidden=true;return join(2)}
  if(js==2){const d=$('#bd').value,m=$('#bm').value,b=readBday();if((d||m)&&!b)return toast($t('חסר יום או חודש'));S.user.bday=b;save();return afterBday()}
  if(js==3){N.askPermission();return}
  joining=false;home();scrollTo(0,0)}
@@ -800,6 +797,8 @@ function me(){cur=null;view='me';const u=S.user||{};
  draw('me',`${hd($t('הגדרות'))}${tabs()}<div class="sheet"><div class="srow"><span id="nl">${$t('מצב לילה')}</span><button class="sw" id="night" role="switch" aria-checked="${!!S.night}" aria-labelledby="nl"><i></i></button></div>
  <div class="duo"><div class="srow"><span>${$t('שפה')}</span></div>${langs()}</div>
  ${acc('p-who',$t('הפרטים שלי'),esc(u.name||''),`<label class="f" style="margin-top:0"><small>${$t('שם')}</small><input id="uname" maxlength="30" value="${esc(u.name||'')}"></label><p class="note" style="margin-top:22px">${$t('יום הולדת')}</p>${bdayPick(u.bday)}<p class="note">${$t('הפרטים נשמרים {0}.',N&&N.inClaude?$t('בחשבון שלך'):$t('רק במכשיר הזה. במכשיר אחר צריך להירשם מחדש'))}</p>`)}
+ ${acc('p-zan',$t('zanzullie קופץ לבד'),S.zan&&S.zan.on?['',$t('קצת'),$t('מדי פעם'),$t('הרבה')][S.zan.much]:$t('לא'),`<div class="zf">${[['0',$t('לא')],['1',$t('קצת')],['2',$t('מדי פעם')],['3',$t('הרבה')]].map(([k,t])=>`<button data-zm="${k}" aria-pressed="${k==(S.zan&&S.zan.on?S.zan.much:0)}">${t}</button>`).join('')}</div>`)}
+ ${acc('p-quiz',$t('שאלון ההרגלים'),$t('{0} פעילות',S.items.filter(x=>x.on&&x.id!='bday').length),`<p class="note" style="margin:0 0 14px">${$t('לפי התשובות נקבעות השעות. תזכורות מוסיפים רק בעצמך.')}</p><button class="big" id="quiz">${$t('למלא שוב את השאלון')}</button>`)}
  ${N&&N.web?acc('p-cal',$t('שיקפוץ גם כשהאתר סגור'),'',`<p class="note" style="margin:0 0 14px">${$t('הדפדפן מתריע רק כשהאתר פתוח. קובץ יומן מעביר את ההתראות הפעילות ליומן של הטלפון או המחשב, לחודשיים קדימה.')}</p><button class="big" id="cal">${$t('להוסיף ליומן')}</button>`):''}
  ${acc('p-app',$t('האפליקציה'),VER,`<p class="note" style="margin:0">${N&&N.web?$t('האתר מתעדכן לבד בכל פתיחה.'):$t('האפליקציה מתעדכנת לבד, בלי להתקין שוב.')}</p>${getApp()}`)}
  ${acc('p-wipe',$t('מחיקת הפרופיל'),'',`<p class="note" style="margin:0 0 10px">${$t('מוחק מהמכשיר את הפרטים, ההתראות והחברים. אי אפשר לשחזר.')}</p><button class="big del" id="wipe">${$t('למחוק את הפרופיל וההתראות')}</button>`)}
@@ -908,7 +907,7 @@ app.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(t.id=='bd'||t.
 app.addEventListener('focusout',e=>{if(e.target.dataset.ni&&view=='home')setTimeout(()=>{if(view=='home'&&!document.activeElement.dataset.ni){const y=scrollY;home();scrollTo(0,y)}},150)});
 app.addEventListener('toggle',e=>{const k=e.target.dataset.acc;if(!k)return;if(e.target.open){opened.add(k);e.target.querySelectorAll('.m textarea').forEach(grow)}else opened.delete(k)},true);
 app.addEventListener('keydown',e=>{if(e.target.id=='cq'&&e.key=='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();send()}});
-window.onBack=()=>{if(pend)return true;if($('#scan:not([data-out])')){closeScan();return true}if($(CARD)){closeCard();return true}const mm=$('#menu:not([data-out])');if(mm){shut(mm);return true}if(view=='home'||(view=='join'&&(!js||js>3)))return false;if(view=='join'){turn('page',-1,()=>join(js==3?1:js-1));return true}if(view=='quiz'&&!qi&&joining){turn('page',-1,()=>join(2));return true}if(view=='quiz'&&qi){turn('page',-1,()=>{qi--;quiz();scrollTo(0,0)});return true}back();return true};
+window.onBack=()=>{if(pend)return true;if($('#scan:not([data-out])')){closeScan();return true}if($(CARD)){closeCard();return true}const mm=$('#menu:not([data-out])');if(mm){shut(mm);return true}if(view=='home'||(view=='join'&&(!js||js>3)))return false;if(view=='join'){turn('page',-1,()=>join(js==3?2:js-1));return true}if(view=='quiz'&&!qi&&joining){turn('page',-1,()=>join(2));return true}if(view=='quiz'&&qi){turn('page',-1,()=>{qi--;quiz();scrollTo(0,0)});return true}back();return true};
 window.say=t=>toast(t);window.adopt=()=>{try{const n=JSON.parse(N.load());if(n&&n.items){S=n;if(S.quiz)wakeHer();if(view=='friends'&&N.inClaude)wa();else if(view=='talk')talkPage();else if(joining&&S.user&&S.quiz){joining=false;home()}else if(!joining&&view!='cat'&&view!='contacts'&&view!='talk'&&view!='code'&&view!='friends'&&view!='lib'&&view!='chat')home();else window.refresh()}}catch(e){}};
 // The Android app fetches newer screens by itself and says so here.
 // A new version takes its place by itself, the moment nobody is in the middle of something: on the first screen, with nothing written, open or just touched. It comes back to the same spot, without the opening.
