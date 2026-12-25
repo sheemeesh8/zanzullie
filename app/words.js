@@ -720,5 +720,15 @@ const WORDS={
 "שנת לימודים טובה! התיק כבר ארוז, נכון?":["Have a good school year! The bag is packed, right?","Bonne rentrée ! Le sac est prêt, hein ?","¡Buen curso! La mochila ya está lista, ¿verdad?"],
 "מבצעים בכל מקום. לקנות רק מה שצריך.":["Sales everywhere. Buy only what you need.","Des promos partout. N’achète que le nécessaire.","Ofertas por todas partes. Compra solo lo que necesitas."],
 "הזיזו את השעון שעה קדימה. ישנו פחות, לא באשמתך.":["The clocks went forward an hour. Less sleep, not your fault.","On a avancé d’une heure. Moins de sommeil, ce n’est pas ta faute.","El reloj se adelantó una hora. Menos sueño, no es culpa tuya."],
-"הזיזו את השעון שעה אחורה. שעת שינה במתנה.":["The clocks went back an hour. A free hour of sleep.","On a reculé d’une heure. Une heure de sommeil offerte.","El reloj se atrasó una hora. Una hora de sueño gratis."]
+"הזיזו את השעון שעה אחורה. שעת שינה במתנה.":["The clocks went back an hour. A free hour of sleep.","On a reculé d’une heure. Une heure de sommeil offerte.","El reloj se atrasó una hora. Una hora de sueño gratis."],
+"אנשים":["People","Personnes","Personas"],
+"להזמין":["Invite","Inviter","Invitar"],
+"עוד אין פה אנשים.":["No people here yet.","Personne ici pour l’instant.","Aún no hay nadie aquí."],
+"לבחור מאנשי הקשר":["Choose from contacts","Choisir dans les contacts","Elegir de los contactos"],
+"טלפון (לא חובה)":["Phone (optional)","Téléphone (facultatif)","Teléfono (opcional)"],
+"להוסיף לרשימה":["Add to the list","Ajouter à la liste","Añadir a la lista"],
+"הרשימה נשמרת רק במכשיר הזה.":["The list is kept on this device only.","La liste reste uniquement sur cet appareil.","La lista se guarda solo en este dispositivo."],
+"נוספו {0}":["Added {0}","Ajoutés : {0}","Añadidos: {0}"],
+"כבר ברשימה":["Already on the list","Déjà dans la liste","Ya está en la lista"],
+"להסיר?":["Remove?","Retirer ?","¿Quitar?"]
 };
