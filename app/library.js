@@ -72,425 +72,425 @@ const zanSuits=(t,l)=>{const h=t.getHours(),n=h<5?h+24:h,day=new Date(t-(h<5?864
 let zanLast=[];
 const zanLine=t=>{const fit=ZAN.filter(l=>zanSuits(t,l)).map(l=>$t(l[2])),f=fit.filter(s=>!zanLast.includes(s)),p=f.length?f:fit.length?fit:ZAN.slice(4,7).map(l=>$t(l[2])),s=p[Math.floor(Math.random()*p.length)];zanLast=[...zanLast,s].slice(-10);return s};
 // Ready notifications by category, one a line: Hebrew|English.
-const NOTES={romance:`להגיד ״אני אוהב אותך״ בלי סיבה|Say “I love you” for no reason
-לשלוח הודעת בוקר טוב מתוקה|Send a sweet good morning
-לשאול איך היה היום, ולהקשיב|Ask about their day and listen
-להביא פרחים בלי אירוע|Bring flowers, no occasion
+const NOTES={romance:`תגיד ״אני אוהב אותך״ בלי סיבה|Say “I love you” for no reason
+תשלח הודעת בוקר טוב מתוקה|Send a sweet good morning
+תשאל איך היה היום, ותקשיב|Ask about their day and listen
+תביא פרחים בלי אירוע|Bring flowers, no occasion
 חיבוק ארוך כשנכנסים הביתה|A long hug at the door
-להכין להם קפה במיטה|Coffee in bed for them
-להשאיר פתק אהבה על המראה|Leave a love note on the mirror
-לקבוע דייט לשבוע הזה|Set a date this week
-להחזיק ידיים בהליכה|Hold hands on the walk
-להגיד תודה על משהו קטן|Say thanks for a small thing
-לספר להם מה אתם אוהבים בהם|Tell them what you love in them
-להניח את הטלפון ולהסתכל בעיניים|Phone down, eyes up
-לשלוח שיר שמזכיר אותם|Send a song that reminds you of them
-להיזכר בדייט הראשון|Remember the first date
-לחדש תמונה משותפת|Take a new photo together
-להזמין את האוכל שהם אוהבים|Order their favorite food
-לקנות את החטיף שלהם|Get their favorite snack
-לפנק בעיסוי כתפיים|A shoulder rub
-להפתיע בארוחת ערב|Surprise them with dinner
-לשטוף כלים במקומם|Do their dishes
-למלא דלק ברכב שלהם|Fill up their car
-לשאול מה יקל עליהם היום|Ask what would ease their day
-להתקשר רק כדי לשמוע קול|Call just to hear them
-לשלוח ״חושב עליך״|Send “thinking of you”
-להחמיא על איך שהם נראים|Compliment how they look
-להחמיא על משהו שעשו|Praise something they did
-להתנצל ראשונים|Apologize first
-לסלוח על השטות הקטנה|Let the small thing go
-לדבר על זה בנחת, לא בהודעה|Talk calmly, not by text
-לא ללכת לישון בכעס|Don’t sleep angry
-לתכנן סופ״ש זוגי|Plan a weekend for two
-לראות שקיעה ביחד|Watch a sunset together
-לצאת להליכת ערב|An evening walk for two
-לבשל ביחד משהו חדש|Cook something new together
-לבחור סרט, והם מחליטים|Movie night, they choose
-לשחק משחק לשניים|Play a game for two
-לרקוד במטבח|Dance in the kitchen
-לשאול שאלה שלא שאלתם אף פעם|Ask a question you never asked
-לדבר על חלומות|Talk about dreams
-לתכנן את החופשה הבאה|Plan the next trip
-להזכיר את יום השנה|Remember the anniversary
-להתחיל לחשוב על מתנה|Start thinking about a gift
-לרשום רעיון למתנה כשאומרים|Note gift ideas when you hear them
-להגיע בזמן לדייט|Be on time for the date
-להתלבש יפה גם בבית|Dress up, even at home
-לשים את הבושם שהם אוהבים|Wear the scent they like
+תכין להם קפה במיטה|Coffee in bed for them
+תשאיר פתק אהבה על המראה|Leave a love note on the mirror
+תקבע דייט לשבוע הזה|Set a date this week
+תחזיק ידיים בהליכה|Hold hands on the walk
+תגיד תודה על משהו קטן|Say thanks for a small thing
+תספר להם מה אתם אוהבים בהם|Tell them what you love in them
+תניח את הטלפון ותסתכל בעיניים|Phone down, eyes up
+תשלח שיר שמזכיר אותם|Send a song that reminds you of them
+תיזכר בדייט הראשון|Remember the first date
+תחדש תמונה משותפת|Take a new photo together
+תזמין את האוכל שהם אוהבים|Order their favorite food
+תקנה את החטיף שלהם|Get their favorite snack
+תפנק בעיסוי כתפיים|A shoulder rub
+תפתיע בארוחת ערב|Surprise them with dinner
+תשטוף כלים במקומם|Do their dishes
+תמלא דלק ברכב שלהם|Fill up their car
+תשאל מה יקל עליהם היום|Ask what would ease their day
+תתקשר רק כדי לשמוע קול|Call just to hear them
+תשלח ״חושב עליך״|Send “thinking of you”
+תחמיא על איך שהם נראים|Compliment how they look
+תחמיא על משהו שעשו|Praise something they did
+תתנצל ראשונים|Apologize first
+תסלח על השטות הקטנה|Let the small thing go
+תדבר על זה בנחת, לא בהודעה|Talk calmly, not by text
+אל תלך לישון בכעס|Don’t sleep angry
+תתכנן סופ״ש זוגי|Plan a weekend for two
+תראה שקיעה ביחד|Watch a sunset together
+תצא להליכת ערב|An evening walk for two
+תבשל ביחד משהו חדש|Cook something new together
+תבחר סרט, והם מחליטים|Movie night, they choose
+תשחק משחק לשניים|Play a game for two
+תרקוד במטבח|Dance in the kitchen
+תשאל שאלה שלא שאלתם אף פעם|Ask a question you never asked
+תדבר על חלומות|Talk about dreams
+תתכנן את החופשה הבאה|Plan the next trip
+תזכיר את יום השנה|Remember the anniversary
+תתחיל לחשוב על מתנה|Start thinking about a gift
+תרשום רעיון למתנה כשאומרים|Note gift ideas when you hear them
+תגיע בזמן לדייט|Be on time for the date
+תתלבש יפה גם בבית|Dress up, even at home
+תשים את הבושם שהם אוהבים|Wear the scent they like
 נשיקה לפני שיוצאים|A kiss before leaving
 נשיקת לילה טוב|A goodnight kiss
-לשאול אם אכלו|Ask if they’ve eaten
-לאחל בהצלחה לפני יום גדול|Wish luck before a big day
-לשאול איך הלך|Ask how it went
-לחגוג הצלחה קטנה שלהם|Celebrate their small win
-להגיד ״אני גאה בך״|Say “I’m proud of you”
-להגיד ״אני איתך״|Say “I’m with you”
-לתת להם זמן לעצמם|Give them time alone
-לקחת את הילדים, שינוחו|Take the kids, let them rest
-להשקות את הצמח שלהם|Water their plant
-להטעין להם את הטלפון|Charge their phone for them
-להכין להם סנדוויץ׳|Make them a sandwich
-לשלוח תמונה ישנה ומצחיקה|Send an old funny photo
-לכתוב מכתב קצר ביד|Write a short letter by hand
-להחביא שוקולד בתיק|Hide chocolate in their bag
-להדליק נרות לארוחה|Candles at dinner
-להכין פלייליסט משותף|Make a shared playlist
-לקרוא ביחד לפני השינה|Read together at bedtime
-לדבר עשר דקות בלי מסכים|Ten minutes, no screens
-לשאול מה חסר להם לאחרונה|Ask what they’ve been missing
-להזמין את ההורים שלהם|Invite their parents
-להיות נחמדים לחברים שלהם|Be nice to their friends
-לזכור את מה שהם שונאים|Remember what they hate
-לשים להם שמיכה כשנרדמו|Cover them when they doze off
-לתת להם את החתיכה האחרונה|Give them the last bite
-לחמם את הצד שלהם במיטה|Warm their side of the bed
-לפתוח להם את הדלת|Hold the door for them
-לשלוח מם שרק הם יבינו|Send a meme only they get
-להגיד ״התגעגעתי״|Say “I missed you”
-להמציא כינוי חדש|Invent a new pet name
-להתחיל מסורת קטנה שלכם|Start a little tradition
+תשאל אם אכלו|Ask if they’ve eaten
+תאחל בהצלחה לפני יום גדול|Wish luck before a big day
+תשאל איך הלך|Ask how it went
+תחגוג הצלחה קטנה שלהם|Celebrate their small win
+תגיד ״אני גאה בך״|Say “I’m proud of you”
+תגיד ״אני איתך״|Say “I’m with you”
+תיתן להם זמן לעצמם|Give them time alone
+תיקח את הילדים, שינוחו|Take the kids, let them rest
+תשקה את הצמח שלהם|Water their plant
+תטעין להם את הטלפון|Charge their phone for them
+תכין להם סנדוויץ׳|Make them a sandwich
+תשלח תמונה ישנה ומצחיקה|Send an old funny photo
+תכתוב מכתב קצר ביד|Write a short letter by hand
+תחביא שוקולד בתיק|Hide chocolate in their bag
+תדליק נרות לארוחה|Candles at dinner
+תכין פלייליסט משותף|Make a shared playlist
+תקרא ביחד לפני השינה|Read together at bedtime
+תדבר עשר דקות בלי מסכים|Ten minutes, no screens
+תשאל מה חסר להם לאחרונה|Ask what they’ve been missing
+תזמין את ההורים שלהם|Invite their parents
+תהיה נחמדים לחברים שלהם|Be nice to their friends
+תזכור את מה שהם שונאים|Remember what they hate
+תשים להם שמיכה כשנרדמו|Cover them when they doze off
+תיתן להם את החתיכה האחרונה|Give them the last bite
+תחמם את הצד שלהם במיטה|Warm their side of the bed
+תפתח להם את הדלת|Hold the door for them
+תשלח מם שרק הם יבינו|Send a meme only they get
+תגיד ״התגעגעתי״|Say “I missed you”
+תמציא כינוי חדש|Invent a new pet name
+תתחיל מסורת קטנה שלכם|Start a little tradition
 ארוחת בוקר ארוכה בשבת|A long weekend breakfast
 פיקניק בסלון|A living room picnic
-לבקר במקום שבו נפגשתם|Visit where you met
-לצחוק ביחד על משהו|Laugh about something together
-להגיד מה עשה לכם טוב היום|Share the best part of your day
-לבקש עזרה במקום לכעוס|Ask for help instead of fuming
-לשמוע עד הסוף בלי לתקן|Hear it out without fixing
-לבדוק מה שלום הלב שלך|Check on your own heart
-לפנק גם את עצמך|Treat yourself too
-לאזור אומץ ולשלוח הודעה|Be brave, text them
-להציע קפה למישהו שמוצא חן|Invite your crush for coffee
-לחייך אליהם|Smile at them
-לענות בלי משחקים|Reply, no games
-להגיד מה מרגישים|Say how you feel
-לבדוק שזה טוב גם לך|Make sure it’s good for you too
-לתת צ׳אנס לדייט שני|Give date two a chance
-לאהוב בקטן, כל יום|Love in small ways, daily
-להחזיק מעמד, אתם צוות|You’re a team, hang in there
-לנשום לפני שעונים|Breathe before answering
+תבקר במקום שבו נפגשתם|Visit where you met
+תצחק ביחד על משהו|Laugh about something together
+תגיד מה עשה לכם טוב היום|Share the best part of your day
+תבקש עזרה במקום לכעוס|Ask for help instead of fuming
+תשמע עד הסוף בלי לתקן|Hear it out without fixing
+תבדוק מה שלום הלב שלך|Check on your own heart
+תפנק גם את עצמך|Treat yourself too
+תאזור אומץ ותשלח הודעה|Be brave, text them
+תציע קפה למישהו שמוצא חן|Invite your crush for coffee
+תחייך אליהם|Smile at them
+תענה בלי משחקים|Reply, no games
+תגיד מה מרגישים|Say how you feel
+תבדוק שזה טוב גם לך|Make sure it’s good for you too
+תיתן צ׳אנס לדייט שני|Give date two a chance
+תאהב בקטן, כל יום|Love in small ways, daily
+תחזיק מעמד, אתם צוות|You’re a team, hang in there
+תנשום לפני שעונים|Breathe before answering
 חיבוק. עכשיו|Hug. Now
-לשלוח לב. רק לב|Send a heart, just a heart
-להגיד להם שהם הבית שלך|Tell them they’re home`,
-money:`להציץ בחשבון הבנק|Peek at your bank account
-לשלם את חשבון החשמל|Pay the electricity bill
-לשלם את חשבון המים|Pay the water bill
-לשלם ארנונה|Pay property tax
-להעביר שכר דירה|Send the rent
-לשלם לוועד הבית|Pay the building fee
-לבדוק את חיובי האשראי|Check card charges
-לבטל מנוי שלא משתמשים בו|Cancel an unused subscription
-להפריש משהו לחיסכון|Put something into savings
-לא לקנות הלילה, לחשוב עד מחר|Sleep on that purchase
-לרשום את ההוצאות של היום|Log today’s spending
-לקבוע תקציב לשבוע|Set a weekly budget
-לקבוע תקציב לחודש|Set a monthly budget
-לבדוק אם יש מינוס|Check for overdraft
-להחזיר כסף לחבר|Pay a friend back
-לבקש בחזרה את ההלוואה, בעדינות|Ask for the loan back, gently
-להעביר את החלק שלך בארוחה|Send your share of dinner
-לשמור את הקבלה|Keep the receipt
-להחזיר מוצר לפני שנגמר הזמן|Return it before the deadline
-לממש שובר לפני שפג|Use the voucher before it expires
-לבדוק תוקף כרטיס אשראי|Check card expiry
-להחליף סיסמה לבנק|Change your bank password
-לא ללחוץ על קישורים מה״בנק״|Don’t click “bank” links
-להשוות מחירים לפני שקונים|Compare prices first
-להביא אוכל מהבית|Bring lunch from home
-להכין קפה בבית היום|Home coffee today
-להתמקח, מותר|Haggle, it’s allowed
-לבדוק כפל ביטוחים|Check for duplicate insurance
-לחדש ביטוח רכב|Renew car insurance
-לבדוק ביטוח דירה|Check home insurance
-לשלם את הדוח לפני הריבית|Pay the fine before interest
-לבדוק תלוש משכורת|Read your payslip
-לשמור מסמכים למס|File tax papers
-לבדוק החזר מס|Check for a tax refund
-לבדוק את הפנסיה|Look at your pension
-לבדוק דמי ניהול|Check management fees
-לשאול על העלאה בשכר|Ask about a raise
-לשלוח חשבונית ללקוח|Invoice the client
-לגבות תשלום שמתעכב|Chase the late payment
-לשלם למעשר או לתרומה|Make a donation
-לקנות מתנה בלי להגזים|A gift, within budget
-להכניס מטבעות לקופה|Coins into the jar
+תשלח לב. רק לב|Send a heart, just a heart
+תגיד להם שהם הבית שלך|Tell them they’re home`,
+money:`תציץ בחשבון הבנק|Peek at your bank account
+תשלם את חשבון החשמל|Pay the electricity bill
+תשלם את חשבון המים|Pay the water bill
+תשלם ארנונה|Pay property tax
+תעביר שכר דירה|Send the rent
+תשלם לוועד הבית|Pay the building fee
+תבדוק את חיובי האשראי|Check card charges
+תבטל מנוי שלא משתמשים בו|Cancel an unused subscription
+תפריש משהו לחיסכון|Put something into savings
+אל תקנה הלילה, תחשוב עד מחר|Sleep on that purchase
+תרשום את ההוצאות של היום|Log today’s spending
+תקבע תקציב לשבוע|Set a weekly budget
+תקבע תקציב לחודש|Set a monthly budget
+תבדוק אם יש מינוס|Check for overdraft
+תחזיר כסף לחבר|Pay a friend back
+תבקש בחזרה את ההלוואה, בעדינות|Ask for the loan back, gently
+תעביר את החלק שלך בארוחה|Send your share of dinner
+תשמור את הקבלה|Keep the receipt
+תחזיר מוצר לפני שנגמר הזמן|Return it before the deadline
+תממש שובר לפני שפג|Use the voucher before it expires
+תבדוק תוקף כרטיס אשראי|Check card expiry
+תחליף סיסמה לבנק|Change your bank password
+אל תלחץ על קישורים מה״בנק״|Don’t click “bank” links
+תשווה מחירים לפני שקונים|Compare prices first
+תביא אוכל מהבית|Bring lunch from home
+תכין קפה בבית היום|Home coffee today
+תתמקח, מותר|Haggle, it’s allowed
+תבדוק כפל ביטוחים|Check for duplicate insurance
+תחדש ביטוח רכב|Renew car insurance
+תבדוק ביטוח דירה|Check home insurance
+תשלם את הדוח לפני הריבית|Pay the fine before interest
+תבדוק תלוש משכורת|Read your payslip
+תשמור מסמכים למס|File tax papers
+תבדוק החזר מס|Check for a tax refund
+תבדוק את הפנסיה|Look at your pension
+תבדוק דמי ניהול|Check management fees
+תשאל על העלאה בשכר|Ask about a raise
+תשלח חשבונית ללקוח|Invoice the client
+תגבה תשלום שמתעכב|Chase the late payment
+תשלם למעשר או לתרומה|Make a donation
+תקנה מתנה בלי להגזים|A gift, within budget
+תכניס מטבעות לקופה|Coins into the jar
 יום בלי הוצאות|A no-spend day
-להשוות חבילת סלולר|Compare phone plans
-להשוות ספק אינטרנט|Compare internet providers
-למכור משהו שלא בשימוש|Sell something unused
-לבדוק כמה יצא על משלוחים|Check delivery spending
-לבשל במקום להזמין|Cook instead of ordering
-לבדוק הוראות קבע|Review standing orders
-לעדכן את טבלת ההוצאות|Update the spreadsheet
-לדבר על כסף בבית, בנחת|A calm money talk at home
-ללמד את הילדים לחסוך|Teach the kids to save
-לתת דמי כיס|Give pocket money
-להוציא מזומן|Get some cash
-לבדוק מתי נכנסת המשכורת|Check payday
-לשמור כרית לחירום|Build an emergency fund
-לבדוק ריבית על ההלוואה|Check your loan rate
-לפרוע תשלום לפני הקנס|Pay before the penalty
-לסגור חוב קטן|Clear a small debt
-לא לקנות כי זה במבצע|A sale isn’t a reason
-לבדוק מה כבר יש בבית|Check what you already own
-להכין רשימה לפני קנייה|List before you shop
-לאכול לפני הסופר|Eat before the supermarket
-להביא שקיות|Bring bags
-להשתמש בנקודות המועדון|Use your loyalty points
-לבדוק הנחות לסטודנטים|Ask for a student discount
-להגיש קבלות להחזר|Claim your expenses
-לתבוע החזר מקופת חולים|Claim the medical refund
-לבדוק חיוב כפול|Look for double charges
-לעדכן אמצעי תשלום|Update the payment method
-להזמין כרטיסים מראש|Book tickets early
-לחסוך לחופשה|Save for the trip
-לקרוא את האותיות הקטנות|Read the fine print
-לא לחתום בלחץ|Don’t sign under pressure
-להתייעץ לפני השקעה|Get advice before investing
-לא להשקיע לפי טיפ מהקבוצה|No group chat stock tips
-לבדוק את מצב החיסכון|Check your savings
-לקבוע יעד חיסכון|Set a savings goal
-לפרגן לעצמך על חיסכון|Cheer your saving
-לכבות אורות, זה כסף|Lights off, it’s money
-לכבות את הדוד|Switch off the boiler
-לכוון מזגן ל־25|AC at a sensible temperature
-לתקן ברז מטפטף|Fix the dripping tap
-לשתות מים מהברז|Drink tap water
-לשאול חבר לפני שקונים כלי|Borrow before you buy
-לבדוק יד שנייה|Try second hand
-לתקן במקום להחליף|Repair, don’t replace
-לבדוק אחריות לפני תיקון|Check the warranty first
-לשמור תעודות אחריות|File warranty cards
-לשלם חניה באפליקציה|Pay for parking
-לעצור את החניה באפליקציה|Stop the parking meter
-לטעון רב־קו|Top up the travel card
-לבדוק יתרה בכרטיס מתנה|Check the gift card balance
-להגדיר התראה על חיוב גדול|Alert on large charges
-לסדר את הארנק|Tidy your wallet
-לוודא שהצ׳ק לא חוזר|Make sure the check clears
-להפקיד את הצ׳ק|Deposit the check
-לשאול: צריך או רוצה?|Ask: need or want?
+תשווה חבילת סלולר|Compare phone plans
+תשווה ספק אינטרנט|Compare internet providers
+תמכור משהו שלא בשימוש|Sell something unused
+תבדוק כמה יצא על משלוחים|Check delivery spending
+תבשל במקום להזמין|Cook instead of ordering
+תבדוק הוראות קבע|Review standing orders
+תעדכן את טבלת ההוצאות|Update the spreadsheet
+תדבר על כסף בבית, בנחת|A calm money talk at home
+תלמד את הילדים לחסוך|Teach the kids to save
+תיתן דמי כיס|Give pocket money
+תוציא מזומן|Get some cash
+תבדוק מתי נכנסת המשכורת|Check payday
+תשמור כרית לחירום|Build an emergency fund
+תבדוק ריבית על ההלוואה|Check your loan rate
+תפרע תשלום לפני הקנס|Pay before the penalty
+תסגור חוב קטן|Clear a small debt
+אל תקנה כי זה במבצע|A sale isn’t a reason
+תבדוק מה כבר יש בבית|Check what you already own
+תכין רשימה לפני קנייה|List before you shop
+תאכל לפני הסופר|Eat before the supermarket
+תביא שקיות|Bring bags
+תשתמש בנקודות המועדון|Use your loyalty points
+תבדוק הנחות לסטודנטים|Ask for a student discount
+תגיש קבלות להחזר|Claim your expenses
+תתבע החזר מקופת חולים|Claim the medical refund
+תבדוק חיוב כפול|Look for double charges
+תעדכן אמצעי תשלום|Update the payment method
+תזמין כרטיסים מראש|Book tickets early
+תחסוך לחופשה|Save for the trip
+תקרא את האותיות הקטנות|Read the fine print
+אל תחתום בלחץ|Don’t sign under pressure
+תתייעץ לפני השקעה|Get advice before investing
+אל תשקיע לפי טיפ מהקבוצה|No group chat stock tips
+תבדוק את מצב החיסכון|Check your savings
+תקבע יעד חיסכון|Set a savings goal
+תפרגן לעצמך על חיסכון|Cheer your saving
+תכבה אורות, זה כסף|Lights off, it’s money
+תכבה את הדוד|Switch off the boiler
+תכוון מזגן ל־25|AC at a sensible temperature
+תתקן ברז מטפטף|Fix the dripping tap
+תשתה מים מהברז|Drink tap water
+תשאל חבר לפני שקונים כלי|Borrow before you buy
+תבדוק יד שנייה|Try second hand
+תתקן במקום להחליף|Repair, don’t replace
+תבדוק אחריות לפני תיקון|Check the warranty first
+תשמור תעודות אחריות|File warranty cards
+תשלם חניה באפליקציה|Pay for parking
+תעצור את החניה באפליקציה|Stop the parking meter
+תטען רב־קו|Top up the travel card
+תבדוק יתרה בכרטיס מתנה|Check the gift card balance
+תגדיר התראה על חיוב גדול|Alert on large charges
+תסדר את הארנק|Tidy your wallet
+תוודא שהצ׳ק לא חוזר|Make sure the check clears
+תפקיד את הצ׳ק|Deposit the check
+תשאל: צריך או רוצה?|Ask: need or want?
 כסף זה לא הכול, אבל לבדוק|Money isn’t everything, still check
-לבדוק את יתרת הביט והאפליקציות|Check your payment app balances`,
-sleep:`להתחיל להתארגן לשינה|Start winding down
-להניח את הטלפון|Put the phone down
-להטעין את הטלפון מחוץ לחדר|Charge the phone outside the room
-לעמעם אורות בבית|Dim the lights
-לצחצח שיניים|Brush your teeth
-לשטוף פנים|Wash your face
+תבדוק את יתרת הביט והאפליקציות|Check your payment app balances`,
+sleep:`תתחיל להתארגן לשינה|Start winding down
+תניח את הטלפון|Put the phone down
+תטעין את הטלפון מחוץ לחדר|Charge the phone outside the room
+תעמעם אורות בבית|Dim the lights
+תצחצח שיניים|Brush your teeth
+תשטוף פנים|Wash your face
 מקלחת חמה לפני השינה|A warm shower before bed
-ללבוש פיג׳מה|Get into pajamas
-לאוורר את החדר|Air the bedroom
-לכוון את המזגן לנעים|Set a comfy temperature
-להחליף מצעים|Change the sheets
-לסדר את המיטה|Make the bed
-לתלות כביסה לפני השינה|Hang the laundry before bed
-לכוון שעון מעורר|Set the alarm
-לבטל את השעון של שבת|Turn off the weekend alarm
-להכין בגדים למחר|Lay out tomorrow’s clothes
-להכין את התיק למחר|Pack tomorrow’s bag
-לרשום מה יש מחר|Note tomorrow’s plans
-לפרוק את הראש לדף|Unload your head on paper
-לכתוב שלושה דברים טובים|Write three good things
-לקרוא כמה עמודים|Read a few pages
-לשים מוזיקה שקטה|Play quiet music
-לנשום 4, 7, 8|Breathe four, seven, eight
+תלבש פיג׳מה|Get into pajamas
+תאוורר את החדר|Air the bedroom
+תכוון את המזגן לנעים|Set a comfy temperature
+תחליף מצעים|Change the sheets
+תסדר את המיטה|Make the bed
+תתלה כביסה לפני השינה|Hang the laundry before bed
+תכוון שעון מעורר|Set the alarm
+תבטל את השעון של שבת|Turn off the weekend alarm
+תכין בגדים למחר|Lay out tomorrow’s clothes
+תכין את התיק למחר|Pack tomorrow’s bag
+תרשום מה יש מחר|Note tomorrow’s plans
+תפרוק את הראש לדף|Unload your head on paper
+תכתוב שלושה דברים טובים|Write three good things
+תקרא כמה עמודים|Read a few pages
+תשים מוזיקה שקטה|Play quiet music
+תנשום 4, 7, 8|Breathe four, seven, eight
 מתיחות עדינות במיטה|Gentle stretches in bed
-להרפות את הכתפיים|Drop your shoulders
-להרפות את הלסת|Unclench your jaw
+תרפה את הכתפיים|Drop your shoulders
+תרפה את הלסת|Unclench your jaw
 בלי קפה אחרי ארבע|No coffee after four
 בלי ארוחה כבדה עכשיו|No heavy meal now
 כוס תה צמחים|A cup of herbal tea
 לא יותר מדי מים עכשיו|Easy on water now
-ללכת לשירותים לפני המיטה|Bathroom before bed
-לא לקחת עבודה למיטה|No work in bed
-לא לענות על מיילים עכשיו|No emails now
-לא לפתוח חדשות לפני השינה|No news before bed
+תלך לשירותים לפני המיטה|Bathroom before bed
+אל תיקח עבודה למיטה|No work in bed
+אל תענה על מיילים עכשיו|No emails now
+אל תפתח חדשות לפני השינה|No news before bed
 עוד פרק אחד? לא|One more episode? No
-לסגור את המסך|Close the screen
-להפעיל מצב שינה בטלפון|Turn on sleep mode
-להשתיק קבוצות ללילה|Mute groups for the night
-לנעול את הדלת|Lock the door
-לבדוק שהגז סגור|Check the gas
-לכבות אורות בסלון|Lights off in the living room
-לסגור תריסים|Close the blinds
-לשים מים ליד המיטה|Water by the bed
-לקחת את התרופה של הלילה|Take the night meds
-לשים קרם ידיים|Hand cream on
-לשים אטמי אוזניים|Earplugs in
+תסגור את המסך|Close the screen
+תפעיל מצב שינה בטלפון|Turn on sleep mode
+תשתיק קבוצות ללילה|Mute groups for the night
+תנעל את הדלת|Lock the door
+תבדוק שהגז סגור|Check the gas
+תכבה אורות בסלון|Lights off in the living room
+תסגור תריסים|Close the blinds
+תשים מים ליד המיטה|Water by the bed
+תיקח את התרופה של הלילה|Take the night meds
+תשים קרם ידיים|Hand cream on
+תשים אטמי אוזניים|Earplugs in
 מסכת שינה, איפה היא|Find the sleep mask
-לכבות את האור. עכשיו|Lights out. Now
-ללכת לישון בזמן|Bedtime, on time
+תכבה את האור. עכשיו|Lights out. Now
+תלך לישון בזמן|Bedtime, on time
 שבע שעות זה המינימום|Aim for seven hours
 מחר יום ארוך, לישון|Long day tomorrow, sleep
 אם לא נרדמים, לקום לרגע|Can’t sleep? Get up briefly
-לא להסתכל בשעון|Stop watching the clock
-לספור לאחור ממאה|Count down from a hundred
-לדמיין מקום שקט|Picture a quiet place
-להגיד לילה טוב|Say goodnight
-לנשק את הילדים לילה טוב|Kiss the kids goodnight
+אל תסתכל בשעון|Stop watching the clock
+תספור לאחור ממאה|Count down from a hundred
+תדמיין מקום שקט|Picture a quiet place
+תגיד לילה טוב|Say goodnight
+תנשק את הילדים לילה טוב|Kiss the kids goodnight
 סיפור לפני השינה|Bedtime story
-להתעורר בלי נודניק|Up without snoozing
-לפתוח תריסים בבוקר|Open the blinds
+תתעורר בלי נודניק|Up without snoozing
+תפתח תריסים בבוקר|Open the blinds
 אור שמש בבוקר|Morning sunlight
 כוס מים כשקמים|Water on waking
 לא טלפון בדקות הראשונות|No phone first thing
-למתוח את הגוף בבוקר|Stretch on waking
-לקום באותה שעה גם בסופ״ש|Same wake time, weekends too
+תמתח את הגוף בבוקר|Stretch on waking
+תקום באותה שעה גם בסופ״ש|Same wake time, weekends too
 תנומה של עשרים דקות, לא יותר|Nap twenty minutes, no more
-לא לישון אחרי חמש|No late naps
-לצאת קצת לאוויר ביום|Get outside today
-לזוז היום, לישון טוב בלילה|Move today, sleep tonight
-להוריד קפאין השבוע|Less caffeine this week
+אל תישן אחרי חמש|No late naps
+תצא קצת לאוויר ביום|Get outside today
+תזוז היום, תישן טוב בלילה|Move today, sleep tonight
+תוריד קפאין השבוע|Less caffeine this week
 בלי אלכוהול לפני השינה|No nightcap
-להחליף כרית ישנה|Replace the old pillow
-לכבס את ציפת הכרית|Wash the pillowcase
-לסדר את השידה|Tidy the nightstand
-להוציא מסכים מהחדר|Screens out of the bedroom
+תחליף כרית ישנה|Replace the old pillow
+תכבס את ציפת הכרית|Wash the pillowcase
+תסדר את השידה|Tidy the nightstand
+תוציא מסכים מהחדר|Screens out of the bedroom
 המיטה היא לשינה, לא לגלילה|Bed is for sleep, not scrolling
-להפסיק לגלול|Stop scrolling
+תפסיק לגלול|Stop scrolling
 הדאגה תחכה לבוקר|The worry can wait till morning
 היום נגמר, מספיק|The day is done, enough
-לסלוח לעצמך על היום|Forgive yourself for today
-לחבק את הכרית|Hug the pillow
+תסלח לעצמך על היום|Forgive yourself for today
+תחבק את הכרית|Hug the pillow
 גרביים אם קר ברגליים|Socks for cold feet
-להכין קפה למחר|Prep tomorrow’s coffee
-להוציא אוכל מהמקפיא למחר|Defrost for tomorrow
-להטעין את השעון|Charge your watch
-להטעין אוזניות|Charge the earbuds
-לבדוק שהרכב נעול|Check the car is locked
-להוריד את הזבל לפני השינה|Trash out before bed
+תכין קפה למחר|Prep tomorrow’s coffee
+תוציא אוכל מהמקפיא למחר|Defrost for tomorrow
+תטעין את השעון|Charge your watch
+תטעין אוזניות|Charge the earbuds
+תבדוק שהרכב נעול|Check the car is locked
+תוריד את הזבל לפני השינה|Trash out before bed
 עשר דקות סדר ודי|Ten minutes tidy, then stop
-לקבוע שעת שינה קבועה|Pick a fixed bedtime
-להתחיל חצי שעה מוקדם יותר|Start half an hour earlier
-להגיד לא ליציאה, לנוח|Skip going out, rest
+תקבע שעת שינה קבועה|Pick a fixed bedtime
+תתחיל חצי שעה מוקדם יותר|Start half an hour earlier
+תגיד לא ליציאה, תנוח|Skip going out, rest
 שינה היא לא בזבוז זמן|Sleep isn’t wasted time
 עיניים כבדות? זה הזמן|Heavy eyes? It’s time
 הספה זו לא מיטה|The sofa isn’t a bed
-לעבור מהספה למיטה|Move from sofa to bed
-לעצום עיניים|Close your eyes
+תעבור מהספה למיטה|Move from sofa to bed
+תעצום עיניים|Close your eyes
 לילה טוב. באמת|Goodnight. Really
 חלומות מתוקים|Sweet dreams
-להוריד את הבהירות של המסך|Turn screen brightness down`,
-pets:`להאכיל את הכלב|Feed the dog
-להאכיל את החתול|Feed the cat
-למלא קערת מים|Fill the water bowl
-לשטוף את קערת האוכל|Wash the food bowl
-לשטוף את קערת המים|Wash the water bowl
+תוריד את הבהירות של המסך|Turn screen brightness down`,
+pets:`תאכיל את הכלב|Feed the dog
+תאכיל את החתול|Feed the cat
+תמלא קערת מים|Fill the water bowl
+תשטוף את קערת האוכל|Wash the food bowl
+תשטוף את קערת המים|Wash the water bowl
 טיול בוקר עם הכלב|Morning dog walk
 טיול צהריים עם הכלב|Midday dog walk
 טיול ערב עם הכלב|Evening dog walk
 טיול אחרון לפני השינה|Last walk before bed
-לקחת שקיות לטיול|Take poop bags
-לקנות שקיות|Buy poop bags
-לנקות את ארגז החול|Scoop the litter box
-להחליף חול|Change the litter
-לקנות חול לחתול|Buy cat litter
-לקנות אוכל לחיה|Buy pet food
-לבדוק כמה אוכל נשאר|Check the food supply
+תיקח שקיות לטיול|Take poop bags
+תקנה שקיות|Buy poop bags
+תנקה את ארגז החול|Scoop the litter box
+תחליף חול|Change the litter
+תקנה חול לחתול|Buy cat litter
+תקנה אוכל לחיה|Buy pet food
+תבדוק כמה אוכל נשאר|Check the food supply
 חטיף קטן, מגיע להם|A small treat, earned
-לא להגזים בחטיפים|Easy on the treats
-לשקול את החיה|Weigh your pet
-לקבוע תור לווטרינר|Book the vet
+אל תגזים בחטיפים|Easy on the treats
+תשקול את החיה|Weigh your pet
+תקבע תור לווטרינר|Book the vet
 תור לווטרינר היום|Vet visit today
 חיסון שנתי|Yearly vaccine
 חיסון כלבת|Rabies shot
 טיפול נגד פרעושים|Flea treatment
 טיפול נגד קרציות|Tick treatment
 כדור נגד תולעים|Deworming pill
-לתת תרופה לחיה|Give the pet meds
-לבדוק קרציות אחרי הטיול|Check for ticks after the walk
-לבדוק כפות אחרי הטיול|Check paws after the walk
+תיתן תרופה לחיה|Give the pet meds
+תבדוק קרציות אחרי הטיול|Check for ticks after the walk
+תבדוק כפות אחרי הטיול|Check paws after the walk
 אספלט חם, לבדוק ביד|Hot pavement, test it
-לא להשאיר חיה ברכב|Never leave a pet in the car
-להביא מים לטיול|Bring water on walks
-לברש את הפרווה|Brush the coat
+אל תשאיר חיה ברכב|Never leave a pet in the car
+תביא מים לטיול|Bring water on walks
+תברש את הפרווה|Brush the coat
 מקלחת לכלב|Bath for the dog
-לגזור ציפורניים|Trim the nails
-לצחצח להם שיניים|Brush their teeth
-לנקות אוזניים בעדינות|Clean ears gently
-לספר את הכלב|Grooming appointment
-לכבס את המיטה שלהם|Wash their bed
-לשטוף את הצעצועים|Wash their toys
+תגזור ציפורניים|Trim the nails
+תצחצח להם שיניים|Brush their teeth
+תנקה אוזניים בעדינות|Clean ears gently
+תספר את הכלב|Grooming appointment
+תכבס את המיטה שלהם|Wash their bed
+תשטוף את הצעצועים|Wash their toys
 צעצוע חדש, למה לא|A new toy, why not
 עשר דקות משחק|Ten minutes of play
-לזרוק כדור|Throw the ball
-ללמד פקודה חדשה|Teach a new trick
-לתרגל ״שב״|Practice “sit”
-לפרגן על התנהגות טובה|Praise good behavior
+תזרוק כדור|Throw the ball
+תלמד פקודה חדשה|Teach a new trick
+תתרגל ״שב״|Practice “sit”
+תפרגן על התנהגות טובה|Praise good behavior
 ליטוף ארוך|A long petting session
-לשבת איתם על הרצפה|Sit on the floor with them
-לדבר אליהם, הם אוהבים|Chat with them
-לצלם אותם|Take their picture
-לשלוח תמונה של החיה|Send a pet photo
+תשב איתם על הרצפה|Sit on the floor with them
+תדבר אליהם, הם אוהבים|Chat with them
+תצלם אותם|Take their picture
+תשלח תמונה של החיה|Send a pet photo
 יום הולדת לחיה|Pet birthday
-לחדש רישיון לכלב|Renew the dog license
-לעדכן פרטי שבב|Update the chip details
-לבדוק תג על הקולר|Check the collar tag
-לבדוק שהקולר לא לוחץ|Check the collar fit
-להחליף רצועה קרועה|Replace the worn leash
-לסגור את השער|Close the gate
-לסגור חלונות בפני החתול|Secure windows for the cat
-לא להשאיר שוקולד בהישג|Keep chocolate out of reach
-להרחיק צמחים רעילים|Move toxic plants away
-להכין להם פינה שקטה לזיקוקים|A quiet spot for fireworks
-לבדוק אם משעמם להם|Are they bored?
-להשאיר צעצוע לפני שיוצאים|Leave a toy when you go
-למצוא פנסיון לחופשה|Find pet boarding
-לבקש משכן להאכיל|Ask a neighbor to feed them
-להשאיר הוראות לשומר|Leave sitter instructions
-להאכיל את הדגים|Feed the fish
-להחליף מים באקווריום|Change the tank water
-לבדוק טמפרטורה באקווריום|Check the tank temperature
-לנקות את הפילטר|Clean the filter
-לנקות את כלוב הציפור|Clean the bird cage
+תחדש רישיון לכלב|Renew the dog license
+תעדכן פרטי שבב|Update the chip details
+תבדוק תג על הקולר|Check the collar tag
+תבדוק שהקולר לא לוחץ|Check the collar fit
+תחליף רצועה קרועה|Replace the worn leash
+תסגור את השער|Close the gate
+תסגור חלונות בפני החתול|Secure windows for the cat
+אל תשאיר שוקולד בהישג|Keep chocolate out of reach
+תרחיק צמחים רעילים|Move toxic plants away
+תכין להם פינה שקטה לזיקוקים|A quiet spot for fireworks
+תבדוק אם משעמם להם|Are they bored?
+תשאיר צעצוע לפני שיוצאים|Leave a toy when you go
+תמצא פנסיון לחופשה|Find pet boarding
+תבקש משכן להאכיל|Ask a neighbor to feed them
+תשאיר הוראות לשומר|Leave sitter instructions
+תאכיל את הדגים|Feed the fish
+תחליף מים באקווריום|Change the tank water
+תבדוק טמפרטורה באקווריום|Check the tank temperature
+תנקה את הפילטר|Clean the filter
+תנקה את כלוב הציפור|Clean the bird cage
 זרעים טריים לציפור|Fresh seed for the bird
 ירק טרי לארנב|Fresh greens for the rabbit
 חציר לארנב|Hay for the rabbit
-לנקות את כלוב האוגר|Clean the hamster cage
-לתת להם זמן מחוץ לכלוב|Time out of the cage
-לשאוב פרווה מהספה|Vacuum the fur
-לנקות סימני כפות|Wipe the paw prints
-לבדוק שהם שותים מספיק|Are they drinking enough?
-לשים לב לשינוי בתיאבון|Watch for appetite changes
-לקנות מגרדת לחתול|Get a scratching post
-לתת לחתול ארגז קרטון|Give the cat a box
-להחמם להם פינה בחורף|A warm corner in winter
+תנקה את כלוב האוגר|Clean the hamster cage
+תיתן להם זמן מחוץ לכלוב|Time out of the cage
+תשאב פרווה מהספה|Vacuum the fur
+תנקה סימני כפות|Wipe the paw prints
+תבדוק שהם שותים מספיק|Are they drinking enough?
+תשים לב לשינוי בתיאבון|Watch for appetite changes
+תקנה מגרדת לחתול|Get a scratching post
+תיתן לחתול ארגז קרטון|Give the cat a box
+תתחמם להם פינה בחורף|A warm corner in winter
 צל ומים בקיץ|Shade and water in summer
-לבדוק ביטוח לחיה|Look into pet insurance
-לשמור קבלות מהווטרינר|Keep vet receipts
-לעדכן את פנקס החיסונים|Update the vaccine booklet
-לתת לשכנים לדעת שיש חיה בבית|Tell neighbors there’s a pet
+תבדוק ביטוח לחיה|Look into pet insurance
+תשמור קבלות מהווטרינר|Keep vet receipts
+תעדכן את פנקס החיסונים|Update the vaccine booklet
+תיתן לשכנים לדעת שיש חיה בבית|Tell neighbors there’s a pet
 טיול ארוך בשבת|A long weekend walk
 גינת כלבים היום|Dog park today
-לפגוש את החברים מהגינה|Meet the park friends
-להריח את העולם, לא למשוך|Let them sniff
-לא להאכיל משולחן|No table scraps
+תפגוש את החברים מהגינה|Meet the park friends
+תריח את העולם, אל תמשוך|Let them sniff
+אל תאכיל משולחן|No table scraps
 סבלנות, הם לומדים|Patience, they’re learning
-לאמץ, לא לקנות|Adopt, don’t shop
-לשים אוכל לחתולי הרחוב|Food for street cats
+תאמץ, אל תקנה|Adopt, don’t shop
+תשים אוכל לחתולי הרחוב|Food for street cats
 מים לציפורים בחוץ|Water for the birds
-להגיד להם שהם טובים|Tell them they’re good
+תגיד להם שהם טובים|Tell them they’re good
 חיבוק לחיה, אם היא מסכימה|A pet hug, if they agree`,
-travel:`לבדוק תוקף דרכון|Check passport expiry
-לחדש דרכון|Renew the passport
-לבדוק אם צריך ויזה|Do you need a visa?
-להזמין טיסה|Book the flight
-להזמין מלון|Book the hotel
-להשכיר רכב|Rent a car
+travel:`תבדוק תוקף דרכון|Check passport expiry
+תחדש דרכון|Renew the passport
+תבדוק אם צריך ויזה|Do you need a visa?
+תזמין טיסה|Book the flight
+תזמין מלון|Book the hotel
+תשכיר רכב|Rent a car
 ביטוח נסיעות|Travel insurance
 צ׳ק־אין לטיסה|Check in for the flight
-לשמור כרטיס עלייה למטוס|Save the boarding pass
-לבדוק שעת טיסה|Check the flight time
-לבדוק טרמינל|Check the terminal
-לצאת לשדה בזמן|Leave for the airport on time
-להזמין מונית לשדה|Book a cab to the airport
-לבדוק משקל מזוודה|Weigh the suitcase
-לארוז מזוודה|Pack the suitcase
-לארוז מטען|Pack the charger
+תשמור כרטיס עלייה למטוס|Save the boarding pass
+תבדוק שעת טיסה|Check the flight time
+תבדוק טרמינל|Check the terminal
+תצא לשדה בזמן|Leave for the airport on time
+תזמין מונית לשדה|Book a cab to the airport
+תבדוק משקל מזוודה|Weigh the suitcase
+תארוז מזוודה|Pack the suitcase
+תארוז מטען|Pack the charger
 מתאם לחשמל|Pack a plug adapter
 מטען נייד בתיק יד|Power bank in hand luggage
-לארוז תרופות|Pack your meds
+תארוז תרופות|Pack your meds
 מרשם לתרופות|Bring the prescription
 נוזלים בשקית שקופה|Liquids in a clear bag
 בגד ים|Swimsuit
@@ -501,131 +501,131 @@ travel:`לבדוק תוקף דרכון|Check passport expiry
 נעליים נוחות|Comfy shoes
 אוזניות לדרך|Headphones for the road
 ספר לדרך|A book for the road
-להוריד סדרה מראש|Download a show
-להוריד מפה לאופליין|Download an offline map
-לצלם את הדרכון|Photograph your passport
-לשמור אישורים במייל|Save the confirmations
-להודיע לאשראי על נסיעה|Tell your card company
-להחליף מטבע|Exchange some money
-להפעיל חבילת גלישה|Get a data plan
-לשלוח לבית את המסלול|Share your itinerary
-להשקות צמחים לפני שיוצאים|Water plants before leaving
-לרוקן את המקרר|Empty the fridge
-להוריד זבל לפני הנסיעה|Take the trash out before you go
-לסגור מים|Shut the water
-לכבות דוד|Boiler off
-לסגור חלונות|Close the windows
-לנעול פעמיים|Lock twice
+תוריד סדרה מראש|Download a show
+תוריד מפה לאופליין|Download an offline map
+תצלם את הדרכון|Photograph your passport
+תשמור אישורים במייל|Save the confirmations
+תודיע לאשראי על נסיעה|Tell your card company
+תחליף מטבע|Exchange some money
+תפעיל חבילת גלישה|Get a data plan
+תשלח לבית את המסלול|Share your itinerary
+תשקה צמחים לפני שיוצאים|Water plants before leaving
+תרוקן את המקרר|Empty the fridge
+תוריד זבל לפני הנסיעה|Take the trash out before you go
+תסגור מים|Shut the water
+תכבה דוד|Boiler off
+תסגור חלונות|Close the windows
+תנעל פעמיים|Lock twice
 מפתח לשכן|Leave a key with a neighbor
-לסדר שמירה על החיה|Arrange pet care
-לעצור משלוחים|Pause deliveries
+תסדר שמירה על החיה|Arrange pet care
+תעצור משלוחים|Pause deliveries
 תשובה אוטומטית במייל|Set an out of office
-לישון לפני טיסה|Sleep before the flight
-לשתות מים בטיסה|Drink water on board
-לקום להתמתח בטיסה|Stretch mid-flight
-לכוון שעון ליעד|Set the local time
-לכתוב ״נחתנו״|Text “we landed”
-לאסוף מזוודות|Collect the bags
-לבדוק שלא שכחתם בחדר|Check the room before leaving
-לבדוק את הכספת במלון|Empty the hotel safe
+תישן לפני טיסה|Sleep before the flight
+תשתה מים בטיסה|Drink water on board
+תקום להתמתח בטיסה|Stretch mid-flight
+תכוון שעון ליעד|Set the local time
+תכתוב ״נחתנו״|Text “we landed”
+תאסוף מזוודות|Collect the bags
+תבדוק שלא שכחתם בחדר|Check the room before leaving
+תבדוק את הכספת במלון|Empty the hotel safe
 שעת צ׳ק־אאוט|Checkout time
-לצלם את הרכב השכור|Photograph the rental car
-למלא דלק לפני החזרה|Refuel before returning it
-לבדוק שמן ומים לפני הדרך|Check oil and water
-לבדוק אוויר בגלגלים|Check tire pressure
-לתדלק לפני הכביש הארוך|Fill up before the long drive
+תצלם את הרכב השכור|Photograph the rental car
+תמלא דלק לפני החזרה|Refuel before returning it
+תבדוק שמן ומים לפני הדרך|Check oil and water
+תבדוק אוויר בגלגלים|Check tire pressure
+תתדלק לפני הכביש הארוך|Fill up before the long drive
 רישיון נהיגה בארנק|License in your wallet
 הפסקה מנהיגה כל שעתיים|Break every two hours
 חגורות לכולם|Seatbelts, everyone
-לבדוק עומסים|Check traffic
+תבדוק עומסים|Check traffic
 נשנושים לדרך|Road snacks
 פלייליסט לדרך|A road playlist
 בקבוקי מים לרכב|Water bottles in the car
-לבדוק מזג אוויר ביעד|Check the weather there
-להזמין כרטיסים לאטרקציה|Book attraction tickets
-להזמין מקום למסעדה|Reserve a table
-ללמוד ״תודה״ בשפה שלהם|Learn “thank you” there
-לכבד מנהגים מקומיים|Respect local customs
-לטעום משהו מקומי|Taste something local
-לשמור על התיק|Watch your bag
-לא לשים הכול בארנק אחד|Split your cash
-לצלם, ואז להניח את הטלפון|One photo, then look around
-לשלוח גלויה|Send a postcard
-לקנות מזכרת קטנה|A small souvenir
-לשמור מקום במזוודה|Leave room in the bag
-לשמור קבלות למכס|Keep receipts for customs
-לגבות תמונות|Back up the photos
-לכתוב מה היה היום|Jot down today
-לתכנן טיול לשבת|Plan a day trip
+תבדוק מזג אוויר ביעד|Check the weather there
+תזמין כרטיסים לאטרקציה|Book attraction tickets
+תזמין מקום למסעדה|Reserve a table
+תלמד ״תודה״ בשפה שלהם|Learn “thank you” there
+תכבד מנהגים מקומיים|Respect local customs
+תטעם משהו מקומי|Taste something local
+תשמור על התיק|Watch your bag
+אל תשים הכול בארנק אחד|Split your cash
+תצלם, ואז להניח את הטלפון|One photo, then look around
+תשלח גלויה|Send a postcard
+תקנה מזכרת קטנה|A small souvenir
+תשמור מקום במזוודה|Leave room in the bag
+תשמור קבלות למכס|Keep receipts for customs
+תגבה תמונות|Back up the photos
+תכתוב מה היה היום|Jot down today
+תתכנן טיול לשבת|Plan a day trip
 מסלול בטבע|A nature trail
-לצאת מוקדם, לפני החום|Start early, beat the heat
+תצא מוקדם, לפני החום|Start early, beat the heat
 שלושה ליטר מים לטיול|Plenty of water for the hike
-לבדוק אזהרת שיטפונות|Check flood warnings
-להגיד למישהו לאן הולכים|Tell someone your route
-לקחת את הזבל איתכם|Carry out your trash
-לארוז מחצלת|Pack a picnic mat
-להביא קפה לשטח|Coffee kit for the outdoors
+תבדוק אזהרת שיטפונות|Check flood warnings
+תגיד למישהו לאן הולכים|Tell someone your route
+תיקח את הזבל איתכם|Carry out your trash
+תארוז מחצלת|Pack a picnic mat
+תביא קפה לשטח|Coffee kit for the outdoors
 פנס לקמפינג|Flashlight for camping
-לבדוק את האוהל|Check the tent
-לפרוק מזוודה, היום|Unpack today
-לכבס אחרי הטיול|Holiday laundry
-להחזיר את המתאם למגירה|Put the adapter away
-להתחיל לחסוך לבא|Save for the next one
-לחלום על היעד הבא|Dream up the next trip`,
+תבדוק את האוהל|Check the tent
+תפרוק מזוודה, היום|Unpack today
+תכבס אחרי הטיול|Holiday laundry
+תחזיר את המתאם למגירה|Put the adapter away
+תתחיל לחסוך לבא|Save for the next one
+תחלום על היעד הבא|Dream up the next trip`,
 adult:`בא לי עליך. תחזור הביתה|I want you. Come home
 הלילה המיטה לא רק לשינה|Tonight the bed isn’t just for sleeping
-להתגלח. רק ליתר ביטחון|Shave. Just in case
-ללבוש את התחתונים הטובים|Wear the good underwear
+תתגלח. רק ליתר ביטחון|Shave. Just in case
+תלבש את התחתונים הטובים|Wear the good underwear
 זה לא ערב לפיג׳מה עם חורים|Not a holey pajamas night
-לקנות נרות. אתה יודע למה|Buy candles. You know why
-לכבות את הטלוויזיה, יש תוכנית טובה יותר|TV off, there’s a better plan
+תקנה נרות. אתה יודע למה|Buy candles. You know why
+תכבה את הטלוויזיה, יש תוכנית טובה יותר|TV off, there’s a better plan
 מישהו פה נראה טוב מדי היום|Someone looks too good today
 החולצה הזאת מחמיאה. להוריד אחר כך|That shirt suits you. Lose it later
 יש לך נשיקה בהמתנה|You have a kiss on hold
-לנשק כמו שמתכוונים|Kiss like you mean it
+תנשק כמו שמתכוונים|Kiss like you mean it
 נשיקה של יותר משש שניות|A kiss longer than six seconds
-לשלוח הודעה שתגרום להסמיק|Send a text that makes them blush
-לא לשלוח את זה לקבוצה המשפחתית|Do not send that to the family group
-לבדוק פעמיים למי ההודעה הולכת|Check twice who you’re texting
-לנעול את הדלת. ליתר ביטחון|Lock the door. To be safe
+תשלח הודעה שתגרום להסמיק|Send a text that makes them blush
+אל תשלח את זה לקבוצה המשפחתית|Do not send that to the family group
+תבדוק פעמיים למי ההודעה הולכת|Check twice who you’re texting
+תנעל את הדלת. ליתר ביטחון|Lock the door. To be safe
 הילדים ישנים. חלון הזדמנויות|Kids asleep. Window of opportunity
 דייט בלי טלפונים, והמשך בהתאם|Phone-free date, then see
-להזמין אוכל, יש דברים חשובים יותר|Order in, there are better things to do
+תזמין אוכל, יש דברים חשובים יותר|Order in, there are better things to do
 עיסוי. בלי שעון|A massage. No clock
 שמן לעיסוי, להוסיף לרשימה|Add massage oil to the list
 מקלחת לשניים, לחסוך במים|Shower for two, save water
-להחליף מצעים. יש להם ציפיות|Fresh sheets. They have expectations
+תחליף מצעים. יש להם ציפיות|Fresh sheets. They have expectations
 זה הסימן להתחיל את הפלרטוט|Your cue to start flirting
-לתת מבט אחד ארוך מדי|Hold that look too long
-לבשם את הצוואר|Perfume on the neck
+תיתן מבט אחד ארוך מדי|Hold that look too long
+תבשם את הצוואר|Perfume on the neck
 השפתון האדום מחכה|The red lipstick is waiting
 היום הולכים על סקסי|Going for sexy today
 המראה אמרה וואו. להאמין לה|The mirror said wow. Believe it
 תמונה יפה, רק למי שמותר|A nice photo, only for the right eyes
-לא לשמור את זה בענן המשפחתי|Keep that out of the family cloud
+אל תשמור את זה בענן המשפחתי|Keep that out of the family cloud
 מוזיקה של לילה, ווליום נמוך|Late-night music, volume low
-לעמעם אורות|Dim the lights
-להגיד מה בא לך. בלי לנחש|Say what you want. No guessing
-לשאול מה בא להם. ולהקשיב|Ask what they want. Listen
+תעמעם אורות|Dim the lights
+תגיד מה בא לך. בלי לנחש|Say what you want. No guessing
+תשאל מה בא להם. ותקשיב|Ask what they want. Listen
 כן זה כן. ושואלים|Yes means yes. So ask
-להביא הגנה. תמיד|Bring protection. Always
-לבדוק תוקף של קונדומים|Check the condom expiry date
-לקבוע בדיקה תקופתית, זה סקסי|Book your checkup, that’s sexy
-לשתות כוס יין בנחת|A slow glass of wine
+תביא הגנה. תמיד|Bring protection. Always
+תבדוק תוקף של קונדומים|Check the condom expiry date
+תקבע בדיקה תקופתית, זה סקסי|Book your checkup, that’s sexy
+תשתה כוס יין בנחת|A slow glass of wine
 בירה קרה, הרווחת|A cold beer, you earned it
 על כל כוס, כוס מים|A water for every drink
-לא לנהוג אחרי ששתית. מונית|Had a drink? Take a cab
-לקבוע נהג תורן|Pick a designated driver
-לא לכתוב לאקס אחרי שתי כוסות|No texting the ex after two glasses
-להחביא את הטלפון מעצמך הלילה|Hide your phone from yourself tonight
-לאכול לפני ששותים|Eat before you drink
+אל תנהג אחרי ששתית. מונית|Had a drink? Take a cab
+תקבע נהג תורן|Pick a designated driver
+אל תכתוב לאקס אחרי שתי כוסות|No texting the ex after two glasses
+תחביא את הטלפון מעצמך הלילה|Hide your phone from yourself tonight
+תאכל לפני ששותים|Eat before you drink
 מים ואקמול ליד המיטה, לליתר ביטחון|Water by the bed, just in case
 ההנגאובר של מחר מוסר ד״ש|Tomorrow’s hangover says hi
 סבבה, עוד אחד. אחרון באמת|One more. Really the last
-לצאת לבר, להתלבש בהתאם|Bar night, dress the part
-לרקוד כאילו אף אחד לא מצלם|Dance like nobody’s filming
-לא לשלם לכולם בשתיים בלילה|Don’t buy everyone rounds at 2am
-להגיע הביתה בשלום ולעדכן|Get home safe and text
+תצא לבר, תתלבש בהתאם|Bar night, dress the part
+תרקוד כאילו אף אחד לא מצלם|Dance like nobody’s filming
+אל תשלם לכולם בשתיים בלילה|Don’t buy everyone rounds at 2am
+תגיע הביתה בשלום ותעדכן|Get home safe and text
 ווטאבר, הגיע לך ערב פרוע|Whatever, you’ve earned a wild night
 יאללה, תפסיק להיות כבד|Come on, stop being so heavy
 קום, יא עצלן|Get up, you lazy thing
@@ -639,249 +639,249 @@ adult:`בא לי עליך. תחזור הביתה|I want you. Come home
 לעזאזל, עשית את זה|Hell, you did it
 שיט, שכחת משהו. תבדוק|Shoot, you forgot something
 די לדפדף באפליקציית ההיכרויות. לשלוח משהו|Stop swiping, send something
-לענות לדייט, הוא מחכה|Reply to your date, they’re waiting
-לא לפתוח ב״היי״. להתאמץ|Don’t open with “hey”. Try
-לבחור תמונת פרופיל מהעשור הזה|Pick a profile photo from this decade
-לספר לחבר טוב איפה הדייט|Tell a friend where the date is
+תענה לדייט, הוא מחכה|Reply to your date, they’re waiting
+אל תפתח ב״היי״. תתאמץ|Don’t open with “hey”. Try
+תבחר תמונת פרופיל מהעשור הזה|Pick a profile photo from this decade
+תספר לחבר טוב איפה הדייט|Tell a friend where the date is
 דייט ראשון: מקום ציבורי|First date: somewhere public
 צחצוח שיניים, אולי יתנשקו|Brush up, there might be kissing
 מסטיק בכיס|Gum in your pocket
 מגיע לך פלירטוט קטן|You deserve a little flirting
-להחמיא למשהו שלא רואים בתמונות|Compliment something photos miss
-להשאיר פתק חצוף בכיס|Slip a cheeky note in their pocket
-לשלוח אימוג׳י חציל ולהתנהג כאילו כלום|Send an eggplant, act innocent
-לשלוח אימוג׳י אפרסק בלי הסבר|Send a peach, no explanation
+תחמיא למשהו שלא רואים בתמונות|Compliment something photos miss
+תשאיר פתק חצוף בכיס|Slip a cheeky note in their pocket
+תשלח אימוג׳י חציל ותתנהג כאילו כלום|Send an eggplant, act innocent
+תשלח אימוג׳י אפרסק בלי הסבר|Send a peach, no explanation
 הערב: אסור לדבר על עבודה|Tonight: no work talk
 הערב: אתם, ספה, בלי מכנסיים|Tonight: you, sofa, no pants
 יום בלי חזייה נשמע מצוין|A no-bra day sounds great
 מכנסיים זה המלצה בלבד|Pants are only a suggestion
-לסגור וילונות לפני שמסתובבים ככה|Curtains, before strolling like that
+תסגור וילונות לפני שמסתובבים ככה|Curtains, before strolling like that
 השכנים שומעים. להגביר מוזיקה|Neighbors can hear. Music up
 בוקר טוב, סקסי|Good morning, sexy
 לילה טוב. או שלא|Good night. Or not
-ללכת לישון מוקדם. לא לישון|Early to bed. Not to sleep
-להתגעגע בקול|Miss them out loud
+תלך לישון מוקדם. אל תישן|Early to bed. Not to sleep
+תתגעגע בקול|Miss them out loud
 ״אני בדרך״ עם קריצה|“On my way”, with a wink
-להביא משהו מתוק. חוץ ממך|Bring something sweet. Besides you
+תביא משהו מתוק. חוץ ממך|Bring something sweet. Besides you
 קצפת. לא לעוגה|Whipped cream. Not for cake
 תותים ושוקולד, תעשו את החשבון|Strawberries and chocolate, you figure it out
-לתכנן סופ״ש בלי ילדים|Plan a kid-free weekend
-להזמין חדר במלון, סתם ככה|Book a hotel room, just because
-לשחק אמת או חובה|Play truth or dare
-לספר פנטזיה קטנה|Share a little fantasy
-להזכיר להם כמה הם מושכים|Tell them how hot they are
+תתכנן סופ״ש בלי ילדים|Plan a kid-free weekend
+תזמין חדר במלון, סתם ככה|Book a hotel room, just because
+תשחק אמת או חובה|Play truth or dare
+תספר פנטזיה קטנה|Share a little fantasy
+תזכיר להם כמה הם מושכים|Tell them how hot they are
 כאב ראש? לנוח זה בסדר גמור|Headache? Resting is totally fine
-להגיד לא זה גם סקסי|Saying no is fine too`,
+תגיד לא זה גם סקסי|Saying no is fine too`,
 daily:`
-לקום מהמיטה. כן, עכשיו|Get out of bed. Yes, now
-לסדר את המיטה|Make the bed
-לפתוח חלון|Open a window
-לשתות כוס מים ראשונה|First glass of water
-לאכול ארוחת בוקר|Eat breakfast
-לצחצח שיניים|Brush your teeth
-לשטוף פנים|Wash your face
-להתלבש למזג האוויר|Dress for the weather
-לבדוק מה מזג האוויר|Check the weather
-לקחת מפתחות|Take your keys
-לקחת ארנק|Take your wallet
-לקחת טלפון|Take your phone
-לקחת מטען|Take a charger
-לקחת אוזניות|Take your headphones
-לקחת בקבוק מים|Take a water bottle
-לקחת משקפי שמש|Take your sunglasses
-לקחת מטרייה|Take an umbrella
-לבדוק שהגז כבוי|Check the gas is off
-לבדוק שהדלת נעולה|Check the door is locked
-לכבות את האורות|Turn off the lights
-לכבות את המזגן|Turn off the AC
-לסגור חלונות לפני שיוצאים|Close the windows before leaving
-לצאת בזמן|Leave on time
+תקום מהמיטה. כן, עכשיו|Get out of bed. Yes, now
+תסדר את המיטה|Make the bed
+תפתח חלון|Open a window
+תשתה כוס מים ראשונה|First glass of water
+תאכל ארוחת בוקר|Eat breakfast
+תצחצח שיניים|Brush your teeth
+תשטוף פנים|Wash your face
+תתלבש למזג האוויר|Dress for the weather
+תבדוק מה מזג האוויר|Check the weather
+תיקח מפתחות|Take your keys
+תיקח ארנק|Take your wallet
+תיקח טלפון|Take your phone
+תיקח מטען|Take a charger
+תיקח אוזניות|Take your headphones
+תיקח בקבוק מים|Take a water bottle
+תיקח משקפי שמש|Take your sunglasses
+תיקח מטרייה|Take an umbrella
+תבדוק שהגז כבוי|Check the gas is off
+תבדוק שהדלת נעולה|Check the door is locked
+תכבה את האורות|Turn off the lights
+תכבה את המזגן|Turn off the AC
+תסגור חלונות לפני שיוצאים|Close the windows before leaving
+תצא בזמן|Leave on time
 עוד עשר דקות יוצאים|Leaving in ten minutes
-לבדוק את היומן של היום|Check today’s calendar
-לבחור משימה אחת חשובה|Pick one important task
-לענות להודעה שמחכה|Answer the waiting message
-להחזיר שיחה|Return that call
-להטעין את הטלפון|Charge your phone
-להטעין את השעון|Charge your watch
-להטעין את האוזניות|Charge your headphones
-לגבות את התמונות|Back up your photos
-למחוק תמונות מיותרות|Delete the extra photos
-לפנות את ההתראות|Clear your notifications
-לבדוק את חשבון הבנק|Check your bank account
-לשלם את החשבון|Pay that bill
-לחדש את המנוי לתחבורה|Renew your transit pass
-למלא דלק|Fill up the tank
-לבדוק איפה החנית|Note where you parked
-להחנות כחוק|Park where it is allowed
-לאסוף את החבילה|Pick up the package
-לקנות בדרך הביתה|Shop on the way home
-להביא חלב|Get milk
-להביא לחם|Get bread
-להביא ביצים|Get eggs
-לקחת תיק לקניות|Bring a shopping bag
-להפשיר משהו לערב|Defrost something for tonight
-להכין אוכל למחר|Prepare food for tomorrow
-להכין בגדים למחר|Lay out tomorrow’s clothes
-להכין את התיק למחר|Pack tomorrow’s bag
-לכוון שעון מעורר|Set the alarm
-להניח את הטלפון|Put the phone down
-ללכת לישון בזמן|Go to bed on time
+תבדוק את היומן של היום|Check today’s calendar
+תבחר משימה אחת חשובה|Pick one important task
+תענה להודעה שמחכה|Answer the waiting message
+תחזיר שיחה|Return that call
+תטעין את הטלפון|Charge your phone
+תטעין את השעון|Charge your watch
+תטעין את האוזניות|Charge your headphones
+תגבה את התמונות|Back up your photos
+תמחק תמונות מיותרות|Delete the extra photos
+תפנה את ההתראות|Clear your notifications
+תבדוק את חשבון הבנק|Check your bank account
+תשלם את החשבון|Pay that bill
+תחדש את המנוי לתחבורה|Renew your transit pass
+תמלא דלק|Fill up the tank
+תבדוק איפה החנית|Note where you parked
+תחנה כחוק|Park where it is allowed
+תאסוף את החבילה|Pick up the package
+תקנה בדרך הביתה|Shop on the way home
+תביא חלב|Get milk
+תביא לחם|Get bread
+תביא ביצים|Get eggs
+תיקח תיק לקניות|Bring a shopping bag
+תפשיר משהו לערב|Defrost something for tonight
+תכין אוכל למחר|Prepare food for tomorrow
+תכין בגדים למחר|Lay out tomorrow’s clothes
+תכין את התיק למחר|Pack tomorrow’s bag
+תכוון שעון מעורר|Set the alarm
+תניח את הטלפון|Put the phone down
+תלך לישון בזמן|Go to bed on time
 עוד סרטון אחד זה אף פעם לא אחד|One more video is never one
-לכתוב שלושה דברים טובים מהיום|Write three good things from today
-לתכנן את מחר בשלוש שורות|Plan tomorrow in three lines
-לקחת הפסקה|Take a break
-לנשום עמוק שלוש פעמים|Three deep breaths
-להתמתח|Stretch
-לצאת לאוויר|Step outside
-להסתכל רחוק מהמסך|Look away from the screen
-לפנות את השולחן|Clear the table
-לזרוק את הזבל בדרך|Take the trash on your way
-להוריד משהו אחד מהרשימה|Cross one thing off the list
-לעשות עכשיו את מה שלוקח שתי דקות|Do the two-minute thing now
-להפסיק לדחות את זה|Stop putting it off
-לקרוא עשרה עמודים|Read ten pages
-להקשיב לשיר אהוב|Play a favorite song
-לחייך לאדם הראשון היום|Smile at the first person today
-לומר תודה למישהו|Thank someone
-לבדוק דואר|Check the mail
-לענות למייל אחד|Answer one email
-לבטל מנוי שלא בשימוש|Cancel an unused subscription
-לעדכן את הטלפון|Update your phone
-להחליף סיסמה ישנה|Change an old password
-לבדוק תוקף של כרטיס|Check a card’s expiry date
-לבדוק תוקף של דרכון|Check your passport’s expiry
-לקבוע את התור שנדחה|Book the appointment you postponed
-לאשר הגעה|RSVP
-לקנות מתנה בזמן|Buy the gift in time
-להחזיר את מה ששאלת|Return what you borrowed
-להביא את מה שהבטחת|Bring what you promised
-לרשום את הרעיון לפני שיברח|Write the idea down before it escapes
-לבדוק שיש כסף בתחבורה|Check your travel card balance
-לקחת תעודה מזהה|Take your ID
-לנקות את המשקפיים|Clean your glasses
-לנקות את מסך הטלפון|Wipe your phone screen
-לרוקן את הכיסים לפני כביסה|Empty pockets before laundry
-להשקות את העציץ|Water the plant
-לתת אוכל לחיית המחמד|Feed the pet
-להוציא את הכלב|Walk the dog
-לשים קרם הגנה|Put on sunscreen
-לקחת סוודר|Take a sweater
-לארוז משהו לנשנש|Pack a snack
-לבדוק את זמני האוטובוס|Check the bus times
-לשלוח את המיקום כשמגיעים|Share your location on arrival
-לכתוב שהגעת|Say you got there
-להוריד את הנעליים ולנוח|Shoes off and rest
-לסכם את היום בחיוך|End the day with a smile
-לסגור את היום על ירוק|Close the day well`,
+תכתוב שלושה דברים טובים מהיום|Write three good things from today
+תתכנן את מחר בשלוש שורות|Plan tomorrow in three lines
+תיקח הפסקה|Take a break
+תנשום עמוק שלוש פעמים|Three deep breaths
+תתמתח|Stretch
+תצא לאוויר|Step outside
+תסתכל רחוק מהמסך|Look away from the screen
+תפנה את השולחן|Clear the table
+תזרוק את הזבל בדרך|Take the trash on your way
+תוריד משהו אחד מהרשימה|Cross one thing off the list
+תעשה עכשיו את מה שלוקח שתי דקות|Do the two-minute thing now
+תפסיק לדחות את זה|Stop putting it off
+תקרא עשרה עמודים|Read ten pages
+תקשיב לשיר אהוב|Play a favorite song
+תחייך לאדם הראשון היום|Smile at the first person today
+תגיד תודה למישהו|Thank someone
+תבדוק דואר|Check the mail
+תענה למייל אחד|Answer one email
+תבטל מנוי שלא בשימוש|Cancel an unused subscription
+תעדכן את הטלפון|Update your phone
+תחליף סיסמה ישנה|Change an old password
+תבדוק תוקף של כרטיס|Check a card’s expiry date
+תבדוק תוקף של דרכון|Check your passport’s expiry
+תקבע את התור שנדחה|Book the appointment you postponed
+תאשר הגעה|RSVP
+תקנה מתנה בזמן|Buy the gift in time
+תחזיר את מה ששאלת|Return what you borrowed
+תביא את מה שהבטחת|Bring what you promised
+תרשום את הרעיון לפני שיברח|Write the idea down before it escapes
+תבדוק שיש כסף בתחבורה|Check your travel card balance
+תיקח תעודה מזהה|Take your ID
+תנקה את המשקפיים|Clean your glasses
+תנקה את מסך הטלפון|Wipe your phone screen
+תרוקן את הכיסים לפני כביסה|Empty pockets before laundry
+תשקה את העציץ|Water the plant
+תיתן אוכל לחיית המחמד|Feed the pet
+תוציא את הכלב|Walk the dog
+תשים קרם הגנה|Put on sunscreen
+תיקח סוודר|Take a sweater
+תארוז משהו לנשנש|Pack a snack
+תבדוק את זמני האוטובוס|Check the bus times
+תשלח את המיקום כשמגיעים|Share your location on arrival
+תכתוב שהגעת|Say you got there
+תוריד את הנעליים ותנוח|Shoes off and rest
+תסכם את היום בחיוך|End the day with a smile
+תסגור את היום על ירוק|Close the day well`,
 family:`
-להתקשר לאמא|Call mom
-להתקשר לאבא|Call dad
-להתקשר לסבתא|Call grandma
-להתקשר לסבא|Call grandpa
-לשלוח תמונה להורים|Send your parents a photo
-לשאול איך עבר היום|Ask how their day went
-לומר שאוהבים|Say I love you
-לחבק מישהו בבית|Hug someone at home
-לקבוע ארוחה משפחתית|Plan a family meal
-לבוא בזמן לארוחת שישי|Be on time for Friday dinner
-להביא משהו לארוחה|Bring something to dinner
-לעזור לערוך שולחן|Help set the table
-לפנות את הצלחת|Clear your plate
-להדיח כלים בלי שיבקשו|Do the dishes unasked
-להוציא זבל לפני שמזכירים|Take out the trash before being told
-לברך על יום ההולדת|Send birthday wishes
-לקנות מתנה למשפחה|Buy a family gift
-לבדוק מתי ימי ההולדת הקרובים|Check upcoming birthdays
-לשאול אם צריך משהו מהסופר|Ask if they need anything from the store
-להסיע כשמבקשים|Give the ride
-לאסוף את הילדים|Pick up the kids
-להביא את הילדים בזמן|Drop the kids off on time
-לבדוק שיעורי בית עם הילדים|Check homework with the kids
-לקרוא סיפור לפני השינה|Read a bedtime story
-לשחק רבע שעה בלי טלפון|Play fifteen minutes, no phone
-להכין כריך לבית הספר|Make the school sandwich
-לארוז בקבוק מים לילד|Pack the kid’s water
-לחתום על האישור|Sign the school form
-לשלם על החוג|Pay for the class
-לבוא לאסיפת הורים|Go to the parents’ meeting
-לשאול את אחותך מה נשמע|Check in with your sister
-לשאול את אחיך מה נשמע|Check in with your brother
-להציק לאחים קצת|Bother your siblings a little
-להחזיר את המטען של אחותך|Return your sister’s charger
-לא לאכול את השארית של מישהו|Leave that leftover alone
-לשאול את הדודה מה שלומה|Ask how your aunt is
-לשלוח ד״ש לבני הדודים|Say hi to the cousins
-לתאם ביקור אצל סבתא|Arrange a visit to grandma
-להביא פרחים הביתה|Bring flowers home
-להכין קפה למישהו|Make someone a coffee
-להגיד תודה על האוכל|Say thanks for the meal
-להתנצל ראשון|Apologize first
-לוותר על הוויכוח הקטן|Let the small argument go
-להקשיב בלי לתקן|Listen without fixing
-לשאול מה היה הכי כיף היום|Ask what the best part was
-לקבוע ערב משחקים|Plan a game night
-לבחור סרט לכולם|Pick a movie for everyone
-לצאת לטיול משפחתי|Go on a family walk
-לצלם תמונה של כולם|Take a photo of everyone
-להדפיס תמונה להורים|Print a photo for your parents
-לבקש מתכון מסבתא|Ask grandma for a recipe
-לשמוע סיפור מסבא|Hear a story from grandpa
-לעזור להורים עם הטלפון|Help your parents with their phone
-להזכיר להורים תרופה|Remind your parents about medicine
-ללוות לתור לרופא|Go along to the doctor
-לשאול אם ישנו טוב|Ask if they slept well
-להשאיר פתק על המקרר|Leave a note on the fridge
-לשלוח לב בלי סיבה|Send a heart for no reason
-להודיע שחוזרים מאוחר|Say you’ll be late
-להודיע שהגעת בשלום|Say you arrived safely
-לענות להורים, גם קצר|Reply to your parents, even briefly
-לא להשאיר את ההורים על וי כחול|Don’t leave your parents on read
-להצטרף לקבוצה המשפחתית לרגע|Drop into the family group
-לשאול מי צריך עזרה|Ask who needs help
-לקפל כביסה ביחד|Fold laundry together
-לבשל ביחד|Cook together
-ללמד את הילד משהו קטן|Teach your kid something small
-לשבח את הילד על מאמץ|Praise your kid’s effort
-לתת מחמאה לבן או בת הזוג|Compliment your partner
-לקבוע זמן רק לשניכם|Set time for just you two
-לזכור את יום הנישואין|Remember your anniversary
-להביא את מה שביקשו|Bring what they asked for
-לטפל בחיית המחמד ביחד|Care for the pet together
-לשאול את ההורים איך הבריאות|Ask your parents about their health
-להזמין את ההורים אליך|Invite your parents over
-לעזור לסבתא בקניות|Help grandma shop
-לתקן משהו בבית ההורים|Fix something at your parents’
-לשלוח לאמא שיר|Send mom a song
-לשלוח לאבא בדיחה|Send dad a joke
-לתאם את החג|Plan the holiday
-לשאול מה להביא לחג|Ask what to bring for the holiday
-להתקשר לפני שבת|Call before Shabbat
-לבקש עזרה כשצריך|Ask for help when you need it
-לספר להם משהו טוב שקרה|Tell them something good
-לשאול את הילדים מי החבר החדש|Ask the kids about new friends
-להשאיר את הטלפון מחוץ לשולחן|No phones at the table
-להגיד בוקר טוב לכולם|Say good morning to everyone
-להגיד לילה טוב|Say good night
-לאסוף את הדואר להורים|Get your parents’ mail
-לדאוג למתנה ליום האם|Sort out Mother’s Day
-לדאוג למתנה ליום האב|Sort out Father’s Day
-לבדוק מה עם הקרוב שלא שמעת ממנו|Check on a quiet relative
-להזכיר מי אוסף היום|Remind who does pickup today
-להחליט מה אוכלים בערב|Decide what’s for dinner
-להחזיר קופסאות לאמא|Return mom’s containers
-להביא ממתק קטן|Bring a small treat
-לפרגן לאח על משהו|Cheer your sibling on
-לשאול את אבא על העבודה|Ask dad about work
-לשאול את אמא על עצמה|Ask mom about herself
-לבלות שעה בלי לו״ז|Spend an unplanned hour together`,
+תתקשר לאמא|Call mom
+תתקשר לאבא|Call dad
+תתקשר לסבתא|Call grandma
+תתקשר לסבא|Call grandpa
+תשלח תמונה להורים|Send your parents a photo
+תשאל איך עבר היום|Ask how their day went
+תגיד שאוהבים|Say I love you
+תחבק מישהו בבית|Hug someone at home
+תקבע ארוחה משפחתית|Plan a family meal
+תבוא בזמן לארוחת שישי|Be on time for Friday dinner
+תביא משהו לארוחה|Bring something to dinner
+תעזור לערוך שולחן|Help set the table
+תפנה את הצלחת|Clear your plate
+תדיח כלים בלי שיבקשו|Do the dishes unasked
+תוציא זבל לפני שמזכירים|Take out the trash before being told
+תברך על יום ההולדת|Send birthday wishes
+תקנה מתנה למשפחה|Buy a family gift
+תבדוק מתי ימי ההולדת הקרובים|Check upcoming birthdays
+תשאל אם צריך משהו מהסופר|Ask if they need anything from the store
+תסיע כשמבקשים|Give the ride
+תאסוף את הילדים|Pick up the kids
+תביא את הילדים בזמן|Drop the kids off on time
+תבדוק שיעורי בית עם הילדים|Check homework with the kids
+תקרא סיפור לפני השינה|Read a bedtime story
+תשחק רבע שעה בלי טלפון|Play fifteen minutes, no phone
+תכין כריך לבית הספר|Make the school sandwich
+תארוז בקבוק מים לילד|Pack the kid’s water
+תחתום על האישור|Sign the school form
+תשלם על החוג|Pay for the class
+תבוא לאסיפת הורים|Go to the parents’ meeting
+תשאל את אחותך מה נשמע|Check in with your sister
+תשאל את אחיך מה נשמע|Check in with your brother
+תציק לאחים קצת|Bother your siblings a little
+תחזיר את המטען של אחותך|Return your sister’s charger
+אל תאכל את השארית של מישהו|Leave that leftover alone
+תשאל את הדודה מה שלומה|Ask how your aunt is
+תשלח ד״ש לבני הדודים|Say hi to the cousins
+תתאם ביקור אצל סבתא|Arrange a visit to grandma
+תביא פרחים הביתה|Bring flowers home
+תכין קפה למישהו|Make someone a coffee
+תגיד תודה על האוכל|Say thanks for the meal
+תתנצל ראשון|Apologize first
+תוותר על הוויכוח הקטן|Let the small argument go
+תקשיב בלי לתקן|Listen without fixing
+תשאל מה היה הכי כיף היום|Ask what the best part was
+תקבע ערב משחקים|Plan a game night
+תבחר סרט לכולם|Pick a movie for everyone
+תצא לטיול משפחתי|Go on a family walk
+תצלם תמונה של כולם|Take a photo of everyone
+תדפיס תמונה להורים|Print a photo for your parents
+תבקש מתכון מסבתא|Ask grandma for a recipe
+תשמע סיפור מסבא|Hear a story from grandpa
+תעזור להורים עם הטלפון|Help your parents with their phone
+תזכיר להורים תרופה|Remind your parents about medicine
+תלווה לתור לרופא|Go along to the doctor
+תשאל אם ישנו טוב|Ask if they slept well
+תשאיר פתק על המקרר|Leave a note on the fridge
+תשלח לב בלי סיבה|Send a heart for no reason
+תודיע שחוזרים מאוחר|Say you’ll be late
+תודיע שהגעת בשלום|Say you arrived safely
+תענה להורים, גם קצר|Reply to your parents, even briefly
+אל תשאיר את ההורים על וי כחול|Don’t leave your parents on read
+תצטרף לקבוצה המשפחתית לרגע|Drop into the family group
+תשאל מי צריך עזרה|Ask who needs help
+תקפל כביסה ביחד|Fold laundry together
+תבשל ביחד|Cook together
+תלמד את הילד משהו קטן|Teach your kid something small
+תשבח את הילד על מאמץ|Praise your kid’s effort
+תיתן מחמאה לבן או בת הזוג|Compliment your partner
+תקבע זמן רק לשניכם|Set time for just you two
+תזכור את יום הנישואין|Remember your anniversary
+תביא את מה שביקשו|Bring what they asked for
+תטפל בחיית המחמד ביחד|Care for the pet together
+תשאל את ההורים איך הבריאות|Ask your parents about their health
+תזמין את ההורים אליך|Invite your parents over
+תעזור לסבתא בקניות|Help grandma shop
+תתקן משהו בבית ההורים|Fix something at your parents’
+תשלח לאמא שיר|Send mom a song
+תשלח לאבא בדיחה|Send dad a joke
+תתאם את החג|Plan the holiday
+תשאל מה להביא לחג|Ask what to bring for the holiday
+תתקשר לפני שבת|Call before Shabbat
+תבקש עזרה כשצריך|Ask for help when you need it
+תספר להם משהו טוב שקרה|Tell them something good
+תשאל את הילדים מי החבר החדש|Ask the kids about new friends
+תשאיר את הטלפון מחוץ לשולחן|No phones at the table
+תגיד בוקר טוב לכולם|Say good morning to everyone
+תגיד לילה טוב|Say good night
+תאסוף את הדואר להורים|Get your parents’ mail
+תדאג למתנה ליום האם|Sort out Mother’s Day
+תדאג למתנה ליום האב|Sort out Father’s Day
+תבדוק מה עם הקרוב שלא שמעת ממנו|Check on a quiet relative
+תזכיר מי אוסף היום|Remind who does pickup today
+תחליט מה אוכלים בערב|Decide what’s for dinner
+תחזיר קופסאות לאמא|Return mom’s containers
+תביא ממתק קטן|Bring a small treat
+תפרגן לאח על משהו|Cheer your sibling on
+תשאל את אבא על העבודה|Ask dad about work
+תשאל את אמא על עצמה|Ask mom about herself
+תבלה שעה בלי לו״ז|Spend an unplanned hour together`,
 friends:`
 מה קורה איתך?|How are you doing?
 מזמן לא דיברנו, מתי קפה?|It’s been a while, coffee?
 יש תוכניות לסופ״ש?|Any weekend plans?
 בא לך להיפגש היום?|Want to meet today?
 בא לך להיפגש השבוע?|Free to meet this week?
-לקבוע תאריך, לא רק ״חייבים״|Set a date, not just “we should”
-לפתוח קבוצה ולסגור תוכנית|Open a group and make a plan
+תקבע תאריך, לא רק ״חייבים״|Set a date, not just “we should”
+תפתח קבוצה ותסגור תוכנית|Open a group and make a plan
 יוצאים הערב?|Going out tonight?
 סרט אצלי?|Movie at my place?
 פיצה עליי|Pizza is on me
@@ -894,8 +894,8 @@ friends:`
 המלצה לסדרה, עכשיו|I need a show to watch, now
 ראית את זה?|Did you see this?
 איפה הממים?|Where are the memes?
-לשלוח לחבר מם|Send a friend a meme
-לענות להודעה שענית לה רק בראש|Answer the message you answered in your head
+תשלח לחבר מם|Send a friend a meme
+תענה להודעה שענית לה רק בראש|Answer the message you answered in your head
 שני וי כחולים ואפס תשובה, נו?|Two blue ticks, no answer, well?
 חשבתי עליך, זהו|Thinking of you, that’s all
 התגעגעתי|I missed you
@@ -908,30 +908,30 @@ friends:`
 איך עבר השבוע?|How was your week?
 ישנת בכלל?|Did you even sleep?
 אכלת היום משהו אמיתי?|Had a real meal today?
-לשתות מים, זו פקודה חברית|Drink water, friendly order
-להגיע בזמן, בפעם הזאת|Be on time, this once
+תשתה מים, זו פקודה חברית|Drink water, friendly order
+תגיע בזמן, בפעם הזאת|Be on time, this once
 אני מאחר בעשר דקות|Running ten minutes late
 יצאתי|On my way
 איפה אתם?|Where are you all?
 שומרים לך מקום|Saving you a seat
-להביא את הדבר ששכחת|Bring the thing you forgot
-להחזיר לי את הספר|Give me back my book
-להחזיר לי את המטען|Give me back my charger
-להעביר את הכסף על אתמול|Send the money for yesterday
+תביא את הדבר ששכחת|Bring the thing you forgot
+תחזיר לי את הספר|Give me back my book
+תחזיר לי את המטען|Give me back my charger
+תעביר את הכסף על אתמול|Send the money for yesterday
 מי משלם הפעם?|Who’s paying this time?
 מזל טוב!|Happy birthday!
 מחר יום הולדת של מישהו, לא לשכוח|Someone’s birthday tomorrow, don’t forget
-להתחלק במתנה?|Split a gift?
-לאשר הגעה לאירוע|Confirm you’re coming
+תתחלק במתנה?|Split a gift?
+תאשר הגעה לאירוע|Confirm you’re coming
 מה לובשים?|What are we wearing?
 מי אוסף את מי?|Who’s picking up who?
-לא לבטל ברגע האחרון|No last-minute cancelling
+אל תבטל ברגע האחרון|No last-minute cancelling
 מתאמנים ביחד?|Train together?
 ריצה בבוקר?|Morning run?
 לומדים ביחד?|Study together?
 קפה של בוקר?|Morning coffee?
 צהריים ביחד?|Lunch together?
-להתקשר אליי כשאפשר|Call me when you can
+תתקשר אליי כשאפשר|Call me when you can
 יש לי חדשות|I’ve got news
 צריך עצה ממך|I need your advice
 אני פה אם צריך|I’m here if you need
@@ -941,273 +941,273 @@ friends:`
 עבר היום הקשה?|Did the hard day pass?
 גאה בך|Proud of you
 סיפרת לי שתעשה את זה, נו?|You said you’d do it, so?
-לקום! אני כבר ער|Get up! I’m already up
-לישון, מחר נדבר|Sleep, talk tomorrow
-לילה טוב, ולכבות את המסך|Good night, screen off
+תקום! אני כבר ער|Get up! I’m already up
+תישן, מחר נדבר|Sleep, talk tomorrow
+לילה טוב, ותכבה את המסך|Good night, screen off
 בוקר טוב, חבר|Good morning, friend
 שבוע טוב!|Have a good week!
 שבת שלום|Shabbat shalom
 חג שמח!|Happy holiday!
-לשלוח את התמונות מאתמול|Send yesterday’s photos
-למחוק את התמונה הזאת, בבקשה|Please delete that photo
+תשלח את התמונות מאתמול|Send yesterday’s photos
+תמחק את התמונה הזאת, בבקשה|Please delete that photo
 זוכר את הפעם ההיא?|Remember that time?
 בא לך לבשל משהו ביחד?|Cook something together?
 יש מקום חדש שחייבים לנסות|A new place we have to try
 הופעה בחודש הבא, קונים?|Show next month, buying?
-לתכנן חופשה|Plan a trip
-לבדוק מי פנוי בחמישי|Check who’s free Thursday
+תתכנן חופשה|Plan a trip
+תבדוק מי פנוי בחמישי|Check who’s free Thursday
 מתי באים לבקר?|When are you visiting?
 עזרה בהובלה? בתמורה לפיצה|Help me move? Pizza included
-להשאיר לי חתיכה|Save me a piece
-לא לספר, אבל...|Don’t tell, but…
+תשאיר לי חתיכה|Save me a piece
+אל תספר, אבל...|Don’t tell, but…
 ניצחתי, לתעד|I won, write it down
 נקמה במשחק, מתי?|Rematch, when?
 עדכון קטן: אני בסדר|Small update: I’m fine
 תגיד כשהגעת הביתה|Text me when you’re home
-לנהוג בזהירות|Drive safe
-להתלבש חם|Dress warm
-לקחת הפסקה מהעבודה|Take a break from work
-לצאת לאוויר, זה חינם|Go outside, it’s free
+תנהג בזהירות|Drive safe
+תתלבש חם|Dress warm
+תיקח הפסקה מהעבודה|Take a break from work
+תצא לאוויר, זה חינם|Go outside, it’s free
 מה למדת היום?|What did you learn today?
 דבר טוב אחד מהיום, לשתף|Share one good thing
 בא לי לצחוק, ספר משהו|I need a laugh, tell me something
-להכיר לי את החבר החדש|Introduce me to the new friend
-לקבוע את המפגש הבא לפני שהולכים|Book the next hangout before leaving
+תכיר לי את החבר החדש|Introduce me to the new friend
+תקבע את המפגש הבא לפני שהולכים|Book the next hangout before leaving
 אין כמוך|There’s no one like you
-להגיד שכיף איתך|Say you love their company`,
+תגיד שכיף איתך|Say you love their company`,
 study:`
-לפתוח את הספר. רק לפתוח|Open the book. Just open it
-ללמוד 25 דקות ברצף|Study 25 minutes straight
+תפתח את הספר. רק לפתוח|Open the book. Just open it
+תלמד 25 דקות ברצף|Study 25 minutes straight
 הפסקה של חמש דקות|Five-minute break
-לשים את הטלפון בחדר אחר|Put the phone in another room
-לבחור נושא אחד להיום|Pick one topic for today
-לסכם את ההרצאה|Summarize the lecture
-לעבור על הסיכום מאתמול|Review yesterday’s notes
-לפתור שלוש שאלות|Solve three questions
-לפתור מבחן משנה שעברה|Do last year’s exam
-לסמן מה לא ברור|Mark what’s unclear
-לשאול את המרצה|Ask the lecturer
-לשלוח מייל למתרגל|Email the tutor
-להגיש את התרגיל|Submit the assignment
-לבדוק מה תאריך ההגשה|Check the due date
-להתחיל את העבודה היום|Start the paper today
-לכתוב פסקה אחת|Write one paragraph
-לכתוב את הפתיחה|Write the introduction
-לכתוב את המסקנות|Write the conclusion
-להגיה לפני הגשה|Proofread before submitting
-לבדוק את המקורות|Check your sources
-לשמור גיבוי לקובץ|Back up the file
-להדפיס את מה שצריך|Print what you need
-להביא מחשבון|Bring a calculator
-להביא תעודה למבחן|Bring ID to the exam
-להגיע מוקדם למבחן|Arrive early for the exam
-לישון טוב לפני המבחן|Sleep well before the exam
-לאכול לפני המבחן|Eat before the exam
-לקרוא את כל השאלות לפני שמתחילים|Read all questions first
-לחלק את הזמן במבחן|Pace yourself in the exam
-לבדוק תשובות לפני שמגישים|Check answers before handing in
-ללמוד עשר מילים חדשות|Learn ten new words
-לתרגל שפה רבע שעה|Practice a language for 15 minutes
-לחזור על כרטיסיות|Review your flashcards
-להכין כרטיסיות|Make flashcards
-להסביר את החומר בקול|Explain it out loud
-ללמד מישהו את הנושא|Teach someone the topic
-לצפות בהרצאה שפספסת|Watch the lecture you missed
-להשלים סיכום מחבר|Get notes from a friend
-לקרוא את המאמר|Read the article
-לקרוא עשרה עמודים מהחומר|Read ten pages of material
-לסדר את שולחן הלימוד|Tidy your desk
-להכין בקבוק מים לפני|Water on the desk first
-לסגור טאבים מיותרים|Close extra tabs
-לכבות התראות בזמן לימוד|Mute notifications while studying
-להשמיע מוזיקה שקטה|Put on quiet music
-לתכנן את שבוע הלימודים|Plan the study week
-לפרק את המשימה לשלבים|Break the task into steps
-להתחיל מהקשה|Start with the hardest
-לסיים משהו קטן קודם|Finish something small first
-לרשום מה הספקת|Write down what you got done
-לפרגן לעצמך על שעה של לימוד|Credit yourself for an hour of study
-להירשם לקורס|Register for the course
-לבדוק את מערכת השעות|Check the timetable
-לשלם שכר לימוד|Pay tuition
-להחזיר ספר לספרייה|Return the library book
-להאריך השאלה|Renew the loan
-להזמין חדר לימוד|Book a study room
-לקבוע לימוד עם חבר|Set a study session with a friend
-להצטרף לקבוצת הלימוד|Join the study group
-לשתף את הסיכום שלך|Share your summary
-להגיע לשיעור בזמן|Be on time for class
-להביא את המחברת|Bring your notebook
-להטעין את המחשב|Charge the laptop
-לשבת זקוף|Sit up straight
-להסתכל החוצה לדקה|Look outside for a minute
-לקום ולהתמתח בין פרקים|Stretch between chapters
-לא לדחות למחר|Don’t push it to tomorrow
+תשים את הטלפון בחדר אחר|Put the phone in another room
+תבחר נושא אחד להיום|Pick one topic for today
+תסכם את ההרצאה|Summarize the lecture
+תעבור על הסיכום מאתמול|Review yesterday’s notes
+תפתור שלוש שאלות|Solve three questions
+תפתור מבחן משנה שעברה|Do last year’s exam
+תסמן מה לא ברור|Mark what’s unclear
+תשאל את המרצה|Ask the lecturer
+תשלח מייל למתרגל|Email the tutor
+תגיש את התרגיל|Submit the assignment
+תבדוק מה תאריך ההגשה|Check the due date
+תתחיל את העבודה היום|Start the paper today
+תכתוב פסקה אחת|Write one paragraph
+תכתוב את הפתיחה|Write the introduction
+תכתוב את המסקנות|Write the conclusion
+תגיה לפני הגשה|Proofread before submitting
+תבדוק את המקורות|Check your sources
+תשמור גיבוי לקובץ|Back up the file
+תדפיס את מה שצריך|Print what you need
+תביא מחשבון|Bring a calculator
+תביא תעודה למבחן|Bring ID to the exam
+תגיע מוקדם למבחן|Arrive early for the exam
+תישן טוב לפני המבחן|Sleep well before the exam
+תאכל לפני המבחן|Eat before the exam
+תקרא את כל השאלות לפני שמתחילים|Read all questions first
+תחלק את הזמן במבחן|Pace yourself in the exam
+תבדוק תשובות לפני שמגישים|Check answers before handing in
+תלמד עשר מילים חדשות|Learn ten new words
+תתרגל שפה רבע שעה|Practice a language for 15 minutes
+תחזור על כרטיסיות|Review your flashcards
+תכין כרטיסיות|Make flashcards
+תסביר את החומר בקול|Explain it out loud
+תלמד מישהו את הנושא|Teach someone the topic
+תצפה בהרצאה שפספסת|Watch the lecture you missed
+תשלים סיכום מחבר|Get notes from a friend
+תקרא את המאמר|Read the article
+תקרא עשרה עמודים מהחומר|Read ten pages of material
+תסדר את שולחן הלימוד|Tidy your desk
+תכין בקבוק מים לפני|Water on the desk first
+תסגור טאבים מיותרים|Close extra tabs
+תכבה התראות בזמן לימוד|Mute notifications while studying
+תשמיע מוזיקה שקטה|Put on quiet music
+תתכנן את שבוע הלימודים|Plan the study week
+תפרק את המשימה לשלבים|Break the task into steps
+תתחיל מהקשה|Start with the hardest
+תסיים משהו קטן קודם|Finish something small first
+תרשום מה הספקת|Write down what you got done
+תפרגן לעצמך על שעה של לימוד|Credit yourself for an hour of study
+תירשם לקורס|Register for the course
+תבדוק את מערכת השעות|Check the timetable
+תשלם שכר לימוד|Pay tuition
+תחזיר ספר לספרייה|Return the library book
+תאריך השאלה|Renew the loan
+תזמין חדר לימוד|Book a study room
+תקבע לימוד עם חבר|Set a study session with a friend
+תצטרף לקבוצת הלימוד|Join the study group
+תשתף את הסיכום שלך|Share your summary
+תגיע לשיעור בזמן|Be on time for class
+תביא את המחברת|Bring your notebook
+תטעין את המחשב|Charge the laptop
+תשב זקוף|Sit up straight
+תסתכל החוצה לדקה|Look outside for a minute
+תקום ותתמתח בין פרקים|Stretch between chapters
+אל תדחה למחר|Don’t push it to tomorrow
 רק עמוד אחד, ואז נראה|Just one page, then see
 ציון אחד לא מגדיר אותך|One grade doesn’t define you
 גם חצי שעה נחשבת|Half an hour counts too
 מחר תודה לעצמך|Tomorrow you’ll thank yourself
-לבדוק את הציון|Check your grade
-לערער אם צריך|Appeal if you need to
-לעבור על הטעויות|Go over the mistakes
-לשמור חומר בתיקייה מסודרת|File your material
-לתת שם ברור לקבצים|Name your files clearly
-לבדוק את אתר הקורס|Check the course site
-לקרוא את ההנחיות שוב|Reread the instructions
-לשאול בפורום|Ask on the forum
-להתחיל להתכונן שבוע לפני|Start preparing a week ahead
-לעשות מפת מושגים|Draw a mind map
-לשנן את הנוסחאות|Memorize the formulas
-להכין דף נוסחאות|Make a formula sheet
-לתרגל את המצגת|Rehearse the presentation
-להכין את השקפים|Make the slides
-לתזמן את המצגת|Time your talk
-לבדוק שהמצגת נפתחת|Check the slides open
-לדבר לאט בהצגה|Speak slowly when presenting
-לקרוא ספר לא מהחומר|Read something just for you
-ללמוד משהו חדש היום|Learn one new thing today
-לשמוע פודקאסט לימודי|Play an educational podcast
-לתרגל הקלדה|Practice typing
-לתרגל נגינה|Practice your instrument
-לכתוב את מה שלמדת בשלוש שורות|Write what you learned in three lines
-לקבוע מטרה לסמסטר|Set a goal for the term
-לבדוק מלגות|Look for scholarships
-לפגוש יועץ לימודים|See an academic advisor
-לסגור את המחשב בשעה קבועה|Shut the laptop at a set time
-לישון, המוח מסדר בלילה|Sleep, the brain files things at night
-לסגור את המחברת ולהגיד כל הכבוד|Close the notebook, well done`,
+תבדוק את הציון|Check your grade
+תערער אם צריך|Appeal if you need to
+תעבור על הטעויות|Go over the mistakes
+תשמור חומר בתיקייה מסודרת|File your material
+תיתן שם ברור לקבצים|Name your files clearly
+תבדוק את אתר הקורס|Check the course site
+תקרא את ההנחיות שוב|Reread the instructions
+תשאל בפורום|Ask on the forum
+תתחיל להתכונן שבוע לפני|Start preparing a week ahead
+תעשה מפת מושגים|Draw a mind map
+תשנן את הנוסחאות|Memorize the formulas
+תכין דף נוסחאות|Make a formula sheet
+תתרגל את המצגת|Rehearse the presentation
+תכין את השקפים|Make the slides
+תתזמן את המצגת|Time your talk
+תבדוק שהמצגת נפתחת|Check the slides open
+תדבר לאט בהצגה|Speak slowly when presenting
+תקרא ספר לא מהחומר|Read something just for you
+תלמד משהו חדש היום|Learn one new thing today
+תשמע פודקאסט לימודי|Play an educational podcast
+תתרגל הקלדה|Practice typing
+תתרגל נגינה|Practice your instrument
+תכתוב את מה שלמדת בשלוש שורות|Write what you learned in three lines
+תקבע מטרה לסמסטר|Set a goal for the term
+תבדוק מלגות|Look for scholarships
+תפגוש יועץ לימודים|See an academic advisor
+תסגור את המחשב בשעה קבועה|Shut the laptop at a set time
+תישן, המוח מסדר בלילה|Sleep, the brain files things at night
+תסגור את המחברת ותגיד כל הכבוד|Close the notebook, well done`,
 work:`
-לבדוק את היומן|Check the calendar
-לבחור שלוש משימות להיום|Pick three tasks for today
-להתחיל מהמשימה הגדולה|Start with the big task
-לענות למיילים דחופים|Answer urgent emails
-לסגור את המייל לשעה|Close email for an hour
-להיכנס לפגישה בזמן|Join the meeting on time
+תבדוק את היומן|Check the calendar
+תבחר שלוש משימות להיום|Pick three tasks for today
+תתחיל מהמשימה הגדולה|Start with the big task
+תענה למיילים דחופים|Answer urgent emails
+תסגור את המייל לשעה|Close email for an hour
+תיכנס לפגישה בזמן|Join the meeting on time
 עוד חמש דקות פגישה|Meeting in five minutes
-להכין נקודות לפגישה|Prepare points for the meeting
-לשלוח סיכום פגישה|Send the meeting summary
-לקבוע פגישת המשך|Book the follow-up
-לבטל פגישה מיותרת|Cancel a needless meeting
-להדליק מצלמה|Turn the camera on
-להשתיק את המיקרופון|Mute your mic
-לעדכן את הסטטוס|Update your status
-לשלוח את הדוח|Send the report
-לשלוח את הצעת המחיר|Send the quote
-לשלוח חשבונית|Send the invoice
-לבדוק תשלום שלא הגיע|Chase the missing payment
-למלא שעות|Fill in your hours
-להגיש החזר הוצאות|File your expenses
-לבקש חופשה|Request time off
-לבדוק תלוש משכורת|Check your payslip
-לעקוב אחרי הלקוח|Follow up with the client
-להתקשר ללקוח|Call the client
-להודות ללקוח|Thank the client
-לענות לשאלה של הצוות|Answer the team’s question
-לעדכן את המנהל|Update your manager
-לבקש משוב|Ask for feedback
-לתת משוב טוב|Give good feedback
-לפרגן לעמית|Praise a colleague
-להביא קפה לעמית|Bring a colleague coffee
-לאכול צהריים, לא מול המסך|Lunch away from the screen
+תכין נקודות לפגישה|Prepare points for the meeting
+תשלח סיכום פגישה|Send the meeting summary
+תקבע פגישת המשך|Book the follow-up
+תבטל פגישה מיותרת|Cancel a needless meeting
+תדליק מצלמה|Turn the camera on
+תשתיק את המיקרופון|Mute your mic
+תעדכן את הסטטוס|Update your status
+תשלח את הדוח|Send the report
+תשלח את הצעת המחיר|Send the quote
+תשלח חשבונית|Send the invoice
+תבדוק תשלום שלא הגיע|Chase the missing payment
+תמלא שעות|Fill in your hours
+תגיש החזר הוצאות|File your expenses
+תבקש חופשה|Request time off
+תבדוק תלוש משכורת|Check your payslip
+תעקוב אחרי הלקוח|Follow up with the client
+תתקשר ללקוח|Call the client
+תודה ללקוח|Thank the client
+תענה לשאלה של הצוות|Answer the team’s question
+תעדכן את המנהל|Update your manager
+תבקש משוב|Ask for feedback
+תיתן משוב טוב|Give good feedback
+תפרגן לעמית|Praise a colleague
+תביא קפה לעמית|Bring a colleague coffee
+תאכל צהריים, לא מול המסך|Lunch away from the screen
 הפסקת קפה|Coffee break
-לקום מהכיסא|Get up from the chair
-לשתות מים בעבודה|Drink water at work
-להתמתח ליד השולחן|Stretch at your desk
-להוריד כתפיים|Drop your shoulders
-להסתכל רחוק עשרים שניות|Look far for twenty seconds
-לשמור את הקובץ|Save the file
-לגבות את העבודה|Back up your work
-לעדכן את רשימת המשימות|Update the task list
-לסגור משימה פתוחה|Close an open task
-להעביר משימה למי שמתאים|Delegate a task
-להגיד לא בנימוס|Say no, politely
-לשאול לפני שמנחשים|Ask before guessing
-לכתוב מה תקוע|Write down what’s blocked
-לבקש עזרה|Ask for help
-לבדוק דדליין|Check the deadline
-להתחיל את המצגת|Start the deck
-לבדוק שגיאות לפני שליחה|Proofread before sending
-לצרף את הקובץ לפני ששולחים|Attach the file before sending
-לבדוק את הנמענים|Check the recipients
-לא לענות בכעס|Don’t reply angry
-לחכות שעה לפני המייל הזה|Wait an hour before that email
-לסדר את שולחן העבודה|Tidy your work desk
-לסגור טאבים|Close tabs
-לנקות את תיבת הדואר|Clear the inbox
-לתכנן את מחר|Plan tomorrow
-לתכנן את השבוע|Plan the week
-לסכם את השבוע|Wrap up the week
-לרשום הישג מהיום|Note today’s win
-לעדכן קורות חיים|Update your CV
-ללמוד כלי חדש|Learn a new tool
-לקרוא משהו מקצועי|Read something professional
-לשלוח הודעה לאיש קשר ישן|Message an old contact
-להתכונן לשיחה השנתית|Prepare for the review
-לבקש העלאה|Ask for that raise
-להגיע בזמן לעבודה|Get to work on time
-לקחת תג כניסה|Take your entry badge
-לקחת מחשב נייד|Take your laptop
-לקחת מטען למחשב|Take the laptop charger
-להזמין ציוד שחסר|Order missing supplies
-לבדוק את הקופה|Check the register
-לספור מלאי|Count the stock
-להזמין סחורה|Order stock
-לפתוח את המשמרת|Open the shift
-לסגור את המשמרת|Close the shift
-לבדוק את סידור העבודה|Check the shift schedule
-למסור משמרת מסודרת|Hand over the shift properly
-להחליף משמרת עם מישהו|Swap a shift
-להביא מדים נקיים|Bring a clean uniform
-לנעול בסוף היום|Lock up at the end
-לכבות את המחשב|Shut down the computer
-לסיים לעבוד בזמן|Finish on time
-להשתיק התראות עבודה בערב|Mute work alerts tonight
-לא לבדוק מייל במיטה|No email in bed
+תקום מהכיסא|Get up from the chair
+תשתה מים בעבודה|Drink water at work
+תתמתח ליד השולחן|Stretch at your desk
+תוריד כתפיים|Drop your shoulders
+תסתכל רחוק עשרים שניות|Look far for twenty seconds
+תשמור את הקובץ|Save the file
+תגבה את העבודה|Back up your work
+תעדכן את רשימת המשימות|Update the task list
+תסגור משימה פתוחה|Close an open task
+תעביר משימה למי שמתאים|Delegate a task
+תגיד לא בנימוס|Say no, politely
+תשאל לפני שמנחשים|Ask before guessing
+תכתוב מה תקוע|Write down what’s blocked
+תבקש עזרה|Ask for help
+תבדוק דדליין|Check the deadline
+תתחיל את המצגת|Start the deck
+תבדוק שגיאות לפני שליחה|Proofread before sending
+תצרף את הקובץ לפני ששולחים|Attach the file before sending
+תבדוק את הנמענים|Check the recipients
+אל תענה בכעס|Don’t reply angry
+תחכה שעה לפני המייל הזה|Wait an hour before that email
+תסדר את שולחן העבודה|Tidy your work desk
+תסגור טאבים|Close tabs
+תנקה את תיבת הדואר|Clear the inbox
+תתכנן את מחר|Plan tomorrow
+תתכנן את השבוע|Plan the week
+תסכם את השבוע|Wrap up the week
+תרשום הישג מהיום|Note today’s win
+תעדכן קורות חיים|Update your CV
+תלמד כלי חדש|Learn a new tool
+תקרא משהו מקצועי|Read something professional
+תשלח הודעה לאיש קשר ישן|Message an old contact
+תתכונן לשיחה השנתית|Prepare for the review
+תבקש העלאה|Ask for that raise
+תגיע בזמן לעבודה|Get to work on time
+תיקח תג כניסה|Take your entry badge
+תיקח מחשב נייד|Take your laptop
+תיקח מטען למחשב|Take the laptop charger
+תזמין ציוד שחסר|Order missing supplies
+תבדוק את הקופה|Check the register
+תספור מלאי|Count the stock
+תזמין סחורה|Order stock
+תפתח את המשמרת|Open the shift
+תסגור את המשמרת|Close the shift
+תבדוק את סידור העבודה|Check the shift schedule
+תמסור משמרת מסודרת|Hand over the shift properly
+תחליף משמרת עם מישהו|Swap a shift
+תביא מדים נקיים|Bring a clean uniform
+תנעל בסוף היום|Lock up at the end
+תכבה את המחשב|Shut down the computer
+תסיים לעבוד בזמן|Finish on time
+תשתיק התראות עבודה בערב|Mute work alerts tonight
+אל תבדוק מייל במיטה|No email in bed
 העבודה תחכה גם מחר|Work will still be there tomorrow
 עשית מספיק היום|You did enough today
-לצאת להפסקה אמיתית|Take a real break
-לאחל בוקר טוב לצוות|Wish the team good morning
-לברך עמית ביום הולדת|Wish a colleague happy birthday
-לקבל את העובד החדש|Welcome the new person
-לתאם אירוע צוות|Plan a team event
-לתרום למתנה משותפת|Chip in for the group gift
-להחזיר את הציוד ששאלת|Return borrowed equipment
-לבדוק שהמדפסת לא תפוסה|Collect your printout
-לחגוג סיום פרויקט|Celebrate finishing the project
-לנשום לפני השיחה הבאה|Breathe before the next call
-לתעד את ההחלטות|Write down the decisions
-להגיד תודה לצוות|Thank the team`,
+תצא להפסקה אמיתית|Take a real break
+תאחל בוקר טוב לצוות|Wish the team good morning
+תברך עמית ביום הולדת|Wish a colleague happy birthday
+תקבל את העובד החדש|Welcome the new person
+תתאם אירוע צוות|Plan a team event
+תתרום למתנה משותפת|Chip in for the group gift
+תחזיר את הציוד ששאלת|Return borrowed equipment
+תבדוק שהמדפסת לא תפוסה|Collect your printout
+תחגוג סיום פרויקט|Celebrate finishing the project
+תנשום לפני השיחה הבאה|Breathe before the next call
+תתעד את ההחלטות|Write down the decisions
+תגיד תודה לצוות|Thank the team`,
 fit:`
-ללבוש בגדי ספורט. זה חצי מהדרך|Put on gym clothes, halfway there
-ללכת לאימון|Go to the workout
-להכין תיק אימון|Pack the gym bag
-לקחת מגבת|Take a towel
-לקחת בקבוק לאימון|Bring water to the gym
+תלבש בגדי ספורט. זה חצי מהדרך|Put on gym clothes, halfway there
+תלך לאימון|Go to the workout
+תכין תיק אימון|Pack the gym bag
+תיקח מגבת|Take a towel
+תיקח בקבוק לאימון|Bring water to the gym
 חימום לפני הכול|Warm up first
 מתיחות אחרי האימון|Stretch after training
-ללכת עשר דקות|Walk for ten minutes
-ללכת אלפיים צעדים עכשיו|Two thousand steps now
-לסגור את יעד הצעדים|Close your step goal
-לעלות במדרגות|Take the stairs
-לרדת תחנה קודם|Get off a stop early
+תלך עשר דקות|Walk for ten minutes
+תלך אלפיים צעדים עכשיו|Two thousand steps now
+תסגור את יעד הצעדים|Close your step goal
+תעלה במדרגות|Take the stairs
+תרד תחנה קודם|Get off a stop early
 עשרים סקוואטים|Twenty squats
 עשר שכיבות סמיכה|Ten push-ups
 פלאנק של חצי דקה|Thirty-second plank
 שלושים כפיפות בטן|Thirty crunches
 עשרים מכרעים|Twenty lunges
 חמישים קפיצות כוכב|Fifty jumping jacks
-לקפוץ בחבל שלוש דקות|Skip rope for three minutes
-לתלות על מתח|Hang from the bar
+תקפוץ בחבל שלוש דקות|Skip rope for three minutes
+תתלה על מתח|Hang from the bar
 גשר ישבן, חמש עשרה פעמים|Fifteen glute bridges
 עשר חזרות ואז נדבר|Ten reps, then we talk
 סט אחד זה יותר מאפס|One set beats none
-לרוץ שני קילומטר|Run two kilometers
-לרוץ בקצב של שיחה|Run at a chatting pace
-לצאת לרכיבה|Go for a ride
-ללכת לשחות|Go for a swim
+תרוץ שני קילומטר|Run two kilometers
+תרוץ בקצב של שיחה|Run at a chatting pace
+תצא לרכיבה|Go for a ride
+תלך לשחות|Go for a swim
 שיעור יוגה|Yoga class
 שיעור פילאטיס|Pilates class
-לרקוד שיר שלם|Dance a whole song
+תרקוד שיר שלם|Dance a whole song
 אימון רגליים, לא לדלג|Leg day, no skipping
 אימון גב|Back day
 אימון חזה|Chest day
@@ -1215,271 +1215,271 @@ fit:`
 אימון ידיים|Arm day
 אימון ליבה|Core day
 יום מנוחה, בלי אשמה|Rest day, guilt free
-להירשם לשיעור|Book the class
-לחדש מנוי לחדר כושר|Renew the gym pass
-לתעד את המשקלים|Log your weights
-להוסיף קצת משקל היום|Add a little weight today
-להקפיד על טכניקה|Form first
-לנשום בזמן המאמץ|Breathe through the effort
-לנוח דקה בין סטים|Rest a minute between sets
-להחזיר משקולות למקום|Rack your weights
-לנגב את המכשיר|Wipe the machine
-לאכול חלבון אחרי האימון|Protein after training
-לאכול משהו שעה לפני|Eat an hour before
-לשתות תוך כדי אימון|Sip while you train
+תירשם לשיעור|Book the class
+תחדש מנוי לחדר כושר|Renew the gym pass
+תתעד את המשקלים|Log your weights
+תוסיף קצת משקל היום|Add a little weight today
+תקפיד על טכניקה|Form first
+תנשום בזמן המאמץ|Breathe through the effort
+תנוח דקה בין סטים|Rest a minute between sets
+תחזיר משקולות למקום|Rack your weights
+תנגב את המכשיר|Wipe the machine
+תאכל חלבון אחרי האימון|Protein after training
+תאכל משהו שעה לפני|Eat an hour before
+תשתה תוך כדי אימון|Sip while you train
 מקלחת אחרי האימון|Shower after training
-לכבס את בגדי הספורט|Wash your gym clothes
-לאוורר את הנעליים|Air your shoes
-להחליף נעלי ריצה שחוקות|Replace worn running shoes
-להטעין אוזניות לאימון|Charge headphones for the gym
-להכין פלייליסט|Make a workout playlist
-לקבוע אימון עם חבר|Book a workout with a friend
-לשלוח לחבר: מתאמנים?|Ask a friend to train
+תכבס את בגדי הספורט|Wash your gym clothes
+תאוורר את הנעליים|Air your shoes
+תחליף נעלי ריצה שחוקות|Replace worn running shoes
+תטעין אוזניות לאימון|Charge headphones for the gym
+תכין פלייליסט|Make a workout playlist
+תקבע אימון עם חבר|Book a workout with a friend
+תשלח לחבר: מתאמנים?|Ask a friend to train
 אימון בוקר לפני שהיום תופס|Train before the day grabs you
 אימון ערב, גם קצר|Evening workout, even short
 עשר דקות נחשבות|Ten minutes count
 לא חייבים להיות מושלמים, רק להגיע|No need to be perfect, just show up
-להתאמן גם בלי חשק|Train even without the mood
+תתאמן גם בלי חשק|Train even without the mood
 הספה תחכה|The sofa will wait
-להתחיל, החשק יגיע|Start, the mood follows
+תתחיל, החשק יגיע|Start, the mood follows
 מתיחת צוואר|Neck stretch
 סיבובי כתפיים|Shoulder rolls
 מתיחת ירך|Hip stretch
 מתיחת תאומים|Calf stretch
 מתיחת גב תחתון|Lower back stretch
-לעמוד על רגל אחת לדקה|Stand on one leg for a minute
-לתרגל שיווי משקל|Practice balance
+תעמוד על רגל אחת לדקה|Stand on one leg for a minute
+תתרגל שיווי משקל|Practice balance
 חמש דקות ניידות|Five minutes of mobility
-להתגלגל על רולר|Foam roll
-ללכת בזמן שיחת טלפון|Walk while on the phone
+תתגלגל על רולר|Foam roll
+תלך בזמן שיחת טלפון|Walk while on the phone
 הליכה אחרי ארוחת צהריים|A walk after lunch
 הליכה אחרי ארוחת ערב|A walk after dinner
 טיול בטבע בסופ״ש|A weekend hike
 משחק כדור עם חברים|A ball game with friends
-לנסות ספורט חדש|Try a new sport
-לקבוע יעד לחודש|Set a goal for the month
-לבדוק כמה התקדמת|Check your progress
-לצלם תמונת התקדמות|Take a progress photo
-להשוות רק לעצמך|Compare only with yourself
-לפרגן לגוף על מה שעשה|Thank your body
-לישון טוב, השריר גדל בלילה|Sleep, muscles grow at night
-לא להתאמן על כאב|Don’t train through pain
-להקשיב לגוף היום|Listen to your body today
-להתחיל בעדינות אחרי הפסקה|Ease back in after a break
-להוסיף אימון השבוע|Add one workout this week
+תנסה ספורט חדש|Try a new sport
+תקבע יעד לחודש|Set a goal for the month
+תבדוק כמה התקדמת|Check your progress
+תצלם תמונת התקדמות|Take a progress photo
+תשווה רק לעצמך|Compare only with yourself
+תפרגן לגוף על מה שעשה|Thank your body
+תישן טוב, השריר גדל בלילה|Sleep, muscles grow at night
+אל תתאמן על כאב|Don’t train through pain
+תקשיב לגוף היום|Listen to your body today
+תתחיל בעדינות אחרי הפסקה|Ease back in after a break
+תוסיף אימון השבוע|Add one workout this week
 שלושה אימונים השבוע|Three workouts this week
-לסיים את השבוע חזק|Finish the week strong
-להביא גומיות התנגדות|Bring resistance bands
-לפרוס מזרן|Roll out the mat
+תסיים את השבוע חזק|Finish the week strong
+תביא גומיות התנגדות|Bring resistance bands
+תפרוס מזרן|Roll out the mat
 חמש דקות בטן|Five minutes of abs
 ספרינט קצר|A short sprint
-ללכת לאט זה גם ללכת|Slow walking is still walking
-לקום, לזוז, לחזור|Up, move, back
+תלך לאט זה גם ללכת|Slow walking is still walking
+תקום, תזוז, תחזור|Up, move, back
 עוד חזרה אחת|One more rep
 כל הכבוד שהתאמנת|Well done for training
-לקום בחיוך לאימון הבא|Look forward to the next one`,
+תקום בחיוך לאימון הבא|Look forward to the next one`,
 body:`
 כוס מים עכשיו|A glass of water now
 קפה לא נחשב כמים|Coffee doesn’t count as water
-למלא את הבקבוק|Refill your bottle
-לאכול משהו אמיתי|Eat something real
-לא לדלג על צהריים|Don’t skip lunch
-לאכול פרי|Eat a fruit
-לאכול ירק|Eat a vegetable
+תמלא את הבקבוק|Refill your bottle
+תאכל משהו אמיתי|Eat something real
+אל תדלג על צהריים|Don’t skip lunch
+תאכל פרי|Eat a fruit
+תאכל ירק|Eat a vegetable
 נשנוש בריא|A healthy snack
-לאכול לאט|Eat slowly
-להפסיק לאכול כששבעים|Stop when full
+תאכל לאט|Eat slowly
+תפסיק לאכול כששבעים|Stop when full
 פחות מלח היום|Less salt today
 פחות סוכר היום|Less sugar today
 קפה אחרון לפני ארבע|Last coffee before four
-לקחת ויטמין|Take your vitamin
-לקחת תרופה|Take your medicine
-לקחת גלולה|Take your pill
-לקחת ברזל עם משהו חומצי|Take iron with something sour
-לחדש מרשם|Renew the prescription
-לאסוף תרופות מבית המרקחת|Pick up your medicine
-לקבוע תור לרופא משפחה|Book a doctor’s visit
-לקבוע תור לשיננית|Book a dental cleaning
-לקבוע בדיקת עיניים|Book an eye test
-לקבוע בדיקות דם|Book blood tests
-לבדוק תוצאות בדיקה|Check your test results
-ללכת לתור היום|Appointment today
-להביא כרטיס קופה|Bring your health card
-לרשום שאלות לרופא|Write questions for the doctor
-לשים קרם הגנה|Apply sunscreen
-לחדש קרם הגנה|Reapply sunscreen
-למרוח קרם לחות|Moisturize
+תיקח ויטמין|Take your vitamin
+תיקח תרופה|Take your medicine
+תיקח גלולה|Take your pill
+תיקח ברזל עם משהו חומצי|Take iron with something sour
+תחדש מרשם|Renew the prescription
+תאסוף תרופות מבית המרקחת|Pick up your medicine
+תקבע תור לרופא משפחה|Book a doctor’s visit
+תקבע תור לשיננית|Book a dental cleaning
+תקבע בדיקת עיניים|Book an eye test
+תקבע בדיקות דם|Book blood tests
+תבדוק תוצאות בדיקה|Check your test results
+תלך לתור היום|Appointment today
+תביא כרטיס קופה|Bring your health card
+תרשום שאלות לרופא|Write questions for the doctor
+תשים קרם הגנה|Apply sunscreen
+תחדש קרם הגנה|Reapply sunscreen
+תמרח קרם לחות|Moisturize
 שפתון לחות|Lip balm
-לשטוף ידיים|Wash your hands
-לצחצח שיניים לפני שינה|Brush before bed
+תשטוף ידיים|Wash your hands
+תצחצח שיניים לפני שינה|Brush before bed
 חוט דנטלי|Floss
-להחליף מברשת שיניים|Replace your toothbrush
-להוריד איפור לפני שינה|Remove makeup before bed
-לגזור ציפורניים|Trim your nails
-לקבוע תספורת|Book a haircut
-להתקלח|Take a shower
-לישון שבע שעות לפחות|At least seven hours of sleep
-להתחיל להתארגן לשינה|Start winding down
-להוריד אור מסך|Dim the screen
+תחליף מברשת שיניים|Replace your toothbrush
+תוריד איפור לפני שינה|Remove makeup before bed
+תגזור ציפורניים|Trim your nails
+תקבע תספורת|Book a haircut
+תתקלח|Take a shower
+תישן שבע שעות לפחות|At least seven hours of sleep
+תתחיל להתארגן לשינה|Start winding down
+תוריד אור מסך|Dim the screen
 בלי טלפון במיטה|No phone in bed
-לאוורר את החדר לפני שינה|Air the room before sleep
-לקום בלי נודניק|Up without snoozing
-לשבת זקוף|Sit up straight
-להוריד כתפיים מהאוזניים|Shoulders down
-לשחרר את הלסת|Relax your jaw
-למצמץ, העיניים יבשות|Blink, your eyes are dry
-להסתכל לאופק|Look at the horizon
-לנשום: ארבע פנימה, ארבע החוצה|Breathe: four in, four out
+תאוורר את החדר לפני שינה|Air the room before sleep
+תקום בלי נודניק|Up without snoozing
+תשב זקוף|Sit up straight
+תוריד כתפיים מהאוזניים|Shoulders down
+תשחרר את הלסת|Relax your jaw
+תמצמץ, העיניים יבשות|Blink, your eyes are dry
+תסתכל לאופק|Look at the horizon
+תנשום: ארבע פנימה, ארבע החוצה|Breathe: four in, four out
 דקה של שקט|A minute of quiet
 מדיטציה קצרה|A short meditation
-לצאת לשמש לרבע שעה|Fifteen minutes of sun
-לצאת לאוויר צח|Get fresh air
-לקום כל שעה|Stand up every hour
-לגשת לשירותים, לא להתאפק|Go to the bathroom, don’t hold it
-להתלבש חם|Dress warmly
-לקחת טישו|Take tissues
-לשתות משהו חם|Drink something warm
-לנוח אם חולים|Rest if you’re sick
-למדוד חום|Check your temperature
-לבדוק לחץ דם|Check blood pressure
-לבדוק סוכר|Check your sugar
-לקחת משאף|Take your inhaler
-לקחת תרופה לאלרגיה|Take your allergy medicine
-להחליף עדשות|Change your lenses
-להוציא עדשות לפני שינה|Take lenses out before bed
-לנקות אוזניות|Clean your earbuds
-להנמיך ווליום|Lower the volume
-לעקוב אחרי המחזור|Track your cycle
-לתרום דם כשאפשר|Donate blood if you can
+תצא לשמש לרבע שעה|Fifteen minutes of sun
+תצא לאוויר צח|Get fresh air
+תקום כל שעה|Stand up every hour
+תיגש לשירותים, אל תתאפק|Go to the bathroom, don’t hold it
+תתלבש חם|Dress warmly
+תיקח טישו|Take tissues
+תשתה משהו חם|Drink something warm
+תנוח אם חולים|Rest if you’re sick
+תמדוד חום|Check your temperature
+תבדוק לחץ דם|Check blood pressure
+תבדוק סוכר|Check your sugar
+תיקח משאף|Take your inhaler
+תיקח תרופה לאלרגיה|Take your allergy medicine
+תחליף עדשות|Change your lenses
+תוציא עדשות לפני שינה|Take lenses out before bed
+תנקה אוזניות|Clean your earbuds
+תנמיך ווליום|Lower the volume
+תעקוב אחרי המחזור|Track your cycle
+תתרום דם כשאפשר|Donate blood if you can
 בדיקה עצמית חודשית|Monthly self-check
-לחדש חיסון|Check your vaccines
-להכין ארוחות לשבוע|Meal prep for the week
-לשתות תה צמחים בערב|Herbal tea tonight
+תחדש חיסון|Check your vaccines
+תכין ארוחות לשבוע|Meal prep for the week
+תשתה תה צמחים בערב|Herbal tea tonight
 ארוחת ערב מוקדמת|An early dinner
-לשתף מישהו איך אתם מרגישים|Tell someone how you feel
-לבקש עזרה כשכבד|Ask for help when it’s heavy
-לקחת נשימה לפני תגובה|Breathe before reacting
-לכתוב מה מציק|Write what’s bothering you
-לעשות משהו שעושה טוב|Do something that feels good
-להגיד לעצמך מילה טובה|Say something kind to yourself
+תשתף מישהו איך אתם מרגישים|Tell someone how you feel
+תבקש עזרה כשכבד|Ask for help when it’s heavy
+תיקח נשימה לפני תגובה|Breathe before reacting
+תכתוב מה מציק|Write what’s bothering you
+תעשה משהו שעושה טוב|Do something that feels good
+תגיד לעצמך מילה טובה|Say something kind to yourself
 לא חייבים להספיק הכול|You needn’t do it all
 מותר לנוח|Rest is allowed
-לשמוע שיר שמרגיע|Play a calming song
-להתפנק באמבטיה|Enjoy a bath
-להרים רגליים לכמה דקות|Put your feet up
-לעסות את הצוואר|Massage your neck
-למתוח את פרקי הידיים|Stretch your wrists
-לבדוק תנוחה מול המחשב|Check your desk posture
-להתאים את גובה המסך|Raise your screen
-לקחת הפסקה מהרשתות|A break from social media
-לחייך, זה עוזר|Smile, it helps
-לצחוק ממשהו היום|Laugh at something today
-לשתות עוד כוס, בטוח|One more glass, really
-לאכול ארוחת ערב בנחת|A calm dinner
-להתפנות לעצמך לרבע שעה|Fifteen minutes just for you
+תשמע שיר שמרגיע|Play a calming song
+תתפנק באמבטיה|Enjoy a bath
+תרים רגליים לכמה דקות|Put your feet up
+תעסה את הצוואר|Massage your neck
+תמתח את פרקי הידיים|Stretch your wrists
+תבדוק תנוחה מול המחשב|Check your desk posture
+תתאים את גובה המסך|Raise your screen
+תיקח הפסקה מהרשתות|A break from social media
+תחייך, זה עוזר|Smile, it helps
+תצחק ממשהו היום|Laugh at something today
+תשתה עוד כוס, בטוח|One more glass, really
+תאכל ארוחת ערב בנחת|A calm dinner
+תתפנה לעצמך לרבע שעה|Fifteen minutes just for you
 הגוף ביקש מים, לענות לו|Your body asked for water, answer it
 בדיקה: מתי שתית לאחרונה?|When did you last drink?`,
 home:`
-להוציא זבל|Take out the trash
-להוציא מיחזור|Take out the recycling
-להחזיר בקבוקים|Return the bottles
-להדיח כלים|Do the dishes
-להפעיל מדיח|Run the dishwasher
-לרוקן מדיח|Empty the dishwasher
-להפעיל כביסה|Start the laundry
-להוציא את הכביסה מהמכונה|Move the wet laundry
-לתלות כביסה|Hang the laundry
-להוריד כביסה|Take in the laundry
-לקפל כביסה|Fold the laundry
-לסדר את הארון|Sort the closet
-להחליף מצעים|Change the sheets
-להחליף מגבות|Change the towels
-לשאוב אבק|Vacuum
-לשטוף רצפה|Mop the floor
-לנגב אבק|Dust
-לנקות שירותים|Clean the toilet
-לנקות מקלחת|Clean the shower
-לנקות כיור|Clean the sink
-לנקות את הכיריים|Clean the stove
-לנקות את המקרר|Clean the fridge
-לזרוק אוכל שפג|Toss expired food
-לבדוק מה חסר במקרר|Check what the fridge needs
-להכין רשימת קניות|Write a shopping list
-לעשות קניות|Go shopping
-להזמין משלוח מהסופר|Order groceries
-לקנות נייר טואלט|Buy toilet paper
-לקנות סבון|Buy soap
-לקנות אבקת כביסה|Buy detergent
-לקנות שקיות זבל|Buy trash bags
-לקנות קפה|Buy coffee
-לקנות פירות וירקות|Buy fruit and veg
-לקנות אוכל לחיה|Buy pet food
-לבשל לשבוע|Cook for the week
-להכניס שאריות למקרר|Put leftovers away
-להפשיר מהמקפיא|Take it out of the freezer
-לכבות את התנור|Turn off the oven
-לכבות את המגהץ|Unplug the iron
-לכבות את הדוד|Turn off the water heater
-להדליק את הדוד|Turn on the water heater
-לנקות מסנן מזגן|Clean the AC filter
-לנקות מסנן מייבש|Empty the dryer filter
-להחליף נורה|Change the bulb
-להחליף סוללות|Change the batteries
-לבדוק גלאי עשן|Test the smoke alarm
-לתקן את הברז המטפטף|Fix the dripping tap
-להזמין טכנאי|Call a technician
-לשלם חשמל|Pay the electricity
-לשלם מים|Pay the water bill
-לשלם ארנונה|Pay property tax
-לשלם ועד בית|Pay the building fee
-לשלם שכר דירה|Pay the rent
-לשלם אינטרנט|Pay for internet
-לבדוק ביטוח דירה|Check home insurance
-לקרוא מונים|Read the meters
-להשקות עציצים|Water the plants
-לדשן את הגינה|Feed the garden
-לגזום|Prune
-לנקות את המרפסת|Sweep the balcony
-לנקות חלונות|Clean the windows
-לסגור תריסים|Close the shutters
-לנעול את הדלת|Lock the door
-לאסוף דואר מהתיבה|Empty the mailbox
-לאסוף חבילה מהדואר|Collect your parcel
-להחזיר מוצר לחנות|Return an item
-לשלוח לתיקון|Drop it off for repair
-לאסוף מהניקוי היבש|Pick up the dry cleaning
-לתת בגדים לצדקה|Donate old clothes
-לזרוק משהו אחד מיותר|Throw out one useless thing
-לסדר מגירה אחת|Tidy one drawer
-לסדר את הכניסה|Tidy the entrance
+תוציא זבל|Take out the trash
+תוציא מיחזור|Take out the recycling
+תחזיר בקבוקים|Return the bottles
+תדיח כלים|Do the dishes
+תפעיל מדיח|Run the dishwasher
+תרוקן מדיח|Empty the dishwasher
+תפעיל כביסה|Start the laundry
+תוציא את הכביסה מהמכונה|Move the wet laundry
+תתלה כביסה|Hang the laundry
+תוריד כביסה|Take in the laundry
+תקפל כביסה|Fold the laundry
+תסדר את הארון|Sort the closet
+תחליף מצעים|Change the sheets
+תחליף מגבות|Change the towels
+תשאב אבק|Vacuum
+תשטוף רצפה|Mop the floor
+תנגב אבק|Dust
+תנקה שירותים|Clean the toilet
+תנקה מקלחת|Clean the shower
+תנקה כיור|Clean the sink
+תנקה את הכיריים|Clean the stove
+תנקה את המקרר|Clean the fridge
+תזרוק אוכל שפג|Toss expired food
+תבדוק מה חסר במקרר|Check what the fridge needs
+תכין רשימת קניות|Write a shopping list
+תעשה קניות|Go shopping
+תזמין משלוח מהסופר|Order groceries
+תקנה נייר טואלט|Buy toilet paper
+תקנה סבון|Buy soap
+תקנה אבקת כביסה|Buy detergent
+תקנה שקיות זבל|Buy trash bags
+תקנה קפה|Buy coffee
+תקנה פירות וירקות|Buy fruit and veg
+תקנה אוכל לחיה|Buy pet food
+תבשל לשבוע|Cook for the week
+תכניס שאריות למקרר|Put leftovers away
+תפשיר מהמקפיא|Take it out of the freezer
+תכבה את התנור|Turn off the oven
+תכבה את המגהץ|Unplug the iron
+תכבה את הדוד|Turn off the water heater
+תדליק את הדוד|Turn on the water heater
+תנקה מסנן מזגן|Clean the AC filter
+תנקה מסנן מייבש|Empty the dryer filter
+תחליף נורה|Change the bulb
+תחליף סוללות|Change the batteries
+תבדוק גלאי עשן|Test the smoke alarm
+תתקן את הברז המטפטף|Fix the dripping tap
+תזמין טכנאי|Call a technician
+תשלם חשמל|Pay the electricity
+תשלם מים|Pay the water bill
+תשלם ארנונה|Pay property tax
+תשלם ועד בית|Pay the building fee
+תשלם שכר דירה|Pay the rent
+תשלם אינטרנט|Pay for internet
+תבדוק ביטוח דירה|Check home insurance
+תקרא מונים|Read the meters
+תשקה עציצים|Water the plants
+תדשן את הגינה|Feed the garden
+תגזום|Prune
+תנקה את המרפסת|Sweep the balcony
+תנקה חלונות|Clean the windows
+תסגור תריסים|Close the shutters
+תנעל את הדלת|Lock the door
+תאסוף דואר מהתיבה|Empty the mailbox
+תאסוף חבילה מהדואר|Collect your parcel
+תחזיר מוצר לחנות|Return an item
+תשלח לתיקון|Drop it off for repair
+תאסוף מהניקוי היבש|Pick up the dry cleaning
+תיתן בגדים לצדקה|Donate old clothes
+תזרוק משהו אחד מיותר|Throw out one useless thing
+תסדר מגירה אחת|Tidy one drawer
+תסדר את הכניסה|Tidy the entrance
 עשר דקות סידור|A ten-minute tidy
-להחזיר דברים למקום|Put things back
-לסדר את המיטה|Make the bed
-לאוורר את הבית|Air out the house
-לרוקן את פח האמבטיה|Empty the bathroom bin
-להאכיל את החתול|Feed the cat
-לנקות ארגז חול|Clean the litter box
-להוציא את הכלב|Walk the dog
-לקחת לווטרינר|Take the pet to the vet
-לנקות את האקווריום|Clean the tank
-לשטוף את הרכב|Wash the car
-לבדוק אוויר בגלגלים|Check tire pressure
-לבדוק שמן ומים ברכב|Check oil and water
-לקחת את הרכב לטסט|Take the car for its test
-לחדש ביטוח רכב|Renew car insurance
-לחדש רישיון רכב|Renew the car license
-לבדוק אם יש דוח לשלם|Check for fines to pay
-לשמור קבלה ואחריות|Keep the receipt and warranty
-לסדר ניירת|Sort the paperwork
-לגבות מסמכים|Back up documents
-להכין את הבית לאורחים|Ready the home for guests
-לקנות נרות לשבת|Buy candles for Shabbat
-להדליק נרות בזמן|Light candles on time
-להפעיל שעון שבת|Set the Shabbat timer
-להביא עזרה לניקיון גדול|Get help for the big clean
-לשאול את השכנים אם צריך משהו|Ask the neighbors if they need anything
-לשבת וליהנות מבית נקי|Sit and enjoy the clean home
-לבדוק שהחלונות סגורים לפני גשם|Close windows before rain`,
+תחזיר דברים למקום|Put things back
+תסדר את המיטה|Make the bed
+תאוורר את הבית|Air out the house
+תרוקן את פח האמבטיה|Empty the bathroom bin
+תאכיל את החתול|Feed the cat
+תנקה ארגז חול|Clean the litter box
+תוציא את הכלב|Walk the dog
+תיקח לווטרינר|Take the pet to the vet
+תנקה את האקווריום|Clean the tank
+תשטוף את הרכב|Wash the car
+תבדוק אוויר בגלגלים|Check tire pressure
+תבדוק שמן ומים ברכב|Check oil and water
+תיקח את הרכב לטסט|Take the car for its test
+תחדש ביטוח רכב|Renew car insurance
+תחדש רישיון רכב|Renew the car license
+תבדוק אם יש דוח לשלם|Check for fines to pay
+תשמור קבלה ואחריות|Keep the receipt and warranty
+תסדר ניירת|Sort the paperwork
+תגבה מסמכים|Back up documents
+תכין את הבית לאורחים|Ready the home for guests
+תקנה נרות לשבת|Buy candles for Shabbat
+תדליק נרות בזמן|Light candles on time
+תפעיל שעון שבת|Set the Shabbat timer
+תביא עזרה לניקיון גדול|Get help for the big clean
+תשאל את השכנים אם צריך משהו|Ask the neighbors if they need anything
+תשב ותיהנה מבית נקי|Sit and enjoy the clean home
+תבדוק שהחלונות סגורים לפני גשם|Close windows before rain`,
 love:`
 היום יש לך וייב מושלם|Your vibe is perfect today
 החיוך שלך עושה סדר ביום|Your smile fixes the day
@@ -1585,100 +1585,100 @@ fun:`
 בדיקת דופק: עוד חיים? מעולה|Pulse check: alive? Great
 המקרר לא ישתנה אם תפתחו שוב|The fridge won’t change if you reopen it
 זמן לריקוד טיפשי|Time for a silly dance
-לעשות פרצוף מצחיק למראה|Make a face at the mirror
-לדבר בחרוזים דקה שלמה|Speak in rhyme for a minute
+תעשה פרצוף מצחיק למראה|Make a face at the mirror
+תדבר בחרוזים דקה שלמה|Speak in rhyme for a minute
 היום מותר גרביים לא תואמות|Mismatched socks are allowed
 החתול שופט אותך. כרגיל|The cat is judging you, as usual
 תזכורת לא חשובה בעליל|A completely unimportant reminder
 סתם בדקתי שהטלפון עובד|Just checking the phone works
 יש לך הודעה. זו אני|You have a message. It’s me
-לאכול עוגייה בשביל המדע|Eat a cookie for science
-לא לשלוח הודעה לאקס|Do not text the ex
-לשתול קקטוס, הוא לא יתלונן|Get a cactus, it won’t complain
-לדבר עם עציץ|Talk to a plant
-לשיר במקלחת בלי בושה|Sing in the shower, no shame
-לעשות כאילו אתם בסרט|Act like you’re in a movie
-ללכת כמו פינגווין שלושה צעדים|Three penguin steps
-לומר מילה מוזרה בקול|Say a weird word out loud
-להמציא שם לשואב האבק|Name your vacuum
-לנצח את הגרב האבוד|Find the lost sock
-לבדוק אם המפתחות ביד לפני שמחפשים|Check your hand before hunting keys
+תאכל עוגייה בשביל המדע|Eat a cookie for science
+אל תשלח הודעה לאקס|Do not text the ex
+תשתול קקטוס, הוא לא יתלונן|Get a cactus, it won’t complain
+תדבר עם עציץ|Talk to a plant
+תשיר במקלחת בלי בושה|Sing in the shower, no shame
+תעשה כאילו אתם בסרט|Act like you’re in a movie
+תלך כמו פינגווין שלושה צעדים|Three penguin steps
+תגיד מילה מוזרה בקול|Say a weird word out loud
+תמציא שם לשואב האבק|Name your vacuum
+תנצח את הגרב האבוד|Find the lost sock
+תבדוק אם המפתחות ביד לפני שמחפשים|Check your hand before hunting keys
 המשקפיים על הראש|The glasses are on your head
 לא, לא צריך עוד טאב|No, you don’t need another tab
 הסדרה תחכה. כנראה|The show can wait. Probably
 עוד חמש דקות זה שקר ידוע|Five more minutes is a known lie
-להעמיד פנים שעובדים|Look busy
-לחייך כאילו יש סוד|Smile like you know a secret
-לכתוב ״שלום״ על אדים בחלון|Write hi on a foggy window
-לצלם את השמיים, הם התאמצו|Photograph the sky, it tried
-לספור עננים|Count clouds
-לדמיין שהמדרגות הן הר|Pretend the stairs are a mountain
+תעמיד פנים שעובדים|Look busy
+תחייך כאילו יש סוד|Smile like you know a secret
+תכתוב ״שלום״ על אדים בחלון|Write hi on a foggy window
+תצלם את השמיים, הם התאמצו|Photograph the sky, it tried
+תספור עננים|Count clouds
+תדמיין שהמדרגות הן הר|Pretend the stairs are a mountain
 זמן לאתגר: בלי טלפון שלוש דקות|Challenge: three minutes without your phone
-לנסות להזיז את האוזניים|Try wiggling your ears
-ללקק את המרפק. סתם, לא|Lick your elbow. Kidding
+תנסה להזיז את האוזניים|Try wiggling your ears
+תלקק את המרפק. סתם, לא|Lick your elbow. Kidding
 מי שקורא את זה חייב חיוך|Whoever reads this owes a smile
 זו לא התראה, זה חיבוק מוסווה|Not an alert, a disguised hug
 אזהרה: רמת חמידות גבוהה|Warning: cuteness level high
 המערכת מזהה מחסור בגלידה|System detects low ice cream
 נדרש עדכון: תנומה|Update required: nap
 סוללה חברתית 3 אחוז|Social battery at 3 percent
-להטעין את עצמך, לא רק את הטלפון|Charge yourself, not just the phone
+תטעין את עצמך, לא רק את הטלפון|Charge yourself, not just the phone
 היום הוא יום בינלאומי של כלום|It’s international nothing day
 המלצה מדעית: פיצה|Scientific advice: pizza
-לחשוב על פינגווין. עכשיו|Think of a penguin. Now
+תחשוב על פינגווין. עכשיו|Think of a penguin. Now
 כבר לא חושבים על פינגווין?|Stopped thinking of the penguin?
-לנסות לא לפהק|Try not to yawn
+תנסה לא לפהק|Try not to yawn
 פיהקת, נכון?|You yawned, didn’t you?
-לבדוק כמה זמן אפשר בלי למצמץ|How long can you not blink
-לכתוב שיר על הכיור|Write a poem about the sink
-להעניק לעצמך תואר מלכותי|Give yourself a royal title
-להכריז על הספה כמדינה עצמאית|Declare the sofa a nation
-לנהל ישיבה עם הכלב|Hold a meeting with the dog
-לבקש חוות דעת מהדג|Ask the fish for advice
+תבדוק כמה זמן אפשר בלי למצמץ|How long can you not blink
+תכתוב שיר על הכיור|Write a poem about the sink
+תעניק לעצמך תואר מלכותי|Give yourself a royal title
+תכריז על הספה כמדינה עצמאית|Declare the sofa a nation
+תנהל ישיבה עם הכלב|Hold a meeting with the dog
+תבקש חוות דעת מהדג|Ask the fish for advice
 היונים מתכננות משהו|The pigeons are plotting
 המדפסת מריחה פחד|The printer smells fear
 הוויי פיי מתגעגע אליך|The wifi misses you
 השלט נמצא בין הכריות|The remote is in the cushions
-להפוך כרית לצד הקר|Flip to the cold side of the pillow
-לפתוח שקית בלי רעש. בהצלחה|Open a snack quietly. Good luck
-לאכול את הפרוסה האחרונה בטקס|Eat the last slice ceremonially
-לספר בדיחת קרש|Tell a terrible joke
-לצחוק מהבדיחה של עצמך|Laugh at your own joke
-לשלוח אימוג׳י בלי הסבר|Send an unexplained emoji
-לענות רק בשירים לשעה|Answer only in lyrics for an hour
-לקרוא לקפה בשמו המלא|Call coffee by its full name
-להתייחס ליום שני כאל שמועה|Treat Monday as a rumor
-לבדוק אם זה כבר חמישי|Check if it’s Thursday yet
+תהפוך כרית לצד הקר|Flip to the cold side of the pillow
+תפתח שקית בלי רעש. בהצלחה|Open a snack quietly. Good luck
+תאכל את הפרוסה האחרונה בטקס|Eat the last slice ceremonially
+תספר בדיחת קרש|Tell a terrible joke
+תצחק מהבדיחה של עצמך|Laugh at your own joke
+תשלח אימוג׳י בלי הסבר|Send an unexplained emoji
+תענה רק בשירים לשעה|Answer only in lyrics for an hour
+תקרא לקפה בשמו המלא|Call coffee by its full name
+תתייחס ליום שני כאל שמועה|Treat Monday as a rumor
+תבדוק אם זה כבר חמישי|Check if it’s Thursday yet
 עדיין לא סופ״ש. סליחה|Still not the weekend. Sorry
 סופ״ש! להתנהג בהתאם|Weekend! Act accordingly
-לקפוץ פעם אחת בלי סיבה|Jump once for no reason
-להגיד ״טה דה״ אחרי משימה|Say ta-da after a task
-למחוא לעצמך כפיים|Applaud yourself
-להצדיע למכונת הכביסה|Salute the washing machine
-לתת לצמח שם משפחה|Give the plant a surname
-לדמיין את הבוס בפיג׳מה|Picture the boss in pajamas
-לכתוב רשימה של דברים עגולים|List round things
-למצוא צורה בענן|Find a shape in a cloud
-להמציא ריקוד ניצחון|Invent a victory dance
-להגיד ״מעניין״ בטון של פרופסור|Say interesting like a professor
-ללבוש משהו שמשמח|Wear something cheerful
-לקנות מדבקה. כן, בגיל הזה|Buy a sticker. Yes, at this age
-לשחק אבן נייר ומספריים עם עצמך|Play rock paper scissors alone
-לבדוק אם יש גלידה. לבדוק שוב|Check for ice cream. Check again
-להזמין את עצמך לדייט|Take yourself on a date
-לבנות מגדל מדברים על השולחן|Stack things on the desk
-לקפל מטוס נייר|Fold a paper plane
-לצייר שפם על פתק|Draw a mustache on a note
-להדביק עיניים מקושקשות על המקרר|Googly eyes on the fridge
-לשאול ״ומה אם?״ על משהו מטופש|Ask a silly what-if
-להחליט מה כוח העל שלך להיום|Choose today’s superpower
-להיות נחמדים לזר אחד|Be nice to one stranger
-לשמוע שיר מהילדות|Play a childhood song
-לנסות אוכל עם היד השנייה|Eat with your other hand
-להתגנב למטבח כמו נינג׳ה|Sneak to the kitchen like a ninja
+תקפוץ פעם אחת בלי סיבה|Jump once for no reason
+תגיד ״טה דה״ אחרי משימה|Say ta-da after a task
+תמחא לעצמך כפיים|Applaud yourself
+תצדיע למכונת הכביסה|Salute the washing machine
+תיתן לצמח שם משפחה|Give the plant a surname
+תדמיין את הבוס בפיג׳מה|Picture the boss in pajamas
+תכתוב רשימה של דברים עגולים|List round things
+תמצא צורה בענן|Find a shape in a cloud
+תמציא ריקוד ניצחון|Invent a victory dance
+תגיד ״מעניין״ בטון של פרופסור|Say interesting like a professor
+תלבש משהו שמשמח|Wear something cheerful
+תקנה מדבקה. כן, בגיל הזה|Buy a sticker. Yes, at this age
+תשחק אבן נייר ומספריים עם עצמך|Play rock paper scissors alone
+תבדוק אם יש גלידה. תבדוק שוב|Check for ice cream. Check again
+תזמין את עצמך לדייט|Take yourself on a date
+תבנה מגדל מדברים על השולחן|Stack things on the desk
+תקפל מטוס נייר|Fold a paper plane
+תצייר שפם על פתק|Draw a mustache on a note
+תדביק עיניים מקושקשות על המקרר|Googly eyes on the fridge
+תשאל ״ומה אם?״ על משהו מטופש|Ask a silly what-if
+תחליט מה כוח העל שלך להיום|Choose today’s superpower
+תהיה נחמדים לזר אחד|Be nice to one stranger
+תשמע שיר מהילדות|Play a childhood song
+תנסה אוכל עם היד השנייה|Eat with your other hand
+תתגנב למטבח כמו נינג׳ה|Sneak to the kitchen like a ninja
 המשימה: לא לעשות כלום בסטייל|Mission: do nothing with style
 זה הכול. באמת. ביי|That’s all. Really. Bye
 עדיין פה? חמוד|Still here? Cute
 ההתראה הזאת הסתיימה בהצלחה|This alert completed successfully
-לבדוק אם הכיסא עדיין מסתובב|Check the chair still spins
-להגיד לילה טוב למקרר|Say good night to the fridge`};
+תבדוק אם הכיסא עדיין מסתובב|Check the chair still spins
+תגיד לילה טוב למקרר|Say good night to the fridge`};
