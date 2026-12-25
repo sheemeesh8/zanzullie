@@ -457,6 +457,28 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 .ps-h h2{transition:opacity .2s}.ps-h.find h2{opacity:0}
 .ps-h.find #nsb{background:none}
 #nsr{padding:0 20px}
+/* the clock: one slider for the hour and one for the minutes, the chosen number large over a short line */
+#card.clk>form{padding-bottom:calc(18px + var(--sb))}
+.clk-t{margin:2px 0 6px;font-size:13.5px;line-height:1.45;opacity:.66}
+.clk-s{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px 0 0}
+.clk-r{width:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;cursor:pointer;outline:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.clk-r::-webkit-scrollbar{display:none}
+.clk-r::before,.clk-r::after{content:"";flex:0 0 calc(50% - 48px)}
+.clk-r span{flex:0 0 96px;height:66px;display:grid;place-items:center;scroll-snap-align:center;font:200 32px/1 Inv,Hb,sans-serif;color:var(--mute);opacity:.55;transition:font-size .15s,opacity .15s,color .15s;font-variant-numeric:tabular-nums}
+.clk-r span.on{font-size:56px;opacity:1;color:#4f6b44}
+[data-night] .clk-r span.on{color:#dee7d5}
+.clk-s small{font-size:13px;font-weight:500;letter-spacing:.3em;color:#4f6b44}
+[data-night] .clk-s small{color:#dee7d5}
+.clk-s i{width:36px;height:2px;background:var(--ink)}
+.clk-r:focus-visible~i{background:#6f8f62;width:60px}
+#card .clk-k{display:flex;justify-content:center;gap:34px;margin-top:20px}
+#card .clk-k button{min-height:40px;padding:0;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--mute);font-size:14px}
+#card .clk-k button[aria-pressed=true]{color:var(--ink);border-color:#6f8f62;font-weight:600}
+.clk-d{display:flex;justify-content:center;gap:7px;margin-top:12px}
+.clk-d[hidden]{display:none}
+#card .clk-d button{width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--mist);color:var(--ink);font-size:13px}
+#card .clk-d button[aria-pressed=true]{background:#2e2f2b;color:#fff}
+#card.clk .big{margin-top:18px}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -661,7 +683,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='11.8',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='11.9',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -739,10 +761,30 @@ function ask(title,note,list){closeCard();$('#toast').hidden=true;const el=docum
  el.innerHTML=`<form><div class="ch"><h2>${title}</h2><button type="button" data-cx aria-label="${$t('סגירה')}">×</button></div><p class="note">${note}</p>${list.map(([t,f,c],i)=>typeof f=='string'?`<a class="big ${c||''}" data-i="${i}" href="${f}">${t}</a>`:`<button type="button" class="big ${c||''}" data-i="${i}">${t}</button>`).join('')}</form>`;
  el.addEventListener('submit',e=>e.preventDefault());el.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(e.target==el||b||e.target.closest('[data-cx]'))closeCard();if(b&&typeof list[b.dataset.i][1]!='string')list[b.dataset.i][1]()});document.body.append(el)}
 // A note's arrow asks who it is for: someone else, or a reminder of one's own.
-function noteCard(text,label,send,cat){ask($t('מה לעשות עם זה?'),esc(text),[[label,send],[$t('לשים לעצמי תזכורת'),()=>keepNote(text,cat),'alt']])}
-// A note kept for oneself is a reminder of its own: every day, first at the next full hour. A tap on it changes that.
-function keepNote(text,cat){const before=JSON.stringify(S.items),h=(new Date().getHours()+1)%24;let x=S.items.find(x=>x.msgs[0]==text);
- if(x)x.on=true;else{x={id:'n'+Date.now(),...(cat?{cat}:{}),name:'',color:RED,on:true,days:[0,1,2,3,4,5,6],times:[hhmm(h*60)],msgs:[text]};S.items.push(x)}
+function noteCard(text,label,send,cat){ask($t('מה לעשות עם זה?'),esc(text),[[label,send],[$t('לשים לעצמי תזכורת'),()=>clockCard(text,cat),'alt']])}
+// A note kept for oneself is a reminder of its own. The clock asks when: the hour and the minutes each on a slider,
+// once or again on chosen days.
+function clockCard(text,cat){closeCard();$('#toast').hidden=true;const old=S.items.find(x=>x.msgs[0]==text),next1=((new Date().getHours()+1)%24)*60;
+ const t=old&&old.times[0]?old.times[0].split(':').map(Number):[next1/60,0];let h=t[0],m=t[1],again=!!(old&&!old.date&&old.days.length),days=again?[...old.days]:[...ALL];
+ const rail=(id,n,name)=>`<section class="clk-s"><div class="clk-r" id="${id}" dir="ltr" tabindex="0" role="spinbutton" aria-label="${name}" aria-valuemin="0" aria-valuemax="${n-1}">${[...Array(n)].map((_,i)=>`<span data-v="${i}">${pad(i)}</span>`).join('')}</div><small>${name}</small><i></i></section>`;
+ const el=document.createElement('div');el.id='card';el.className='clk';el.setAttribute('role','dialog');el.setAttribute('aria-label',$t('מתי להזכיר לך?'));
+ el.innerHTML=`<form><div class="ch"><h2>${$t('מתי להזכיר לך?')}</h2><button type="button" data-cx aria-label="${$t('סגירה')}">×</button></div><p class="clk-t" dir="auto">${esc(text)}</p>${rail('clkh',24,$t('שעות'))}${rail('clkm',60,$t('דקות'))}<div class="clk-k">${[[0,'פעם אחת'],[1,'חוזר']].map(([v,n])=>`<button type="button" data-again="${v}">${$t(n)}</button>`).join('')}</div><div class="clk-d">${DAYS.map((d,i)=>`<button type="button" data-wd="${i}">${d}</button>`).join('')}</div><button class="big">${$t('לשמור')}</button></form>`;
+ document.body.append(el);
+ const paint=()=>{el.querySelectorAll('[data-again]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.again==+again));el.querySelector('.clk-d').hidden=!again;el.querySelectorAll('[data-wd]').forEach(b=>b.setAttribute('aria-pressed',days.includes(+b.dataset.wd)))};
+ const slider=(id,v,set)=>{const r=el.querySelector('#'+id),all=[...r.children],W=()=>all[0].offsetWidth||96;let cur=-1,aim=v,key=0;
+  const mark=()=>{const i=Math.max(0,Math.min(all.length-1,Math.round(r.scrollLeft/W())));if(i==cur)return;if(cur>=0)all[cur].classList.remove('on');all[i].classList.add('on');cur=i;set(i);r.setAttribute('aria-valuenow',i);if(Date.now()-key>600)aim=i};
+  const to=(i,how)=>r.scrollTo({left:Math.max(0,Math.min(all.length-1,i))*W(),behavior:calm?'auto':how});
+  r.addEventListener('scroll',mark,{passive:true});r.onclick=e=>{const b=e.target.closest('[data-v]');if(b)to(+b.dataset.v,'smooth')};
+  r.onkeydown=e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){e.preventDefault();key=Date.now();aim=Math.max(0,Math.min(all.length-1,aim+d));to(aim,'smooth')}};
+  to(v,'instant');mark()};
+ slider('clkh',h,v=>h=v);slider('clkm',m,v=>m=v);paint();
+ el.onclick=e=>{const b=e.target.closest('button');if(e.target==el||b&&'cx'in b.dataset)return closeCard();if(!b)return;
+  if(b.dataset.again!=null){again=b.dataset.again=='1';paint()}else if(b.dataset.wd!=null){const d=+b.dataset.wd;days=days.includes(d)?days.filter(x=>x!=d):[...days,d].sort();paint()}};
+ el.querySelector('form').onsubmit=e=>{e.preventDefault();if(again&&!days.length)return toast($t('לבחור לפחות יום אחד'));closeCard();keepNote(text,cat,h*60+m,again?days:null)}}
+// days: the weekdays it comes back on, or null for once (today, or tomorrow when the hour has passed).
+function keepNote(text,cat,at,days){const before=JSON.stringify(S.items);let x=S.items.find(x=>x.msgs[0]==text);
+ if(!x){x={id:'n'+Date.now(),...(cat?{cat}:{}),name:'',color:RED,msgs:[text]};S.items.push(x)}
+ x.on=true;x.times=[hhmm(at)];x.days=days?[...days]:[];if(days)delete x.date;else{const n=new Date;x.date=ymd(at>n.getHours()*60+n.getMinutes()?n:plusDays(n,1))}
  freeText='';save();const y=scrollY;if(view=='cat')catPage();else if(view=='talk')talkPage();else if(view=='home')home();scrollTo(0,y);const q=next([x]);toast(q?$t('נזכיר לך: {0}',day(q.x.getTime())):$t('נשמר'),$t('ביטול'),()=>{S.items=JSON.parse(before);save();const y=scrollY;window.refresh();scrollTo(0,y)});if(N&&!N.allowed())N.askPermission()}
 // The library back to where it began: as the quiz chose, or empty. What a person wrote themselves stays.
 function resetLib(){const done=(t,f)=>()=>{const old=JSON.stringify(S.items),y=scrollY;S.items=S.items.filter(x=>!LIB.some(q=>q.id==x.id));f();save();if(view=='lib'){lib();scrollTo(0,y)}toast(t,$t('ביטול'),()=>{S.items=JSON.parse(old);save();if(view=='lib'){const y=scrollY;lib();scrollTo(0,y)}else if(view=='home')home()})};

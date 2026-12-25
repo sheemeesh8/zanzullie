@@ -917,5 +917,12 @@ const WORDS={
 "אוזניות":["Headphones", "Casque audio", "Auriculares"],
 "כינוי":["Nickname","Surnom","Apodo"],
 "לשמור כינוי":["Save nickname","Enregistrer le surnom","Guardar apodo"],
-"השם שבחר: {0}":["Their own name: {0}","Son nom : {0}","Su nombre: {0}"]
+"השם שבחר: {0}":["Their own name: {0}","Son nom : {0}","Su nombre: {0}"],
+"מתי להזכיר לך?":["When should we remind you?", "Quand vous le rappeler ?", "¿Cuándo te lo recordamos?"],
+"שעות":["HOURS", "HEURES", "HORAS"],
+"דקות":["MINUTES", "MINUTES", "MINUTOS"],
+"פעם אחת":["Once", "Une fois", "Una vez"],
+"חוזר":["Repeat", "Répéter", "Repetir"],
+"לשמור":["Save", "Enregistrer", "Guardar"],
+"לבחור לפחות יום אחד":["Pick at least one day", "Choisissez au moins un jour", "Elige al menos un día"]
 };
