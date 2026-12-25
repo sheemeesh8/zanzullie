@@ -1,11 +1,11 @@
 {
- "v": 68,
+ "v": 69,
  "shell": 14,
  "files": {
-  "index.html": "9ea4d7b8cab8e1770577b845350c2dc0cba84c8e0ec291c33d7e095044afd51f",
+  "index.html": "b3f3f28193c08b8797b68931f2d97dfaa00413aec186bb589b2d0474f49746d5",
   "library.js": "5cd357217ef72844fd9f23342b0e4729ef30a8d8528e9bf2b3496b28c6a1fc98",
   "brain.js": "ab89ddedee2815e2c66b21f0dabe989b61284322941165d3b7cead0635a63aad",
-  "words.js": "b45f88b8f84019aaa1d1b1292d7a09680b4fcec9d5e99ff39000f98bf446ad72",
+  "words.js": "5d173af6fb5d4cd0d8aa98e2bf74d66b7e5c998259a7e753965cc5b2d33cdaab",
   "hero.webp": "fd5eb9cde9f4121c969e80b26dd8e53c11d9a254d388ad2fe88790fb303f6c25",
   "qrgen.js": "a9d05d87a8f44389715ecea4b823542d3d5bb7477014fb8d6a8a4e99bb9ce04f",
   "jsqr.js": "6b03d66adb51831d653d2c4caa6d078fd850b0260e21545929f73f7d1465c5e1",

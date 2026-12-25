@@ -745,5 +745,10 @@ const WORDS={
 "לבחור מהקטגוריות":["Choose from categories","Choisir dans les catégories","Elegir en las categorías"],
 "לחפש התראה או note":["Search a reminder or note","Chercher un rappel ou un mot","Buscar un recordatorio o una nota"],
 "מהקטגוריות":["From the categories","Dans les catégories","En las categorías"],
-"לא נמצא כלום.":["Nothing found.","Aucun résultat.","No se encontró nada."]
+"לא נמצא כלום.":["Nothing found.","Aucun résultat.","No se encontró nada."],
+"אנשי קשר":["Contacts","Contacts","Contactos"],
+"להוסיף מאנשי הקשר":["Add from contacts","Ajouter depuis les contacts","Añadir desde contactos"],
+"לבחור עוד":["Choose more","En choisir d’autres","Elegir más"],
+"בלי גישה לאנשי הקשר אי אפשר להציג אותם.":["Without access to your contacts they can’t be shown.","Sans accès aux contacts, impossible de les afficher.","Sin acceso a los contactos no se pueden mostrar."],
+"כאן אי אפשר לגשת לאנשי הקשר. אפשר לשלוח קישור לחבר.":["Contacts can’t be reached here. You can send a friend the link.","Les contacts sont inaccessibles ici. Vous pouvez envoyer le lien à un ami.","Aquí no se puede acceder a los contactos. Puedes enviar el enlace a un amigo."]
 };

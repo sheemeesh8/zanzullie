@@ -332,6 +332,13 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 #find{margin:4px 0 8px}
 #found h3{font-size:12px;font-weight:500;color:var(--mute);margin:18px 0 4px}
 .browse[hidden]{display:none}
+#contacts .ct{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair)}
+#contacts .ct strong{display:block;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#contacts .ct small{display:block;color:var(--mute);unicode-bidi:isolate}
+[dir=rtl] #contacts .ct small{text-align:right}
+#contacts .ct .ini{width:40px;height:40px}
+#contacts .plus{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#262626;color:#fff;font-size:22px;line-height:1;text-decoration:none;box-shadow:0 3px 6px rgba(0,0,0,.22),inset 0 1px 2px rgba(255,255,255,.14)}
+#contacts .plus.on{background:#059669;font-size:17px}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -430,11 +437,11 @@ let TABS;live(()=>TABS=[['home',$t('התראות')],['send',$t('לשלוח')],['
 // a request waits on the friends page; a message that arrived waits where messages are
 const unreadAt=()=>(soc().reqs||[]).length?'friends':'send';
 const mineBar=()=>`<div class="ftabs two">${[['home',$t('ההתראות שלי')],['cal',$t('לוח שנה')]].map(([k,t])=>`<button data-mine="${k}" aria-pressed="${(view=='cal'?'cal':'home')==k}">${t}</button>`).join('')}</div>`;
-const tabs=()=>`<nav class="tb" aria-label="${$t('דפי האפליקציה')}">${TABS.map(([k,t])=>`<button data-go="${k}" aria-current="${view==k||((view=='edit'||view=='cal')&&k=='home')}">${t}${soc().unread&&k==unreadAt()?`<em>${soc().unread}</em>`:''}</button>`).join('')}<i class="tl"></i></nav>`;
+const tabs=()=>`<nav class="tb" aria-label="${$t('דפי האפליקציה')}">${TABS.map(([k,t])=>`<button data-go="${k}" aria-current="${view==k||(view=='contacts'&&k=='friends')||((view=='edit'||view=='cal')&&k=='home')}">${t}${soc().unread&&k==unreadAt()?`<em>${soc().unread}</em>`:''}</button>`).join('')}<i class="tl"></i></nav>`;
 // Where the list was left, to come back to it. The tab goes to the list itself, under the picture, and a second press goes back up.
 let homeY=0;const leaving=()=>{if(view=='home')homeY=scrollY},listY=()=>innerWidth<900?Math.max(0,$('.ps').offsetTop-$('.hd').offsetHeight-$('.tb').offsetHeight):0,toList=()=>scrollTo(0,listY());
-const goTo=(k,first,then)=>{if(k=='home'&&view=='home'){const y=listY();return scrollTo({top:scrollY<y-4?y:0,behavior:calm?'auto':'smooth'})}leaving();calAt=-1;find='';if(k=='cal'&&view!='cal')calDay='';const at=x=>TABS.findIndex(t=>t[0]==(x=='cal'?'home':x)),a=at(view),b=at(k),same=view==k;turn(a>=0&&b>=0?'slide':'page',same?0:a<0?(b<0?1:-1):b<0?1:Math.sign(b-a),()=>{if(first)first();({home,cal,send:sendPage,chat,friends,lib,quiz:startQuiz,me})[k]();if(k=='home')toList();else scrollTo(0,k=='chat'?9e9:0);if(then)then()})};
-let calAt=-1;const back=()=>{if(view=='edit'&&calAt>=0){const y=calAt;calAt=-1;return turn('page',-1,()=>{cal();scrollTo(0,y)})}const y=homeY,a=TABS.findIndex(t=>t[0]==view);turn(a>0?'slide':'page',-1,()=>{home();y<0?toList():scrollTo(0,y)})};
+const goTo=(k,first,then)=>{if(k=='home'&&view=='home'){const y=listY();return scrollTo({top:scrollY<y-4?y:0,behavior:calm?'auto':'smooth'})}leaving();calAt=-1;find='';if(k=='cal'&&view!='cal')calDay='';const at=x=>TABS.findIndex(t=>t[0]==(x=='cal'?'home':x=='contacts'?'friends':x)),a=at(view),b=at(k),same=view==k;turn(a>=0&&b>=0?'slide':'page',same?0:a<0?(b<0?1:-1):b<0?1:Math.sign(b-a),()=>{if(first)first();({home,cal,send:sendPage,chat,friends,lib,quiz:startQuiz,me})[k]();if(k=='home')toList();else scrollTo(0,k=='chat'?9e9:0);if(then)then()})};
+let calAt=-1;const back=()=>{if(view=='contacts')return goTo('friends',()=>{ftab='add'});if(view=='edit'&&calAt>=0){const y=calAt;calAt=-1;return turn('page',-1,()=>{cal();scrollTo(0,y)})}const y=homeY,a=TABS.findIndex(t=>t[0]==view);turn(a>0?'slide':'page',-1,()=>{home();y<0?toList():scrollTo(0,y)})};
 // A row that opens in place. Which ones are open survives a redraw.
 const DOWN='<svg viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg>',opened=new Set;
 const acc=(k,title,pill,body)=>`<details class="acc" data-acc="${k}" ${opened.has(k)?'open':''}><summary><span>${title}</span>${pill!==''?`<i class="pill" style="font-style:normal">${pill}</i>`:''}${DOWN}</summary><div>${body}</div></details>`;
@@ -528,7 +535,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='send')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='6.8',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='6.9',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -580,17 +587,22 @@ function home(){cur=null;view='home';const ok=!N||N.allowed();
 const canPick=()=>!!(navigator.contacts&&navigator.contacts.select);
 const waNum=t=>{const d=String(t||'').replace(/[^\d+]/g,''),n=d.replace(/\+/g,'');return d[0]=='+'?n:n.startsWith('00')?n.slice(2):n[0]=='0'&&LANG=='he'?'972'+n.slice(1):''};
 function addPerson(name,tel){name=String(name||'').trim().slice(0,40);tel=String(tel||'').trim().slice(0,24);if(!name&&!tel)return 0;const key=(n,t)=>t.replace(/\D/g,'')||n.toLowerCase(),list=S.people||(S.people=[]);if(list.some(p=>key(p.name,p.tel)==key(name||tel,tel)))return 0;list.push({id:'p'+Date.now().toString(36)+list.length,name:name||tel,tel});return 1}
-async function pickPeople(){let got;try{got=await navigator.contacts.select(['name','tel'],{multiple:true})}catch(e){return}let n=0;for(const c of got||[])n+=addPerson((c.name||[])[0],(c.tel||[])[0]);if(!got||!got.length)return;save();if(view=='friends')friends();toast(n?$t('נוספו {0}',n):$t('כבר ברשימה'))}
+let picked=[];const pkey=p=>String(p.tel).replace(/\D/g,'')||String(p.name).toLowerCase(),added=p=>(S.people||[]).some(q=>pkey(q)==pkey(p));
+const inviteURL=tel=>`https://wa.me/${waNum(tel)}?text=${encodeURIComponent($t('בוא/י נשלח התראות אחד לשני ב־zanzullie. פותחים את הקישור ומאשרים:\n')+link())}`;
+async function pickPeople(){let got;try{got=await navigator.contacts.select(['name','tel'],{multiple:true})}catch(e){return toast($t('בלי גישה לאנשי הקשר אי אפשר להציג אותם.'))}
+ const seen=new Set,list=[];for(const c of got||[]){const tel=String((c.tel||[])[0]||'').trim().slice(0,24),name=String((c.name||[])[0]||'').trim().slice(0,40)||tel,p={name,tel};if(name&&!seen.has(pkey(p))){seen.add(pkey(p));list.push(p)}}
+ if(!list.length)return;picked=list.sort((x,y)=>x.name.localeCompare(y.name,LANG));turn('page',view=='contacts'?0:1,()=>{contactsPage();scrollTo(0,0)})}
+function contactsPage(){cur=null;view='contacts';
+ draw('contacts',`${hd($t('אנשי קשר'))}${tabs()}<div class="sheet"><section id="contacts">${picked.map((p,i)=>{const on=added(p);return`<div class="ct">${ini(p.name)}<div><strong>${esc(p.name)}</strong>${p.tel&&p.tel!=p.name?`<small dir="ltr">${esc(p.tel)}</small>`:''}</div><a class="plus${on?' on':''}" data-cp="${i}" href="${inviteURL(p.tel)}" target="_blank" rel="noopener" aria-label="${$t('להוסיף חבר')}: ${esc(p.name)}">${on?'✓':'+'}</a></div>`}).join('')}</section><button class="big alt" id="ppick">${$t('לבחור עוד')}</button></div>`,picked.map(pkey).join())}
+app.addEventListener('click',e=>{const a=e.target.closest('a.plus');if(!a)return;const p=picked[a.dataset.cp];if(!p)return;addPerson(p.name,p.tel);save();a.classList.add('on');a.textContent='✓'});
 const inv={},IK=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 function invKey(p,href){const L=[['idle',$t('להוסיף חבר'),'<circle cx="9" cy="8" r="4"/><path d="M2.5 21a6.5 6.5 0 0 1 13 0M19 8v6M22 11h-6"/>'],['loading',$t('פותח…'),'<path d="M21 12a9 9 0 1 1-6.2-8.6"/>'],['added',$t('נפתח'),'<path d="M20 6 9 17l-5-5"/>']];
  return `<a class="key" data-inv="${p.id}" data-phase="${inv[p.id]||'idle'}" href="${href}" target="_blank" rel="noopener" aria-label="${$t('להוסיף חבר')}: ${esc(p.name)}"><span class="ki">${L.map(([k,,d])=>`<i data-for="${k}">${IK(d)}</i>`).join('')}</span><span class="kl">${L.map(([k,t])=>`<b data-for="${k}">${t}</b>`).join('')}</span></a>`}
 function invPhase(id,ph){inv[id]=ph;const el=$(`[data-inv="${id}"]`);if(el)el.dataset.phase=ph}
 app.addEventListener('click',e=>{const a=e.target.closest('a.key');if(!a)return;const id=a.dataset.inv;if(inv[id]&&inv[id]!='idle')return e.preventDefault();invPhase(id,'loading');setTimeout(()=>invPhase(id,'added'),1200);setTimeout(()=>invPhase(id,'idle'),2800)});
-function people(){const list=(S.people||[]).slice().sort((a,b)=>a.name.localeCompare(b.name,LANG)),text=$t('בוא/י נשלח התראות אחד לשני ב־zanzullie. פותחים את הקישור ומאשרים:\n')+link();
- return `<section id="people"><h2>${$t('אנשים')}</h2>${list.map(p=>`<div class="pp">${ini(p.name)}<div><strong>${esc(p.name)}</strong>${p.tel&&p.tel!=p.name?`<small dir="ltr">${esc(p.tel)}</small>`:''}</div>${invKey(p,`https://wa.me/${waNum(p.tel)}?text=${encodeURIComponent(text)}`)}<button data-pd="${p.id}" aria-label="${$t('להסיר את {0}',esc(p.name))}">×</button></div>`).join('')||`<p class="none">${$t('עוד אין פה אנשים.')}</p>`}
- ${canPick()?`<button class="big" id="ppick">${$t('לבחור מאנשי הקשר')}</button>`:''}
- <input id="pname" class="inp" maxlength="40" autocomplete="off" placeholder="${$t('שם')}" aria-label="${$t('שם')}"><input id="ptel" class="inp" type="tel" maxlength="24" autocomplete="off" placeholder="${$t('טלפון (לא חובה)')}" aria-label="${$t('טלפון (לא חובה)')}"><button class="big alt" id="padd">${$t('להוסיף לרשימה')}</button>
- <p class="note">${$t('הרשימה נשמרת רק במכשיר הזה.')}</p></section>`}
+function people(){const list=(S.people||[]).slice().sort((a,b)=>a.name.localeCompare(b.name,LANG));
+ return `<section id="people">${list.length?`<h2>${$t('אנשים')}</h2>${list.map(p=>`<div class="pp">${ini(p.name)}<div><strong>${esc(p.name)}</strong>${p.tel&&p.tel!=p.name?`<small dir="ltr">${esc(p.tel)}</small>`:''}</div>${invKey(p,inviteURL(p.tel))}<button data-pd="${p.id}" aria-label="${$t('להסיר את {0}',esc(p.name))}">×</button></div>`).join('')}`:''}
+ ${canPick()?`<button class="big" id="ppick">${$t('להוסיף מאנשי הקשר')}</button>`:`<p class="note">${$t('כאן אי אפשר לגשת לאנשי הקשר. אפשר לשלוח קישור לחבר.')}</p>`}</section>`}
 const invite=()=>{const t=$t('בוא/י נשלח התראות אחד לשני ב־zanzullie. פותחים את הקישור ומאשרים:\n')+link();if(N)N.share(t)};
 // The send card: which friend, what it says, now or at a set time. It arrives on their phone as a notification.
 let sending=null;
@@ -752,7 +764,6 @@ app.addEventListener('click',e=>{if(e.target.closest('.wm')&&view=='home')return
  if(d.rm){if(b.dataset.sure||b.closest('.req,.m')){if(N)N.socialRemove(d.rm);to='';again();return toast($t('הוסר'))}b.dataset.sure=1;b.textContent=$t('בטוח? לחיצה נוספת מסירה');return}
  if(d.pd){if(!b.dataset.sure){b.dataset.sure=1;b.textContent=$t('להסיר?');return}S.people=(S.people||[]).filter(p=>p.id!=d.pd);save();const y=scrollY;friends();scrollTo(0,y);return toast($t('הוסר'))}
  if(b.id=='ppick')return void pickPeople();
- if(b.id=='padd'){const n=$('#pname').value.trim(),t=$('#ptel').value.trim();if(!n&&!t)return $('#pname').focus();const ok=addPerson(n,t);save();$('#pname').value=$('#ptel').value=typing.pname=typing.ptel='';const y=scrollY;friends();scrollTo(0,y);return toast(ok?$t('נוסף'):$t('כבר ברשימה'))}
  if(d.own){const x={id:'r'+Date.now(),cat:d.own,name:'',color:RED,on:true,times:['10:00'],days:[...EV],msgs:[]};S.items.push(x);save();homeY=-1;return turn('page',1,()=>{open(x);$('#name').focus()})}
  if(d.r){$('#msg').value=READY[d.r];return}
  if(d.c){filter=d.c;return home()}
@@ -815,7 +826,7 @@ app.addEventListener('focusout',e=>{if(e.target.dataset.ni&&view=='home')setTime
 app.addEventListener('toggle',e=>{const k=e.target.dataset.acc;if(!k)return;if(e.target.open){opened.add(k);e.target.querySelectorAll('.m textarea').forEach(grow)}else opened.delete(k)},true);
 app.addEventListener('keydown',e=>{if(e.target.id=='cq'&&e.key=='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();send()}});
 window.onBack=()=>{if(pend)return true;if($('#scan:not([data-out])')){closeScan();return true}if($(CARD)){closeCard();return true}const mm=$('#menu:not([data-out])');if(mm){shut(mm);return true}if(view=='home'||(view=='join'&&(!js||js>3)))return false;if(view=='join'){turn('page',-1,()=>join(js==3?2:js-1));return true}if(view=='quiz'&&!qi&&joining){turn('page',-1,()=>join(2));return true}if(view=='quiz'&&qi){turn('page',-1,()=>{qi--;quiz();scrollTo(0,0)});return true}back();return true};
-window.say=t=>toast(t);window.adopt=()=>{try{const n=JSON.parse(N.load());if(n&&n.items){S=n;if(S.quiz)wakeHer();if(view=='friends'&&N.inClaude)wa();else if(view=='send')sendPage();else if(joining&&S.user&&S.quiz){joining=false;home()}else if(!joining&&view!='friends'&&view!='lib'&&view!='chat')home();else window.refresh()}}catch(e){}};
+window.say=t=>toast(t);window.adopt=()=>{try{const n=JSON.parse(N.load());if(n&&n.items){S=n;if(S.quiz)wakeHer();if(view=='friends'&&N.inClaude)wa();else if(view=='send')sendPage();else if(joining&&S.user&&S.quiz){joining=false;home()}else if(!joining&&view!='contacts'&&view!='friends'&&view!='lib'&&view!='chat')home();else window.refresh()}}catch(e){}};
 // The Android app fetches newer screens by itself and says so here.
 // A new version takes its place by itself, the moment nobody is in the middle of something: on the first screen, with nothing written, open or just touched. It comes back to the same spot, without the opening.
 let due=false,touched=0;for(const t of['pointerdown','keydown','scroll'])addEventListener(t,()=>touched=Date.now(),{passive:true,capture:true});
