@@ -11,7 +11,7 @@
 /* White, or dark at night. Moravchick's own forms: a button is spaced words over a short line, a link sits on a fine one,
    and a choice is grey until it is made; then it is coloured and its line draws itself in.
    --d, --s and --e turn the movement round for left-to-right languages; --st and --sb are the phone's bars, which the app draws under. */
-:root{color-scheme:light;--ink:#16150f;--mute:#6b665d;--line:#16150f24;--red:#6e1f2a;--gilt:#b8975a;--ease:cubic-bezier(.22,.8,.24,1);--mo:cubic-bezier(.22,1,.36,1);--grey:#8a857c;--hair:rgba(22,21,15,.14);--bg:#fff;--soft:rgba(22,21,15,.35);--field:#cfccc4;--pill:#d9d6cf;--veil:rgba(28,26,22,.22);--ring:rgba(22,21,15,.07);--track:#e6e6e6;--del:#6e1f2a;--strip:#6e1f2a;--sub:#f2f0ef;--on:#16150f;--onl:rgba(22,21,15,.5);--d:1;--s:right;--e:left;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--hh:calc(66px + var(--st))}
+:root{color-scheme:light;--ink:#16150f;--mute:#6b665d;--line:#16150f24;--red:#6e1f2a;--gilt:#b8975a;--ease:cubic-bezier(.22,.8,.24,1);--mo:cubic-bezier(.22,1,.36,1);--grey:#8a857c;--hair:rgba(22,21,15,.14);--bg:#fff;--soft:rgba(22,21,15,.35);--field:#cfccc4;--pill:#d9d6cf;--veil:rgba(28,26,22,.22);--ring:rgba(22,21,15,.07);--track:#e6e6e6;--del:#6e1f2a;--strip:#6e1f2a;--sub:#fff;--on:#16150f;--onl:rgba(22,21,15,.5);--d:1;--s:right;--e:left;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--hh:calc(66px + var(--st))}
 [dir=ltr]{--d:-1;--s:left;--e:right}
 [data-night]{color-scheme:dark;--ink:#f2eee6;--mute:#aaa398;--line:#f2eee624;--red:#d0ad6b;--grey:#958f83;--hair:rgba(242,238,230,.16);--bg:#141310;--soft:rgba(242,238,230,.4);--field:#4d493f;--pill:#4d493f;--veil:rgba(8,8,6,.5);--ring:rgba(242,238,230,.14);--track:#3b382f;--del:#e39098;--strip:#45141b;--sub:#1c1a17;--on:#f2eee6;--onl:rgba(242,238,230,.55)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -74,7 +74,7 @@ h1{font:200 34px/1.12 Num,Outfit,Hb,sans-serif}
 #st,#sb{position:fixed;inset:0 0 auto;height:var(--st);background:var(--strip);z-index:60;pointer-events:none;transition:opacity .35s}#sb{inset:auto 0 0;height:var(--sb);background:var(--bg);z-index:34}
 html:not(.hold) [data-v=home]:not(.past):not(:has(#menu:not([data-out]))) #st{opacity:0}
 /* over the hero the phone's own buttons sit on a haze of its colour, so they can be read over the people */
-html:not(.hold) [data-v=home]:not(.low) #sb{background:linear-gradient(#f2f0ef00,#f2f0efd9 45%)}html[data-night]:not(.hold) [data-v=home]:not(.low) #sb{background:linear-gradient(#1c1a1700,#1c1a17d9 45%)}[data-v=home]:not(.past) #app>.hd{background:var(--sub);border-color:transparent;color:var(--on)}[data-v=home]:not(.past) #app>.hd small{color:var(--on)}
+html:not(.hold) [data-v=home]:not(.low) #sb{background:linear-gradient(#ffffff00,#ffffffd9 45%)}html[data-night]:not(.hold) [data-v=home]:not(.low) #sb{background:linear-gradient(#1c1a1700,#1c1a17d9 45%)}[data-v=home]:not(.past) #app>.hd{background:var(--sub);border-color:transparent;color:var(--on)}[data-v=home]:not(.past) #app>.hd small{color:var(--on)}
 .tell{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;margin-top:10px;border-bottom:1px solid var(--onl);background:linear-gradient(var(--red),var(--red)) var(--s) 100%/0 1.5px no-repeat}.tell:focus-within{background-size:100% 1.5px}.tell input{height:54px;font-size:18px;padding:0}.tell input::placeholder{color:var(--on);opacity:.86}.tell button{color:var(--on);border-color:transparent;margin-bottom:12px}
 .zf{display:flex;flex-wrap:wrap;gap:2px 24px;align-items:center;font-size:16px}
 /* the list at home */
@@ -243,7 +243,7 @@ if(!calm&&app.animate){let held=null;const rel=()=>{const e=held;held=null;if(!e
 const css=k=>parseFloat(ROOT.style.getPropertyValue(k))||0;let barNow='';
 function past(){const b=document.body.classList,pic=view=='home'&&innerWidth<900;b.toggle('past',view!='home'||scrollY>innerHeight-110-css('--st'));b.toggle('low',!pic||scrollY>css('--sb')/2);
  const over=pic&&!ROOT.classList.contains('hold')&&!$('#menu:not([data-out])'),top=over&&!b.contains('past')&&!S.night,low=!S.night,k=top+'|'+low;if(N&&N.icons&&k!=barNow){barNow=k;N.icons(top,low)}
- const m=$('meta[name=theme-color]');if(m){const v=over&&!b.contains('past')?S.night?'#1c1a17':'#f2f0ef':S.night?'#45141b':RED;if(m.content!=v)m.content=v}}
+ const m=$('meta[name=theme-color]');if(m){const v=over&&!b.contains('past')?S.night?'#1c1a17':'#ffffff':S.night?'#45141b':RED;if(m.content!=v)m.content=v}}
 // The app draws behind the phone's bars and says how tall they are; a browser says so itself.
 window.bars=(t,b)=>{ROOT.style.setProperty('--st',t+'px');ROOT.style.setProperty('--sb',b+'px');past()};
 let io;const FL='.it1,.acc,.f,.row,.sheet>.warn,.cal,.sheet>.big,section>*,.opts button,.qz>h1,.qz>.hi,.qz>.big,.m,.stack>*,.sheet>.tabs,.cat,.req';
@@ -324,7 +324,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if(view=='friends'&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;friends();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='5.4',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='5.5',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
