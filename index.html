@@ -449,6 +449,15 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 [data-night] .ps-c i{--e:#1d1d1b;background:linear-gradient(155deg,#3a3a37,#2a2a28)}
 [data-night] .ps-c i::before{opacity:.12}
 [data-night] .ps-c.on i{--e:#a9b69c;background:linear-gradient(155deg,#eef3e8,#cdd9c2);box-shadow:inset 0 1.5px 0 #fff,0 2px 0 var(--e),0 4px 0 var(--e),0 6px 0 var(--e),0 8px 0 var(--e),0 9px 0 #8d9a80,0 34px 38px -14px rgba(0,0,0,.85)}
+/* blobby: soft uneven shapes instead of squares, each a little different, the chosen one slowly breathing */
+.ps-c i{border-radius:44% 56% 52% 48%/42% 40% 60% 58%;align-items:center;text-align:center;justify-content:center;padding:30px 26px 62px}
+.ps-c:nth-child(3n+2) i{border-radius:56% 44% 45% 55%/45% 56% 44% 55%}
+.ps-c:nth-child(3n) i{border-radius:48% 52% 60% 40%/56% 44% 56% 44%}
+.ps-c.on i{animation:blob 9s ease-in-out infinite}
+.ps-c b{margin-top:16px}
+.ps-go{inset-inline-end:calc(50% - 23px);bottom:22px}
+@keyframes blob{0%,100%{border-radius:44% 56% 52% 48%/42% 40% 60% 58%}33%{border-radius:57% 43% 42% 58%/49% 57% 43% 51%}66%{border-radius:43% 57% 61% 39%/57% 45% 55% 43%}}
+@media(prefers-reduced-motion:reduce){.ps-c.on i{animation:none}}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -650,7 +659,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='9.7',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='9.8',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
