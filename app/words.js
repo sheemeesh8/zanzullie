@@ -757,5 +757,10 @@ const WORDS={
 "מה שכתבת":["What you wrote","Ce que vous avez écrit","Lo que escribiste"],
 "מוכנות":["Ready-made","Prêts","Listos"],
 "לחפש ב{0}":["Search in {0}","Chercher dans {0}","Buscar en {0}"],
-"פלוס שומר reminder לעצמך. שליחה שולחת note לחבר.":["Plus keeps a reminder for yourself. Send gives a friend a note.", "Le plus garde un rappel pour vous. Envoyer adresse une note à un ami.", "El más guarda un recordatorio para ti. Enviar manda una nota a un amigo."]
+"פלוס שומר reminder לעצמך. שליחה שולחת note לחבר.":["Plus keeps a reminder for yourself. Send gives a friend a note.", "Le plus garde un rappel pour vous. Envoyer adresse une note à un ami.", "El más guarda un recordatorio para ti. Enviar manda una nota a un amigo."],
+"עוד לא כתבתם":["Nothing written yet","Rien d’écrit pour l’instant","Aún no hay mensajes"],
+"עוד אין צ׳אטים. לוחצים על הפלוס ומצרפים חבר.":["No chats yet. Tap the plus and add a friend.","Pas encore de discussions. Touchez le plus et ajoutez un ami.","Aún no hay chats. Toca el más y añade un amigo."],
+"מתחברים פעם אחת: החבר סורק את הקוד הזה במצלמה, או מקבל ממך קישור. אחרי אישור הכול קופץ כהתראה.":["Connect once: your friend scans this code with their camera, or gets a link from you. After that, everything arrives as a notification.","On se connecte une fois : votre ami scanne ce code avec son appareil photo, ou reçoit un lien. Ensuite, tout arrive en notification.","Se conecta una vez: tu amigo escanea este código con la cámara, o recibe un enlace. Después todo llega como notificación."],
+"הפלוס פותח הודעת SMS עם הקישור לחיבור.":["The plus opens a text message with the connection link.","Le plus ouvre un SMS avec le lien de connexion.","El más abre un SMS con el enlace de conexión."],
+"כדי לשלוח צריך חבר אחד לפחות.":["You need at least one friend to send.","Il faut au moins un ami pour envoyer.","Necesitas al menos un amigo para enviar."]
 };
