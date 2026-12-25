@@ -1,16 +1,15 @@
 {
- "v": 56,
+ "v": 57,
  "shell": 14,
  "files": {
-  "index.html": "fbaecea5542d5d1264ddaaf64548ff180c5be6797ae433f286b2bd752d8245b2",
-  "library.js": "9856d207e694db4224cd5eb1411908648cb31d68fb8a9552059d67e5d8cf8d34",
-  "brain.js": "c8ac4fcf15ba19859a6e752461981b587ba3183468cecec9b7e0bf0d9120b2d3",
+  "index.html": "ad00637307b6c20be2e3c4cdb0ca584ebd89d1841da700bd71a15930daa0e3e8",
+  "library.js": "5cd357217ef72844fd9f23342b0e4729ef30a8d8528e9bf2b3496b28c6a1fc98",
+  "brain.js": "ab89ddedee2815e2c66b21f0dabe989b61284322941165d3b7cead0635a63aad",
   "noto-he.woff2": "8dd0a0bc744eca2c6d5d618bf002f8ef98b2948b31020e3cb64fe3587c9abb74",
   "poppins-num.woff2": "6f0c572590421075878908e0b380c5a6d404f72aa7d6d125385943be658f8399",
   "outfit-la.woff2": "6c18d579fd87c3776be068b762cbc83fde3acb543d49eabd3ade842eb987e887",
   "raleway-la.woff2": "b1bef1f03a77a36fc257c5525e32a1dd621bb6f935b743a419da7ed0b18dc8f5",
-  "words.js": "53f0a449413c5cf5ba5201532108e7a63f8fb30331d998159876a82eace721a7",
-  "crowd.js": "aac03ff3c1a8123c0996dab8e3229f78b3018ace3544db581fc5922a8836f5a3",
-  "crowd.webp": "fce546ee7d9836261cbfc51f9b8b6c1f5eacf879527d3f717333fe5acb190d30"
+  "words.js": "fe3cac25753da15f651a0bed130756a40ed4c1a9fa9fa7008bde8826363c55b3",
+  "hero.webp": "caaa78aeee6d083d7049a9b3f78cb606cab73a504132f7aa4274d1422b0ea5fd"
  }
 }
