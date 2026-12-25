@@ -461,6 +461,14 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 #buddy .bname{font-size:26px;font-weight:600;text-align:center;margin:0;max-width:100%;overflow-wrap:anywhere}
 #buddy .babout{font-size:15px;line-height:1.6;text-align:center;max-width:320px;margin:6px 0 0;opacity:.78;text-wrap:balance}
 #buddy canvas{cursor:grab}
+#nsb{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:0!important;border-radius:999px;background:var(--mist);color:var(--ink)}
+#nsb svg{width:20px;height:20px}
+#nsr{padding:6px 20px 8px}
+#nsr[hidden]{display:none}
+#nsr .inp{width:100%;box-sizing:border-box;margin:0;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:var(--mist);color:var(--ink);font-size:16px}
+#nsout{max-height:min(50vh,380px);overflow:auto;overscroll-behavior:contain}
+#nsout small{display:block;opacity:.6;font-size:11.5px;text-decoration:none!important;border:0!important;background:none!important;box-shadow:none!important}
+#nsout small::after{content:none!important}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -526,7 +534,7 @@ function past(){const b=document.body.classList,pic=view=='home'&&innerWidth<900
 // The app draws behind the phone's bars and says how tall they are; a browser says so itself.
 window.bars=(t,b)=>{ROOT.style.setProperty('--st',t+'px');ROOT.style.setProperty('--sb',b+'px');past()};
 let io;const FL='.cg,.evt,.it1,.acc,.f,.row,.sheet>.warn,.cal,.sheet>.big,section>*,.opts button,.qz>h1,.qz>.hi,.qz>.big,.m,.stack>*,.sheet>.tabs,.cat,.req';
-function draw(v,html,k=''){const ch=shown!=v+k,still=slid;shown=v+k;if(ch)app.innerHTML=html;else if(v=='home'){const t=document.createElement('div');t.innerHTML=html;swap($('.sheet'),t.querySelector('.sheet').innerHTML);for(const q of['.hd','.tb'])app.querySelector(q).innerHTML=t.querySelector(q).innerHTML}else swap(app,html);document.body.dataset.v=v;past();tabLine();if(io)io.disconnect();clearTimeout(tm);app.classList.toggle('in',ch&&!still);if(!ch)return;if(v=='home'){slider();budMount();psSearch();heroEdge()}
+function draw(v,html,k=''){const ch=shown!=v+k,still=slid;shown=v+k;if(ch)app.innerHTML=html;else if(v=='home'){const t=document.createElement('div');t.innerHTML=html;swap($('.sheet'),t.querySelector('.sheet').innerHTML);for(const q of['.hd','.tb'])app.querySelector(q).innerHTML=t.querySelector(q).innerHTML}else swap(app,html);document.body.dataset.v=v;past();tabLine();if(io)io.disconnect();clearTimeout(tm);app.classList.toggle('in',ch&&!still);if(!ch)return;if(v=='home'){slider();budMount();psSearch();noteSearch();heroEdge()}
  tm=setTimeout(()=>app.classList.remove('in'),2400);let first=still;
  io=new IntersectionObserver(es=>{let n=0;for(const e of es)if(e.isIntersecting){io.unobserve(e.target);if(first)continue;e.target.style.setProperty('--fd',Math.min(n++,5)*90+'ms');e.target.classList.add('fl')}first=false});app.querySelectorAll(FL).forEach(e=>io.observe(e))}
 addEventListener('scroll',()=>{const d=document.documentElement;d.classList.toggle('scrolled',scrollY>6);past();$('#prog').style.setProperty('--p',scrollY/Math.max(1,d.scrollHeight-innerHeight))},{passive:true});
@@ -662,7 +670,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='11.1',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='11.2',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -711,7 +719,7 @@ function home(){cur=null;view='home';const ok=!N||N.allowed();
  const when1=r=>{const q=r.on&&next([r]);return q?q.x.getTime():9e15},list=S.items.filter(r=>r.id!='bday').map(r=>[when1(r),r]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]);
  draw('home',`${hd()}${tabs()}<div class="dock"><div id="pqr" aria-live="polite"></div><div class="psq"><input id="pq" class="inp" type="search" enterkeyhint="search" autocomplete="off" value="${esc(psQ)}" placeholder="${$t('חיפוש')}" aria-label="${$t('לחפש בכל הקטגוריות')}"></div></div>
 <div class="hero"></div>
- <section class="ps" aria-label="${$t('קטגוריות')}"><div class="ps-h"><h2>${$t('קטגוריות')}</h2></div><div class="ps-rail">${psCats().map(k=>`<button class="ps-c" aria-label="${$t(CATS[k])}"><i><span class="ps-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg></span><b>${$t(CATS[k])}</b><small>${LIB.filter(x=>x.cat==k).slice(0,3).map(x=>$t(x.name)).join(', ')||CDESC(k)}</small><span class="ps-go">${LEFT}</span></i></button>`).join('')}</div></section>
+ <section class="ps" aria-label="${$t('קטגוריות')}"><div class="ps-h"><h2>${$t('קטגוריות')}</h2><button type="button" id="nsb" aria-controls="nsr" aria-expanded="${nsOpen}" aria-label="${$t('חיפוש notes')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></div><div id="nsr" ${nsOpen?'':'hidden'}><input id="nsq" class="inp" type="search" enterkeyhint="search" autocomplete="off" value="${esc(nsQ)}" placeholder="${$t('חיפוש notes')}" aria-label="${$t('חיפוש notes')}"><div id="nsout" aria-live="polite"></div></div><div class="ps-rail">${psCats().map(k=>`<button class="ps-c" aria-label="${$t(CATS[k])}"><i><span class="ps-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg></span><b>${$t(CATS[k])}</b><small>${LIB.filter(x=>x.cat==k).slice(0,3).map(x=>$t(x.name)).join(', ')||CDESC(k)}</small><span class="ps-go">${LEFT}</span></i></button>`).join('')}</div></section>
  <div class="sheet">${ok?'':`<div class="warn">${$t('בלי אישור להתראות שום דבר לא יקפוץ.')}<br><button id="perm">${$t('לאשר התראות')}</button></div>`}
  ${mineBar()}${searchBox()}<div class="browse" ${find.trim()?'hidden':''}><div class="lh"><button class="nw" id="lib" style="margin-inline-start:auto">${$t('התראה חדשה')}</button></div>${list.map(post1).join('')||`<p class="none">${$t('עוד אין פה התראות.')}</p><button class="big" data-go="lib">${$t('לבחור מהקטגוריות')}</button>`}</div></div>`);if(guest)setTimeout(meet,900)}
 let picked=[];const invited=new Set,pkey=p=>String(p.tel).replace(/\D/g,'')||String(p.name).toLowerCase(),canPick=()=>!!(navigator.contacts&&navigator.contacts.select);
@@ -868,11 +876,15 @@ let freeText='';
 const grown=then=>{if(S.adult)return true;ask($t('תוכן למבוגרים'),$t('התראות שובבות, עם רמזים ושתייה. למי שמעל 18.'),[[$t('כן, אני מעל 18'),()=>{S.adult=1;save();then()}],[$t('לא עכשיו'),()=>{},'alt']]);return false};
 function toCat(k,from){if(k=='adult'&&!grown(()=>toCat(k,from)))return;catKey=k;freeText='';catFrom='home';catPage();scrollTo(0,0)}
 // Search beside the categories: the category names and every ready notification in them.
-let psQ='';
+let psQ='',nsQ='',nsOpen=false;
+// The icon beside the heading opens a line that searches the notes.
+function noteSearch(){const b=$('#nsb'),row=$('#nsr'),i=$('#nsq');if(!b)return;
+ b.onclick=()=>{nsOpen=!nsOpen;row.hidden=!nsOpen;b.setAttribute('aria-expanded',nsOpen);if(nsOpen)return i.focus();i.value='';i.oninput()};
+ psSearch(i,$('#nsout'),v=>nsQ=v,false)}
 const whole=(t,q)=>(' '+t.toLowerCase()).split(/[\s,.!?״"]+/).some(w=>w.startsWith(q)||w.slice(1).startsWith(q)&&'והבלכמש'.includes(w[0]))?1:0;
-function psSearch(){const i=$('#pq'),out=$('#pqr');if(!i)return;let hits=[];
- const run=()=>{psQ=i.value;const q=psQ.trim().toLowerCase();if(!q){out.innerHTML='';return}
-  const cats=psCats().filter(k=>$t(CATS[k]).toLowerCase().includes(q));hits=psCats().filter(k=>k!='adult'||S.adult).flatMap(k=>notesOf(k).filter(t=>t.toLowerCase().includes(q)).map(t=>[k,t])).sort((a,b)=>whole(b[1],q)-whole(a[1],q));
+function psSearch(i=$('#pq'),out=$('#pqr'),keep=v=>psQ=v,withCats=true){if(!i)return;let hits=[];
+ const run=()=>{keep(i.value);const q=i.value.trim().toLowerCase();if(!q){out.innerHTML='';return}
+  const cats=!withCats?[]:psCats().filter(k=>$t(CATS[k]).toLowerCase().includes(q));hits=psCats().filter(k=>k!='adult'||S.adult).flatMap(k=>notesOf(k).filter(t=>t.toLowerCase().includes(q)).map(t=>[k,t])).sort((a,b)=>whole(b[1],q)-whole(a[1],q));
   out.innerHTML=cats.map(k=>`<button type="button" class="pn" data-qc="${k}"><span><b>${$t(CATS[k])}</b></span><i class="go">${LEFT}</i></button>`).join('')+hits.slice(0,30).map(([k,t],n)=>`<button type="button" class="pn" data-pq="${n}"><span><small>${$t(CATS[k])}</small>${esc(t)}</span><i class="go">${LEFT}</i></button>`).join('')+(hits.length>30?`<p class="note">${$t('ועוד {0}. כדאי לדייק את החיפוש.',hits.length-30)}</p>`:!hits.length&&!cats.length?`<p class="note">${$t('לא נמצא כלום.')}</p>`:'')};
  i.oninput=run;out.onclick=e=>{const b=e.target.closest('[data-qc],[data-pq]');if(!b)return;if(b.dataset.qc)return toCat(b.dataset.qc,'home');const[k,text]=hits[b.dataset.pq];noteCard(text,$t('לשלוח למישהו'),()=>card({id:'free',cat:k,name:text.slice(0,30),msgs:[text],note:'',times:[],days:[]}),k)};
  run()}
