@@ -769,5 +769,6 @@ const WORDS={
 "להעתיק את הקישור":["Copy the link","Copier le lien","Copiar el enlace"],
 "הקישור הועתק":["Link copied","Lien copié","Enlace copiado"],
 "אין לי, נרשמים כאן":["I don’t have it, sign up here","Je ne l’ai pas, m’inscrire ici","No la tengo, registrarme aquí"],
-"שלי":["Mine","À moi","Mío"]
+"שלי":["Mine","À moi","Mío"],
+"כל הקטגוריות":["All categories","Toutes les catégories","Todas las categorías"]
 };
