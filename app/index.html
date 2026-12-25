@@ -337,6 +337,8 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 #contacts .ct .ini{width:40px;height:40px}
 #contacts .plus{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#262626;color:#fff;font-size:22px;line-height:1;text-decoration:none;box-shadow:0 3px 6px rgba(0,0,0,.22),inset 0 1px 2px rgba(255,255,255,.14)}
 #contacts .plus.on{background:#059669;font-size:17px}
+#card .pals small{display:block;font-size:10px;color:var(--mute)}
+#card a.big{display:block;text-align:center}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -532,7 +534,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='send')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='7.0',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='7.1',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -582,7 +584,7 @@ function home(){cur=null;view='home';const ok=!N||N.allowed();
  ${mineBar()}${searchBox()}<div class="browse" ${find.trim()?'hidden':''}><div class="lh"><h2>${$t('ההתראות שלי')}</h2><button class="nw" id="lib">${$t('התראה חדשה')}</button></div>${list.map(row).join('')||`<p class="none">${$t('עוד אין פה התראות.')}</p><button class="big" data-go="lib">${$t('לבחור מהקטגוריות')}</button>`}</div></div>`);if(guest)setTimeout(meet,900)}
 // People: names and numbers the owner of the phone chose or typed. They stay on this device; nothing goes out until "invite" is pressed.
 const canPick=()=>!!(navigator.contacts&&navigator.contacts.select);
-const waNum=t=>{const d=String(t||'').replace(/[^\d+]/g,''),n=d.replace(/\+/g,'');return d[0]=='+'?n:n.startsWith('00')?n.slice(2):n[0]=='0'&&LANG=='he'?'972'+n.slice(1):''};
+const waNum=t=>{const d=String(t||'').replace(/[^\d+]/g,''),n=d.replace(/\+/g,'');return d[0]=='+'?n:n.startsWith('00')?n.slice(2):n[0]=='0'&&(LANG=='he'||/^05\d{8}$/.test(n))?'972'+n.slice(1):''};
 function addPerson(name,tel){name=String(name||'').trim().slice(0,40);tel=String(tel||'').trim().slice(0,24);if(!name&&!tel)return 0;const key=(n,t)=>t.replace(/\D/g,'')||n.toLowerCase(),list=S.people||(S.people=[]);if(list.some(p=>key(p.name,p.tel)==key(name||tel,tel)))return 0;list.push({id:'p'+Date.now().toString(36)+list.length,name:name||tel,tel});return 1}
 let picked=[];const pkey=p=>String(p.tel).replace(/\D/g,'')||String(p.name).toLowerCase(),added=p=>(S.people||[]).some(q=>pkey(q)==pkey(p));
 const inviteURL=tel=>`https://wa.me/${waNum(tel)}?text=${encodeURIComponent($t('בוא/י נשלח התראות אחד לשני ב־zanzullie. פותחים את הקישור ומאשרים:\n')+link())}`;
@@ -605,15 +607,21 @@ const invite=()=>{const t=$t('בוא/י נשלח התראות אחד לשני ב
 let sending=null;
 function card(r){closeCard();$('#toast').hidden=true;const m=r.msgs.filter(x=>x.trim()),nt=(r.note||'').trim(),t=m.length?m[Math.floor(Math.random()*m.length)]:nt||r.name;
  if(N&&!N.inClaude&&S.user&&S.user.name&&!soc().name)N.socialName(S.user.name);
- sending={r,to:'',at:'',text:nt&&nt!=t?t+'\n'+nt:t};const el=document.createElement('div');el.id='card';el.setAttribute('role','dialog');el.setAttribute('aria-label',$t('שליחת התראה'));document.body.append(el);el.addEventListener('click',cardTap);el.addEventListener('submit',e=>{e.preventDefault();cardSend()});el.addEventListener('input',e=>{if(e.target.id=='ctext')sending.text=e.target.value;if(e.target.id=='cat')sending.at=e.target.value;const w=$('#cwa');if(w)w.href=wa.h(sending.text)});fillCard()}
+ sending={r,to:'',at:'',text:nt&&nt!=t?t+'\n'+nt:t};const el=document.createElement('div');el.id='card';el.setAttribute('role','dialog');el.setAttribute('aria-label',$t('שליחת התראה'));document.body.append(el);el.addEventListener('click',cardTap);el.addEventListener('submit',e=>{e.preventDefault();cardSend()});el.addEventListener('input',e=>{if(e.target.id=='ctext')sending.text=e.target.value;if(e.target.id=='cat')sending.at=e.target.value;const w=$('#cwa');if(w)w.href=cardWa()});fillCard()}
 const CARD='#card:not([data-out])',closeCard=()=>{const c=$(CARD);if(c)leave(c,'0 100%');sending=null};
-function fillCard(){const q=sending,claude=N&&N.inClaude,ok=claude?[]:(soc().friends||[]).filter(f=>f.ok);
+// Who a note can go to: connected friends get it in the app; anyone else on the people list gets it in WhatsApp.
+const person=()=>sending&&sending.to.startsWith('w:')&&(S.people||[]).find(p=>'w:'+p.id==sending.to);
+const cardWa=()=>{const p=person();return wa.h(sending.text).replace('wa.me/?','wa.me/'+(p?waNum(p.tel):'')+'?')};
+async function pickForCard(){let got;try{got=await navigator.contacts.select(['name','tel'],{multiple:true})}catch(e){return toast($t('בלי גישה לאנשי הקשר אי אפשר להציג אותם.'))}if(!sending||!got||!got.length)return;let last=0;for(const c of got){if(addPerson((c.name||[])[0],(c.tel||[])[0]))last=S.people[S.people.length-1]}save();if(last&&got.length==1)sending.to='w:'+last.id;fillCard()}
+function fillCard(){const q=sending,claude=N&&N.inClaude,ok=claude?[]:(soc().friends||[]).filter(f=>f.ok),ppl=claude?[]:(S.people||[]).slice().sort((a,b)=>a.name.localeCompare(b.name,LANG)),app=ok.length&&!person();
+ const pals=ok.length||ppl.length?`<p class="lb">${$t('למי')}</p><div class="pals">${ok.length?`<button type="button" data-ct="" aria-pressed="${!q.to}"><span class="all">${$t('כולם')}</span>${$t('לכולם')}</button>`:''}${ok.map(f=>`<button type="button" data-ct="${f.topic}" aria-pressed="${q.to==f.topic}">${ini(f.name)}<span class="el1">${esc(f.name)}</span></button>`).join('')}${ppl.map(p=>`<button type="button" data-ct="w:${p.id}" aria-pressed="${q.to=='w:'+p.id}">${ini(p.name)}<span class="el1">${esc(p.name)}</span><small>${$t('וואטסאפ')}</small></button>`).join('')}${canPick()?`<button type="button" data-cadd><span class="all">+</span>${$t('להוסיף')}</button>`:''}</div>`:'';
+ const when=`<p class="lb">${$t('מתי')}</p><div class="when"><button type="button" data-cw="0" aria-pressed="${!q.at}">${$t('עכשיו')}</button><button type="button" data-cw="1" aria-pressed="${!!q.at}">${$t('לתזמן')}</button>${q.at?`<input type="datetime-local" id="cat" value="${q.at}" min="${loc(new Date)}" aria-label="${$t('מתי לשלוח')}">`:''}</div>`;
+ const link=href=>`<a class="big" id="cwa" target="_blank" rel="noopener" href="${href}">${$t('לשלוח בוואטסאפ')}</a>`;
  const html=`<form><div class="ch"><h2>${$t('שליחת התראה')}</h2><button type="button" data-cx aria-label="${$t('סגירה')}">×</button></div>
  <textarea class="inp" id="ctext" rows="2" maxlength="240" aria-label="${$t('מה יהיה כתוב')}">${esc(q.text)}</textarea>
- ${claude?'':ok.length?`<p class="lb">${$t('למי')}</p><div class="pals"><button type="button" data-ct="" aria-pressed="${!q.to}"><span class="all">${$t('כולם')}</span>${$t('לכולם')}</button>${ok.map(f=>`<button type="button" data-ct="${f.topic}" aria-pressed="${q.to==f.topic}">${ini(f.name)}<span class="el1">${esc(f.name)}</span></button>`).join('')}</div>`:''}
- ${claude||ok.length?`<p class="lb">${$t('מתי')}</p><div class="when"><button type="button" data-cw="0" aria-pressed="${!q.at}">${$t('עכשיו')}</button><button type="button" data-cw="1" aria-pressed="${!!q.at}">${$t('לתזמן')}</button>${q.at?`<input type="datetime-local" id="cat" value="${q.at}" min="${loc(new Date)}" aria-label="${$t('מתי לשלוח')}">`:''}</div>
- ${claude&&!q.at?`<a class="big" id="cwa" target="_blank" rel="noopener" href="${wa.h(q.text)}">${$t('לשלוח בוואטסאפ')}</a>`:`<button class="big">${q.at?$t('לתזמן שליחה'):$t('לשלוח')}</button>`}`
- :`<p class="note">${$t('כדי שזה יקפוץ לחבר בטלפון, קודם מתחברים: שולחים לו קישור, או שהוא סורק את הקוד שלך.')}</p><button type="button" class="big" data-cs>${$t('להראות את הקוד שלי')}</button>`}</form>`,c=$(CARD),f=c.firstElementChild;if(f)swap(f,html.slice(6,-7));else c.innerHTML=html}
+ ${claude?when+(q.at?`<button class="big">${$t('לתזמן שליחה')}</button>`:link(wa.h(q.text)))
+ :pals+(app?when+`<button class="big">${q.at?$t('לתזמן שליחה'):$t('לשלוח')}</button>`
+ :(ok.length||ppl.length?'':`<p class="note">${$t('כדי שזה יקפוץ לחבר בטלפון, קודם מתחברים: שולחים לו קישור, או שהוא סורק את הקוד שלך.')}</p>`)+link(cardWa())+(ok.length||ppl.length?'':`${canPick()?`<button type="button" class="big alt" data-cadd>${$t('להוסיף מאנשי הקשר')}</button>`:''}<button type="button" class="big alt" data-cs>${$t('להראות את הקוד שלי')}</button>`))}</form>`,c=$(CARD),f=c.firstElementChild;if(f)swap(f,html.slice(6,-7));else c.innerHTML=html}
 // A small sheet with a question: [words, what to do or where to go, look].
 function ask(title,note,list){closeCard();$('#toast').hidden=true;const el=document.createElement('div');el.id='card';el.setAttribute('role','dialog');el.setAttribute('aria-label',title);
  el.innerHTML=`<form><div class="ch"><h2>${title}</h2><button type="button" data-cx aria-label="${$t('סגירה')}">×</button></div><p class="note">${note}</p>${list.map(([t,f,c],i)=>typeof f=='string'?`<a class="big ${c||''}" data-i="${i}" href="${f}">${t}</a>`:`<button type="button" class="big ${c||''}" data-i="${i}">${t}</button>`).join('')}</form>`;
@@ -627,8 +635,8 @@ function meet(){if(!guest||!ready()||joining||view=='join'||view=='quiz'||ROOT.c
  ask($t('הזמנה מחבר'),$t('לצרף את מי שהקוד הזה שלו? תישלח בקשה, ואחרי אישור אפשר לשלוח התראות אחד לשני.'),[...(N&&N.web&&DROID?[[$t('לפתוח באפליקציה'),inApp(c)]]:[]),[N&&N.web&&DROID?$t('לצרף כאן, בדפדפן'):$t('לצרף'),()=>{go('add',c)},N&&N.web&&DROID?'alt':'']])}
 window.arrive=t=>{const m=CODE.exec(String(t).toLowerCase());if(!m||(N&&N.inClaude))return;guest=m[0];setTimeout(meet,300)};
 function cardTap(e){const b=e.target.closest('button,a');if(e.target.id=='card')return closeCard();if(!b)return;const d=b.dataset;
- if('cx'in d)closeCard();else if('ct'in d){sending.to=d.ct;fillCard()}else if(d.cw){sending.at=d.cw=='1'?sending.at||loc(new Date(Date.now()+36e5)):'';fillCard()}else if('cs'in d){closeCard();goTo('friends',null,toQr)}else if('cf'in d){closeCard();scan()}}
-function cardSend(){const q=sending,v=q.text.trim();if(!v)return toast($t('צריך לכתוב משהו'));when=q.at;const at=whenAt();if(at<0)return;
+ if('cx'in d)closeCard();else if('ct'in d){sending.to=d.ct;fillCard()}else if('cadd'in d)pickForCard();else if(d.cw){sending.at=d.cw=='1'?sending.at||loc(new Date(Date.now()+36e5)):'';fillCard()}else if('cs'in d){closeCard();goTo('friends',null,toQr)}else if('cf'in d){closeCard();scan()}}
+function cardSend(){const q=sending,v=q.text.trim();if(person())return;if(!v)return toast($t('צריך לכתוב משהו'));when=q.at;const at=whenAt();if(at<0)return;
  if(N&&N.inClaude){if(!at)return;S.sends=[...(S.sends||[]).slice(-50),{id:String(Date.now()),text:v,at}];when='';save();closeCard();return toast($t('תוזמן ל{0}',day(at)))}
  go('send',q.to,at+'|'+v)}
 // The chat. In Claude he answers through Claude; elsewhere guess() in brain.js reads the message on the device.
