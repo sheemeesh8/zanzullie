@@ -1,5 +1,5 @@
 // Ready-made reminders. times(w,s,q): wake and sleep in minutes, q = 1 calm, 2 normal, 3 a lot.
-const CATS={daily:'יום יום',family:'משפחה',friends:'חברים',study:'לימודים',work:'עבודה',fit:'כושר',body:'גוף ובריאות',home:'בית וסידורים',love:'פרגונים',fun:'שטויות'};
+const CATS={daily:'יום יום',family:'משפחה',friends:'חברים',study:'לימודים',work:'עבודה',fit:'כושר',body:'גוף ובריאות',home:'בית וסידורים',love:'פרגונים',fun:'שטויות',adult:'18+'};
 const spread=(a,b,n)=>Array.from({length:n},(_,i)=>Math.round((a+(b-a)*(i+.5)/n)/15)*15);
 const WEEK=[0,1,2,3,4],EV=[0,1,2,3,4,5,6];
 const LIB=[
@@ -62,7 +62,107 @@ const zanSuits=(t,l)=>{const h=t.getHours(),n=h<5?h+24:h,day=new Date(t-(h<5?864
 let zanLast=[];
 const zanLine=t=>{const fit=ZAN.filter(l=>zanSuits(t,l)).map(l=>$t(l[2])),f=fit.filter(s=>!zanLast.includes(s)),p=f.length?f:fit.length?fit:ZAN.slice(4,7).map(l=>$t(l[2])),s=p[Math.floor(Math.random()*p.length)];zanLast=[...zanLast,s].slice(-10);return s};
 // Ready notifications by category, one a line: Hebrew|English.
-const NOTES={daily:`
+const NOTES={adult:`בא לי עליך. תחזור הביתה|I want you. Come home
+הלילה המיטה לא רק לשינה|Tonight the bed isn’t just for sleeping
+להתגלח. רק ליתר ביטחון|Shave. Just in case
+ללבוש את התחתונים הטובים|Wear the good underwear
+זה לא ערב לפיג׳מה עם חורים|Not a holey pajamas night
+לקנות נרות. אתה יודע למה|Buy candles. You know why
+לכבות את הטלוויזיה, יש תוכנית טובה יותר|TV off, there’s a better plan
+מישהו פה נראה טוב מדי היום|Someone looks too good today
+החולצה הזאת מחמיאה. להוריד אחר כך|That shirt suits you. Lose it later
+יש לך נשיקה בהמתנה|You have a kiss on hold
+לנשק כמו שמתכוונים|Kiss like you mean it
+נשיקה של יותר משש שניות|A kiss longer than six seconds
+לשלוח הודעה שתגרום להסמיק|Send a text that makes them blush
+לא לשלוח את זה לקבוצה המשפחתית|Do not send that to the family group
+לבדוק פעמיים למי ההודעה הולכת|Check twice who you’re texting
+לנעול את הדלת. ליתר ביטחון|Lock the door. To be safe
+הילדים ישנים. חלון הזדמנויות|Kids asleep. Window of opportunity
+דייט בלי טלפונים, והמשך בהתאם|Phone-free date, then see
+להזמין אוכל, יש דברים חשובים יותר|Order in, there are better things to do
+עיסוי. בלי שעון|A massage. No clock
+שמן לעיסוי, להוסיף לרשימה|Add massage oil to the list
+מקלחת לשניים, לחסוך במים|Shower for two, save water
+להחליף מצעים. יש להם ציפיות|Fresh sheets. They have expectations
+זה הסימן להתחיל את הפלרטוט|Your cue to start flirting
+לתת מבט אחד ארוך מדי|Hold that look too long
+לבשם את הצוואר|Perfume on the neck
+השפתון האדום מחכה|The red lipstick is waiting
+היום הולכים על סקסי|Going for sexy today
+המראה אמרה וואו. להאמין לה|The mirror said wow. Believe it
+תמונה יפה, רק למי שמותר|A nice photo, only for the right eyes
+לא לשמור את זה בענן המשפחתי|Keep that out of the family cloud
+מוזיקה של לילה, ווליום נמוך|Late-night music, volume low
+לעמעם אורות|Dim the lights
+להגיד מה בא לך. בלי לנחש|Say what you want. No guessing
+לשאול מה בא להם. ולהקשיב|Ask what they want. Listen
+כן זה כן. ושואלים|Yes means yes. So ask
+להביא הגנה. תמיד|Bring protection. Always
+לבדוק תוקף של קונדומים|Check the condom expiry date
+לקבוע בדיקה תקופתית, זה סקסי|Book your checkup, that’s sexy
+לשתות כוס יין בנחת|A slow glass of wine
+בירה קרה, הרווחת|A cold beer, you earned it
+על כל כוס, כוס מים|A water for every drink
+לא לנהוג אחרי ששתית. מונית|Had a drink? Take a cab
+לקבוע נהג תורן|Pick a designated driver
+לא לכתוב לאקס אחרי שתי כוסות|No texting the ex after two glasses
+להחביא את הטלפון מעצמך הלילה|Hide your phone from yourself tonight
+לאכול לפני ששותים|Eat before you drink
+מים ואקמול ליד המיטה, לליתר ביטחון|Water by the bed, just in case
+ההנגאובר של מחר מוסר ד״ש|Tomorrow’s hangover says hi
+סבבה, עוד אחד. אחרון באמת|One more. Really the last
+לצאת לבר, להתלבש בהתאם|Bar night, dress the part
+לרקוד כאילו אף אחד לא מצלם|Dance like nobody’s filming
+לא לשלם לכולם בשתיים בלילה|Don’t buy everyone rounds at 2am
+להגיע הביתה בשלום ולעדכן|Get home safe and text
+ווטאבר, הגיע לך ערב פרוע|Whatever, you’ve earned a wild night
+יאללה, תפסיק להיות כבד|Come on, stop being so heavy
+קום, יא עצלן|Get up, you lazy thing
+תזיז את התחת מהספה|Get your butt off the sofa
+התחת הזה לא ייבנה לבד|That butt won’t build itself
+התחת שלך נראה מעולה היום|Your butt looks great today
+יא אללה איזה חתיכה|Damn, what a catch
+מסוכן להיראות ככה|Looking like that is dangerous
+מי זה הדבר הזה במראה?|Who is that in the mirror?
+היום אתם אסון יפה|You’re a gorgeous disaster today
+לעזאזל, עשית את זה|Hell, you did it
+שיט, שכחת משהו. תבדוק|Shoot, you forgot something
+די לדפדף באפליקציית ההיכרויות. לשלוח משהו|Stop swiping, send something
+לענות לדייט, הוא מחכה|Reply to your date, they’re waiting
+לא לפתוח ב״היי״. להתאמץ|Don’t open with “hey”. Try
+לבחור תמונת פרופיל מהעשור הזה|Pick a profile photo from this decade
+לספר לחבר טוב איפה הדייט|Tell a friend where the date is
+דייט ראשון: מקום ציבורי|First date: somewhere public
+צחצוח שיניים, אולי יתנשקו|Brush up, there might be kissing
+מסטיק בכיס|Gum in your pocket
+מגיע לך פלירטוט קטן|You deserve a little flirting
+להחמיא למשהו שלא רואים בתמונות|Compliment something photos miss
+להשאיר פתק חצוף בכיס|Slip a cheeky note in their pocket
+לשלוח אימוג׳י חציל ולהתנהג כאילו כלום|Send an eggplant, act innocent
+לשלוח אימוג׳י אפרסק בלי הסבר|Send a peach, no explanation
+הערב: אסור לדבר על עבודה|Tonight: no work talk
+הערב: אתם, ספה, בלי מכנסיים|Tonight: you, sofa, no pants
+יום בלי חזייה נשמע מצוין|A no-bra day sounds great
+מכנסיים זה המלצה בלבד|Pants are only a suggestion
+לסגור וילונות לפני שמסתובבים ככה|Curtains, before strolling like that
+השכנים שומעים. להגביר מוזיקה|Neighbors can hear. Music up
+בוקר טוב, סקסי|Good morning, sexy
+לילה טוב. או שלא|Good night. Or not
+ללכת לישון מוקדם. לא לישון|Early to bed. Not to sleep
+להתגעגע בקול|Miss them out loud
+״אני בדרך״ עם קריצה|“On my way”, with a wink
+להביא משהו מתוק. חוץ ממך|Bring something sweet. Besides you
+קצפת. לא לעוגה|Whipped cream. Not for cake
+תותים ושוקולד, תעשו את החשבון|Strawberries and chocolate, you figure it out
+לתכנן סופ״ש בלי ילדים|Plan a kid-free weekend
+להזמין חדר במלון, סתם ככה|Book a hotel room, just because
+לשחק אמת או חובה|Play truth or dare
+לספר פנטזיה קטנה|Share a little fantasy
+להזכיר להם כמה הם מושכים|Tell them how hot they are
+כאב ראש? לנוח זה בסדר גמור|Headache? Resting is totally fine
+להגיד לא זה גם סקסי|Saying no is fine too`,
+daily:`
 לקום מהמיטה. כן, עכשיו|Get out of bed. Yes, now
 לסדר את המיטה|Make the bed
 לפתוח חלון|Open a window

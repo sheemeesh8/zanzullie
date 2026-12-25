@@ -781,5 +781,11 @@ const WORDS={
 "החץ ליד note שואל: לשלוח למישהו, או לשים לעצמך תזכורת.":["The arrow beside a note asks: send it to someone, or remind yourself.", "La flèche près d’une note demande : l’envoyer, ou vous le rappeler.", "La flecha junto a una nota pregunta: ¿enviarla o recordártela?"],
 "התראה חופשית: לכתוב כאן":["Free notification: write here", "Notification libre : écrivez ici", "Notificación libre: escribe aquí"],
 "לפי התשובות נקבעות השעות. תזכורות מוסיפים רק בעצמך.":["The answers set the hours. Only you add reminders.", "Les réponses fixent les horaires. Vous seul ajoutez des rappels.", "Las respuestas fijan las horas. Solo tú añades recordatorios."],
-"התזכורות שלי":["My reminders", "Mes rappels", "Mis recordatorios"]
+"התזכורות שלי":["My reminders", "Mes rappels", "Mis recordatorios"],
+"18+":["18+", "18+", "18+"],
+"פלרטוט, לילה ושתייה":["Flirting, nights and drinks", "Flirt, nuits et verres", "Coqueteo, noches y copas"],
+"תוכן למבוגרים":["Adult content", "Contenu pour adultes", "Contenido para adultos"],
+"התראות שובבות, עם רמזים ושתייה. למי שמעל 18.":["Cheeky notifications, with innuendo and drinking. For over 18s.", "Notifications coquines, avec sous-entendus et alcool. Plus de 18 ans.", "Notificaciones pícaras, con insinuaciones y alcohol. Para mayores de 18."],
+"כן, אני מעל 18":["Yes, I’m over 18", "Oui, j’ai plus de 18 ans", "Sí, soy mayor de 18"],
+"לא עכשיו":["Not now", "Pas maintenant", "Ahora no"]
 };

@@ -603,12 +603,12 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='9.2',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='9.3',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
 // The slider under the hero, after Moravchick's pages slider: the card in the middle is large, the others smaller and paler at its sides. The one that reaches the middle turns dark.
-const ICONS={daily:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/>',
+const ICONS={adult:'<path d="M12 3c1 4 6 5.5 6 11a6 6 0 0 1-12 0c0-2.5 1.2-4 2.5-5 .2 1.7 1 2.6 2 3C10 9 11 6 12 3z"/>',daily:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/>',
 family:'<circle cx="7.5" cy="7" r="3"/><circle cx="16.5" cy="7" r="3"/><circle cx="12" cy="14.2" r="2.1"/><path d="M2.5 19v-2a5 5 0 0 1 5-5M21.5 19v-2a5 5 0 0 0-5-5M8.2 21a3.8 3.8 0 0 1 7.6 0"/>',
 friends:'<path d="M4 4.5h16A1.5 1.5 0 0 1 21.5 6v9.5a1.5 1.5 0 0 1-1.5 1.5h-8l-4.5 4v-4H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5z"/><path d="M8 10.8h.01M12 10.8h.01M16 10.8h.01"/>',
 study:'<path d="M12 6.5C10 4.8 7 4.2 3 4.5v13.8c4-.3 7 .3 9 2 2-1.7 5-2.3 9-2V4.5c-4-.3-7 .3-9 2zM12 6.5v13.8"/>',
@@ -650,7 +650,7 @@ function found(){const q=find.trim().toLowerCase();if(!q)return'';const has=a=>a
 function home(){cur=null;view='home';const ok=!N||N.allowed();
  const when1=r=>{const q=r.on&&next([r]);return q?q.x.getTime():9e15},list=S.items.filter(r=>r.id!='bday').map(r=>[when1(r),r]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]);
  draw('home',`${hd()}${tabs()}<div class="hero"></div>
- <section class="ps" aria-label="${$t('קטגוריות')}"><div class="ps-h"><h2>${$t('קטגוריות')}</h2><button data-go="lib">${$t('כל הקטגוריות')}</button></div><div class="ps-rail">${psCats().map(k=>`<button class="ps-c" aria-label="${$t(CATS[k])}"><i><span class="ps-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg></span><b>${$t(CATS[k])}</b><small>${LIB.filter(x=>x.cat==k).slice(0,3).map(x=>$t(x.name)).join(', ')}</small><span class="ps-go">${LEFT}</span></i></button>`).join('')}</div></section>
+ <section class="ps" aria-label="${$t('קטגוריות')}"><div class="ps-h"><h2>${$t('קטגוריות')}</h2><button data-go="lib">${$t('כל הקטגוריות')}</button></div><div class="ps-rail">${psCats().map(k=>`<button class="ps-c" aria-label="${$t(CATS[k])}"><i><span class="ps-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg></span><b>${$t(CATS[k])}</b><small>${LIB.filter(x=>x.cat==k).slice(0,3).map(x=>$t(x.name)).join(', ')||$t('פלרטוט, לילה ושתייה')}</small><span class="ps-go">${LEFT}</span></i></button>`).join('')}</div></section>
  <div class="sheet">${ok?'':`<div class="warn">${$t('בלי אישור להתראות שום דבר לא יקפוץ.')}<br><button id="perm">${$t('לאשר התראות')}</button></div>`}
  ${mineBar()}${searchBox()}<div class="browse" ${find.trim()?'hidden':''}><div class="lh"><button class="nw" id="lib" style="margin-inline-start:auto">${$t('התראה חדשה')}</button></div>${list.map(post1).join('')||`<p class="none">${$t('עוד אין פה התראות.')}</p><button class="big" data-go="lib">${$t('לבחור מהקטגוריות')}</button>`}</div></div>`);if(guest)setTimeout(meet,900)}
 let picked=[];const invited=new Set,pkey=p=>String(p.tel).replace(/\D/g,'')||String(p.name).toLowerCase(),canPick=()=>!!(navigator.contacts&&navigator.contacts.select);
@@ -760,7 +760,9 @@ function catPage(){cur=null;view='cat';
  draw('cat',`<header class="hd"><button class="bk" id="back" aria-label="${$t('חזרה')}">${CHEV}</button><h1>${$t(CATS[catKey])}</h1></header><div class="sheet"><div class="free"><textarea id="free" class="inp" rows="1" maxlength="240" placeholder="${$t('התראה חופשית: לכתוב כאן')}" aria-label="${$t('התראה חופשית: לכתוב כאן')}">${esc(freeText)}</textarea><button class="go" data-free aria-label="${$t('מה לעשות עם זה?')}">${LEFT}</button></div>${notesOf(catKey).map((t,i)=>`<button class="pn" data-nx="${i}"><span>${esc(t)}</span><i class="go">${LEFT}</i></button>`).join('')}</div>`,catKey);
  const f=$('#free');if(f)f.oninput=()=>freeText=f.value}
 let freeText='';
-function toCat(k,from){catKey=k;freeText='';catFrom='home';catPage();scrollTo(0,0)}
+// The 18+ notifications are shown only after the person says they are old enough.
+const grown=then=>{if(S.adult)return true;ask($t('תוכן למבוגרים'),$t('התראות שובבות, עם רמזים ושתייה. למי שמעל 18.'),[[$t('כן, אני מעל 18'),()=>{S.adult=1;save();then()}],[$t('לא עכשיו'),()=>{},'alt']]);return false};
+function toCat(k,from){if(k=='adult'&&!grown(()=>toCat(k,from)))return;catKey=k;freeText='';catFrom='home';catPage();scrollTo(0,0)}
 function lib(){cur=null;view='lib';
  draw('lib',`${hd($t('קטגוריות'),`<button class="x" id="lreset">${$t('איפוס')}</button>`)}${tabs()}<div class="sheet">${searchBox()}<div class="browse" ${find.trim()?'hidden':''}><p class="note">${$t('בוחרים קטגוריה ומוסיפים.')}</p>${CHAT?`<button class="big alt" id="talk">${$t('לספר ל־zanzullie ושהוא יציע')}</button>`:''}
  <div style="margin-top:18px">${Object.keys(CATS).map(c=>{return`<button class="cr" data-cat="${c}"><span>${$t(CATS[c])}</span><small>${notesOf(c).length}</small>${LEFT}</button>`}).join('')}</div></div></div>`)}
@@ -835,7 +837,7 @@ app.addEventListener('click',e=>{if(e.target.closest('.wm')&&view=='home')return
  if(b.id=='wcopy')return void navigator.clipboard.writeText($('#wmsg').value).then(()=>toast($t('הועתק')),()=>toast($t('ההעתקה נחסמה')));
  if(d.mine){if(d.mine==view)return;if(d.mine=='cal'){calDay='';cal();return scrollTo(0,0)}home();return toList()}
  if(b.id=='fadd'||b.id=='fadd2')return addSheet();
- if(d.nc){talkCat=d.nc;const y=scrollY;talkPage();return scrollTo(0,y)}
+ if(d.nc){if(d.nc=='adult'&&!grown(()=>{talkCat='adult';talkPage()}))return;talkCat=d.nc;const y=scrollY;talkPage();return scrollTo(0,y)}
  if(d.nt){const t=talkNotes()[d.nt],f=(soc().friends||[]).find(f=>f.topic==to);if(t&&f)noteCard(t,when?$t('לתזמן ל{0}',esc(f.name)):$t('לשלוח ל{0}',esc(f.name)),()=>{const at=whenAt();if(at>=0)go('send',f.topic,at+'|'+t.slice(0,240))});return}
  if('free' in d){const v=$('#free').value.trim();if(!v)return $('#free').focus();return noteCard(v,$t('לשלוח למישהו'),()=>card({id:'free',cat:catKey,name:v.slice(0,30),msgs:[v],note:'',times:[],days:[]}),catKey)}
  if(d.nx){const text=notesOf(catKey)[d.nx],k=catKey;return noteCard(text,$t('לשלוח למישהו'),()=>card({id:'free',cat:k,name:text.slice(0,30),msgs:[text],note:'',times:[],days:[]}),k)}

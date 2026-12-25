@@ -1,11 +1,11 @@
 {
- "v": 92,
+ "v": 93,
  "shell": 14,
  "files": {
-  "index.html": "31872fed3686a217b1f5dbca703d9e6aeacc898e249202b4687afc45e55cb2dd",
-  "library.js": "7ebd21ae64a61d82134705979cae2c8e84dde69771aa45fb53481f3710f1a75c",
+  "index.html": "96bdc9e431ead5c4d08c938bfc7af1050b0a1597fe130c07a4cf2c6754c2579f",
+  "library.js": "7f9c7372f757d1ebad7038378d6fc83bdf0932f86b97d29bf5b9e3e0196f970c",
   "brain.js": "ab89ddedee2815e2c66b21f0dabe989b61284322941165d3b7cead0635a63aad",
-  "words.js": "ad93ea621b25bf67533626635ecddb74e30e829b5ea98d4c3f4b8a681124acfc",
+  "words.js": "0c3eba28ad285b0bf80639d3dfc4603002d95de8d14716f76ce19f72d3339c04",
   "hero.webp": "fd5eb9cde9f4121c969e80b26dd8e53c11d9a254d388ad2fe88790fb303f6c25",
   "qrgen.js": "a9d05d87a8f44389715ecea4b823542d3d5bb7477014fb8d6a8a4e99bb9ce04f",
   "jsqr.js": "6b03d66adb51831d653d2c4caa6d078fd850b0260e21545929f73f7d1465c5e1",
