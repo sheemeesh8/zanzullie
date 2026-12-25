@@ -653,7 +653,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='11.6',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='11.7',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -834,6 +834,18 @@ function budGL(cv){const test=document.createElement('canvas');if(!(test.getCont
   P.model.rotation.y=st.yaw;P.model.position.y=j*1.6;R.render(scene,camera)};
  draw.st=st;draw.light=()=>{night=night?0:1;return night};
  return draw}
+// On a phone the page stops with the categories right under the headers: a swipe down from the plant ends there,
+// and so does a swipe up that would have left it halfway. Only a finger or a wheel is caught, never the app's own scrolls.
+let swipe=null,finger=false,settle=0;
+const stopAt=()=>{const h=$('.ps-h'),t=$('#app>.tb');return view=='home'&&innerWidth<900&&h&&t?Math.round(h.getBoundingClientRect().top+scrollY-t.getBoundingClientRect().bottom-2):0};
+const land=()=>{clearTimeout(settle);settle=setTimeout(()=>{if(finger||swipe==null)return;const t=stopAt(),y=scrollY,from=swipe;swipe=null;if(!t)return;
+ const to=from<t-4&&y>t+4?t:y>4&&y<t-4?(y>from?t:0):null;if(to!=null)scrollTo({top:to,behavior:calm?'auto':'smooth'})},140)};
+addEventListener('touchstart',()=>{finger=true;clearTimeout(settle);if(swipe==null)swipe=scrollY},{passive:true});
+for(const k of['touchend','touchcancel'])addEventListener(k,()=>{finger=false;land()},{passive:true});
+addEventListener('wheel',()=>{if(swipe==null)swipe=scrollY;land()},{passive:true});
+addEventListener('scroll',()=>{if(swipe==null)return;const t=stopAt();
+ // the glide after the finger lifts is halted at the stop
+ if(!finger&&t&&swipe<t-4&&scrollY>=t){swipe=null;clearTimeout(settle);const r=document.documentElement;r.style.overflowY='hidden';scrollTo({top:t,behavior:'instant'});return setTimeout(()=>{r.style.overflowY='';scrollTo({top:t,behavior:'instant'})},120)}land()},{passive:true});
 function budRun(){const o=bud;if(!o||o.raf||!o.draw)return;const step=now=>{o.raf=0;const seen=view=='home'&&!document.hidden&&o.el.isConnected&&scrollY<o.el.offsetHeight;
   const t=now/1000,talking=now<o.talkTill,m=talking?.25+.7*Math.abs(Math.sin(now/95))*Math.abs(Math.sin(now/230)+.3):.06,bl=(t%3.7)<.14?.08:1,k=(now-o.jump)/600,j=k<1?Math.sin(k*Math.PI)*.14:0;
   o.lx+=((talking?0:o.tx)-o.lx)*.08;o.ly+=((talking?0:o.ty)-o.ly)*.08;
