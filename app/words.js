@@ -607,5 +607,6 @@ const WORDS={
 "רביעי בשמונה. סגור.":["Wednesday at eight. Deal.","Mercredi à huit heures. Vendu.","El miércoles a las ocho. Hecho."],
 "שינה":["Sleep","Sommeil","Sueño"],
 "רק עוד סרטון אחד":["Just one more video","Juste une dernière vidéo","Solo un vídeo más"],
-"טוב, טוב. הולכים.":["Fine, fine. Going.","Bon, bon. J’y vais.","Vale, vale. Ya voy."]
+"טוב, טוב. הולכים.":["Fine, fine. Going.","Bon, bon. J’y vais.","Vale, vale. Ya voy."],
+"התעדכן לגרסה {0}":["Updated to version {0}","Mise à jour : version {0}","Actualizado a la versión {0}"]
 };
