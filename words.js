@@ -924,5 +924,8 @@ const WORDS={
 "פעם אחת":["Once", "Une fois", "Una vez"],
 "חוזר":["Repeat", "Répéter", "Repetir"],
 "לשמור":["Save", "Enregistrer", "Guardar"],
-"לבחור לפחות יום אחד":["Pick at least one day", "Choisissez au moins un jour", "Elige al menos un día"]
+"לבחור לפחות יום אחד":["Pick at least one day", "Choisissez au moins un jour", "Elige al menos un día"],
+"לכתוב note":["Write a note", "Écrire une note", "Escribir una nota"],
+"בוחרים קטגוריה":["Choose a category", "Choisissez une catégorie", "Elige una categoría"],
+"לבחור למי לשלוח":["Choose who to send to", "Choisissez à qui envoyer", "Elige a quién enviar"]
 };

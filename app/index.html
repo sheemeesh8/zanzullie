@@ -509,6 +509,15 @@ h1,h2,h3,.hd h1,.ps-h h2,.lh h2,[data-v=home] .lh h2,#card h2,.qz h1,.cg-h h2,.c
 .ps-h .emb{position:absolute;inset:0 20px auto;z-index:2;justify-content:flex-end}
 .ps-h .emb .emb-w{flex-direction:row}
 .ps-h .emb-t{order:3}.ps-h .emb input{order:2}.ps-h .emb-x{order:1}
+@media(max-width:899px){
+#app>.tb button.plus span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--dk);color:var(--ondk)}
+#app>.tb .plus svg{width:24px;height:24px}
+}
+.tb .plus svg{width:18px;height:18px;display:block}
+#card.npk>form{max-height:80vh;overflow-y:auto;overscroll-behavior:contain}
+#card.npk .ch{position:sticky;top:-16px;z-index:1;background:var(--bg);gap:10px;padding-block:8px}
+#card.npk .ch h2{flex:1;margin:0}
+#card.npk .ch svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.600}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -608,12 +617,12 @@ const BURGER='<svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-
 // The header: the menu everywhere, the name at home, and elsewhere the page's title with the way back.
 const hd=(title,extra='')=>`<header class="hd">${title?`<h1>${title}</h1>${extra}`:'<div class="wm"><b>zanzullie<em>.</em></b></div>'}<button class="mn" id="menub" aria-label="${$t('תפריט')}">${BURGER}${soc().unread?'<em></em>':''}</button></header>`;
 // The app's pages, as tabs under the header.
-const CHAT=false;let TABS;live(()=>TABS=[['home',$t('התראות')],...(CHAT?[['chat',$t('צ׳אט')]]:[]),['friends',$t('צ׳אט')],['me',$t('הגדרות')]]);
+const CHAT=false;let TABS;live(()=>TABS=[['home',$t('התראות')],...(CHAT?[['chat',$t('צ׳אט')]]:[]),['friends',$t('צ׳אט')]]);
 // a request waits on the friends page; a message that arrived waits where messages are
 const unreadAt=()=>'friends';
 const mineBar=()=>`<div class="ftabs two">${[['home',$t('ההתראות שלי')],['cal',$t('לוח שנה')]].map(([k,t])=>`<button data-mine="${k}" aria-pressed="${(view=='cal'?'cal':'home')==k}">${t}</button>`).join('')}</div>`;
 const TAB_IC={home:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/>',friends:'<path d="M4 4.5h16A1.5 1.5 0 0 1 21.5 6v9.5a1.5 1.5 0 0 1-1.5 1.5h-8l-4.5 4v-4H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-4 4-5.5 7.500-5.500s6.3 1.500 7.500 5.500"/>'};
-const tabs=()=>`<nav class="tb" aria-label="${$t('דפי האפליקציה')}">${TABS.map(([k,t])=>`<button data-go="${k}" aria-current="${view==k||((view=='cat'||view=='lib')&&k=='home')||((view=='contacts'||view=='talk'||view=='code')&&k=='friends')||((view=='edit'||view=='cal')&&k=='home')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TAB_IC[k]||''}</svg>${t}${soc().unread&&k==unreadAt()?`<em>${soc().unread}</em>`:''}</button>`).join('')}<i class="tl"></i></nav>`;
+const tabs=()=>`<nav class="tb" aria-label="${$t('דפי האפליקציה')}">${TABS.map(([k,t])=>`<button data-go="${k}" aria-current="${view==k||((view=='cat'||view=='lib')&&k=='home')||((view=='contacts'||view=='talk'||view=='code')&&k=='friends')||((view=='edit'||view=='cal')&&k=='home')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TAB_IC[k]||''}</svg>${t}${soc().unread&&k==unreadAt()?`<em>${soc().unread}</em>`:''}</button>`).join('')}<button class="plus" data-new aria-label="${$t('לכתוב note')}"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button><i class="tl"></i></nav>`;
 // Where the list was left, to come back to it. The tab goes to the list itself, under the picture, and a second press goes back up.
 let homeY=0;const leaving=()=>{if(view=='home')homeY=scrollY},listY=()=>innerWidth<900?Math.max(0,$('.ps').offsetTop-$('.hd').offsetHeight-$('.tb').offsetHeight):0,toList=()=>scrollTo(0,listY());
 const goTo=(k,first,then)=>{if(k=='home'&&view=='home'){const y=listY();return scrollTo({top:scrollY<y-4?y:0,behavior:calm?'auto':'smooth'})}leaving();calAt=-1;find='';editCat='';if(k=='cal'&&view!='cal')calDay='';const at=x=>TABS.findIndex(t=>t[0]==(x=='cal'?'home':x=='contacts'||x=='talk'||x=='code'?'friends':x=='cat'&&catFrom=='lib'?'lib':x)),a=at(view),b=at(k),same=view==k;turn(a>=0&&b>=0?'slide':'page',same?0:a<0?(b<0?1:-1):b<0?1:Math.sign(b-a),()=>{if(first)first();({home,cal,chat,friends,lib,quiz:startQuiz,me})[k]();if(k=='home')toList();else scrollTo(0,k=='chat'?9e9:0);if(then)then()})};
@@ -714,7 +723,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='12.7',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='12.8',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -792,7 +801,7 @@ function fillCard(){const q=sending,claude=N&&N.inClaude,ok=claude?[]:(soc().fri
  const html=`<form><div class="ch"><h2>${$t('שליחת התראה')}</h2><button type="button" data-cx aria-label="${$t('סגירה')}">×</button></div>
  <textarea class="inp" id="ctext" rows="2" maxlength="240" aria-label="${$t('מה יהיה כתוב')}">${esc(q.text)}</textarea>
  ${claude?when+(q.at?`<button class="big">${$t('לתזמן שליחה')}</button>`:`<a class="big" id="cwa" target="_blank" rel="noopener" href="${wa.h(q.text)}">${$t('לשלוח בוואטסאפ')}</a>`)
- :ok.length?`<p class="lb">${$t('למי')}</p><div class="pals"><button type="button" data-ct="" aria-pressed="${!q.to}"><span class="all">${$t('כולם')}</span>${$t('לכולם')}</button>${ok.map(f=>`<button type="button" data-ct="${f.topic}" aria-pressed="${q.to==f.topic}">${ini(f.name)}<span class="el1">${esc(f.name)}</span></button>`).join('')}</div>${when}<button class="big">${q.at?$t('לתזמן שליחה'):$t('לשלוח')}</button>`
+ :ok.length?`<p class="lb">${$t('למי')}</p><div class="pals"><button type="button" data-ct="" aria-pressed="${q.to===''}"><span class="all">${$t('כולם')}</span>${$t('לכולם')}</button>${ok.map(f=>`<button type="button" data-ct="${f.topic}" aria-pressed="${q.to==f.topic}">${ini(f.name)}<span class="el1">${esc(f.name)}</span></button>`).join('')}</div>${when}<button class="big">${q.at?$t('לתזמן שליחה'):$t('לשלוח')}</button>`
  :`<p class="note">${$t('כדי לשלוח צריך חבר אחד לפחות.')}</p><button type="button" class="big" data-cs>${$t('להוסיף חבר')}</button>`}</form>`,c=$(CARD),f=c.firstElementChild;if(f)swap(f,html.slice(6,-7));else c.innerHTML=html}
 // A small sheet with a question: [words, what to do or where to go, look].
 function ask(title,note,list){closeCard();$('#toast').hidden=true;const el=document.createElement('div');el.id='card';el.setAttribute('role','dialog');el.setAttribute('aria-label',title);
@@ -848,7 +857,7 @@ function hello(){if(!guest||ready())return;if(ROOT.classList.contains('hold')||$
  ask($t('הזמנה מחבר'),$t('כבר נרשמת באפליקציה? לא צריך להירשם שוב: פותחים שם, או מעתיקים את הקישור ומדביקים בחברים, אחרי הפלוס.'),[...(DROID?[[$t('לפתוח באפליקציה'),inApp(c)]]:[]),[$t('להעתיק את הקישור'),()=>{Promise.resolve(navigator.clipboard&&navigator.clipboard.writeText(SITE+'#'+c)).then(()=>toast($t('הקישור הועתק'))).catch(()=>{})},'alt'],[$t('אין לי, נרשמים כאן'),()=>{},'alt']])}
 function cardTap(e){const b=e.target.closest('button,a');if(e.target.id=='card')return closeCard();if(!b)return;const d=b.dataset;
  if('cx'in d)closeCard();else if('ct'in d){sending.to=d.ct;fillCard()}else if(d.cw=='0'){sending.at='';fillCard()}else if(d.cw){const q=sending,back=()=>{sending=q;sendSheet()};closeCard();clockSend(q.at,q.text,v=>{q.at=v;back()},back)}else if('cs'in d){closeCard();addSheet()}else if('cf'in d){closeCard();scan()}}
-function cardSend(){const q=sending,v=q.text.trim();if(!v)return toast($t('צריך לכתוב משהו'));when=q.at;const at=whenAt();if(at<0)return;
+function cardSend(){const q=sending,v=q.text.trim();if(!v)return toast($t('צריך לכתוב משהו'));if(q.to==null&&!(N&&N.inClaude))return toast($t('לבחור למי לשלוח'));when=q.at;const at=whenAt();if(at<0)return;
  if(N&&N.inClaude){if(!at)return;S.sends=[...(S.sends||[]).slice(-50),{id:String(Date.now()),text:v,at}];when='';save();closeCard();return toast($t('תוזמן ל{0}',day(at)))}
  go('send',q.to,at+'|'+v)}
 // The chat. In Claude he answers through Claude; elsewhere guess() in brain.js reads the message on the device.
@@ -969,6 +978,15 @@ let freeText='';
 // The 18+ notifications are shown only after the person says they are old enough.
 const grown=then=>{if(S.adult)return true;ask($t('תוכן למבוגרים'),$t('התראות שובבות, עם רמזים ושתייה. למי שמעל 18.'),[[$t('כן, אני מעל 18'),()=>{S.adult=1;save();then()}],[$t('לא עכשיו'),()=>{},'alt']]);return false};
 function toCat(k,from){if(k=='adult'&&!grown(()=>toCat(k,from)))return;catKey=k;freeText='';catFrom='home';catPage();scrollTo(0,0)}
+// The plus in the bar writes a note: a category, then one of its notes, then the friend it goes to.
+function compose(k){closeCard();$('#toast').hidden=true;const el=document.createElement('div');el.id='card';el.className='npk';el.setAttribute('role','dialog');el.setAttribute('aria-label',$t('לכתוב note'));
+ el.innerHTML=`<form><div class="ch">${k?`<button type="button" data-pb aria-label="${$t('חזרה')}">${CHEV}</button>`:''}<h2>${k?$t(CATS[k]):$t('בוחרים קטגוריה')}</h2><button type="button" data-cx aria-label="${$t('סגירה')}">×</button></div>${k?notesOf(k).map((t,i)=>`<button type="button" class="pn" data-nt="${i}"><span>${esc(t)}</span><i class="go">${LEFT}</i></button>`).join(''):psCats().map(c=>`<button type="button" class="cr" data-pc="${c}"><span>${$t(CATS[c])}</span><small>${notesOf(c).length}</small>${LEFT}</button>`).join('')}</form>`;
+ el.onclick=e=>{const b=e.target.closest('button');if(e.target==el)return closeCard();if(!b)return;const d=b.dataset;
+  if('cx'in d)closeCard();else if('pb'in d)compose();
+  else if(d.pc){if(d.pc=='adult'&&!grown(()=>compose(d.pc)))return;compose(d.pc)}
+  else if(d.nt){const text=notesOf(k)[d.nt];card({id:'free',cat:k,name:text.slice(0,30),msgs:[text],note:'',times:[],days:[]});sending.to=null;fillCard()}};
+ document.body.append(el)}
+addEventListener('click',e=>{if(e.target.closest('.tb [data-new]'))compose()});
 // Search beside the categories: the category names and every ready notification in them.
 let nsQ='',nsOpen=false;
 // The icon beside the heading opens a line that searches the notes.
