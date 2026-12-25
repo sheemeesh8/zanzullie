@@ -753,5 +753,9 @@ const WORDS={
 "כאן אי אפשר לגשת לאנשי הקשר. אפשר לשלוח קישור לחבר.":["Contacts can’t be reached here. You can send a friend the link.","Les contacts sont inaccessibles ici. Vous pouvez envoyer le lien à un ami.","Aquí no se puede acceder a los contactos. Puedes enviar el enlace a un amigo."],
 "שולחים לחבר קישור, או שהוא סורק את הקוד שלך במצלמה. אחרי אישור אפשר לשלוח אחד לשני.":["Send a friend the link, or let them scan your code with their camera. Once approved, you can send to each other.","Envoyez le lien à un ami, ou laissez-le scanner votre code avec son appareil photo. Après accord, vous pouvez vous envoyer des messages.","Envía el enlace a un amigo, o deja que escanee tu código con su cámara. Tras aceptar, podéis enviaros mensajes."],
 "כדי שזה יקפוץ לחבר בטלפון, קודם מתחברים: שולחים לו קישור, או שהוא סורק את הקוד שלך.":["For it to pop up on a friend’s phone, connect first: send them the link, or let them scan your code.","Pour que cela apparaisse chez un ami, connectez-vous d’abord : envoyez-lui le lien ou laissez-le scanner votre code.","Para que le salte a un amigo, conectaos primero: envíale el enlace o deja que escanee tu código."],
-"וואטסאפ":["WhatsApp","WhatsApp","WhatsApp"]
+"וואטסאפ":["WhatsApp","WhatsApp","WhatsApp"],
+"מה שכתבת":["What you wrote","Ce que vous avez écrit","Lo que escribiste"],
+"מוכנות":["Ready-made","Prêts","Listos"],
+"לחפש ב{0}":["Search in {0}","Chercher dans {0}","Buscar en {0}"],
+"פלוס שומר reminder לעצמך. שליחה שולחת note לחבר.":["Plus keeps a reminder for yourself. Send gives a friend a note.", "Le plus garde un rappel pour vous. Envoyer adresse une note à un ami.", "El más guarda un recordatorio para ti. Enviar manda una nota a un amigo."]
 };

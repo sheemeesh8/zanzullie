@@ -340,6 +340,16 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 #card .pals small{display:block;font-size:10px;color:var(--mute)}
 #card a.big{display:block;text-align:center}
 @media(max-width:899px){.ps-rail{padding-inline:16px calc(100% - var(--cw) - 16px);scroll-padding-inline:16px}.ps-c{scroll-snap-align:start}}
+#cq{margin:4px 0 4px}
+#clist h3{font-size:12px;font-weight:500;color:var(--mute);margin:18px 0 4px}
+.tpl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--hair)}
+.tpl strong{display:block;font-weight:500}
+.tpl small{display:block;color:var(--mute);margin-top:2px}
+.tpl .ns{min-height:44px;font-size:12px;text-decoration:underline;text-decoration-color:#6f8f62;text-decoration-thickness:1.5px;text-underline-offset:7px}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;align-items:center;gap:12px;width:100%;min-height:58px;text-align:start;border-bottom:1px solid var(--hair);color:var(--ink)}
+.cr small{color:var(--mute)}
+.cr svg{width:16px;height:16px}
+#clist+.big{margin-top:22px}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -437,11 +447,11 @@ let TABS;live(()=>TABS=[['home',$t('התראות')],['send',$t('לשלוח')],['
 // a request waits on the friends page; a message that arrived waits where messages are
 const unreadAt=()=>(soc().reqs||[]).length?'friends':'send';
 const mineBar=()=>`<div class="ftabs two">${[['home',$t('ההתראות שלי')],['cal',$t('לוח שנה')]].map(([k,t])=>`<button data-mine="${k}" aria-pressed="${(view=='cal'?'cal':'home')==k}">${t}</button>`).join('')}</div>`;
-const tabs=()=>`<nav class="tb" aria-label="${$t('דפי האפליקציה')}">${TABS.map(([k,t])=>`<button data-go="${k}" aria-current="${view==k||(view=='contacts'&&k=='friends')||((view=='edit'||view=='cal')&&k=='home')}">${t}${soc().unread&&k==unreadAt()?`<em>${soc().unread}</em>`:''}</button>`).join('')}<i class="tl"></i></nav>`;
+const tabs=()=>`<nav class="tb" aria-label="${$t('דפי האפליקציה')}">${TABS.map(([k,t])=>`<button data-go="${k}" aria-current="${view==k||(view=='cat'&&k==(catFrom=='lib'?'lib':'home'))||(view=='contacts'&&k=='friends')||((view=='edit'||view=='cal')&&k=='home')}">${t}${soc().unread&&k==unreadAt()?`<em>${soc().unread}</em>`:''}</button>`).join('')}<i class="tl"></i></nav>`;
 // Where the list was left, to come back to it. The tab goes to the list itself, under the picture, and a second press goes back up.
 let homeY=0;const leaving=()=>{if(view=='home')homeY=scrollY},listY=()=>innerWidth<900?Math.max(0,$('.ps').offsetTop-$('.hd').offsetHeight-$('.tb').offsetHeight):0,toList=()=>scrollTo(0,listY());
-const goTo=(k,first,then)=>{if(k=='home'&&view=='home'){const y=listY();return scrollTo({top:scrollY<y-4?y:0,behavior:calm?'auto':'smooth'})}leaving();calAt=-1;find='';if(k=='cal'&&view!='cal')calDay='';const at=x=>TABS.findIndex(t=>t[0]==(x=='cal'?'home':x=='contacts'?'friends':x)),a=at(view),b=at(k),same=view==k;turn(a>=0&&b>=0?'slide':'page',same?0:a<0?(b<0?1:-1):b<0?1:Math.sign(b-a),()=>{if(first)first();({home,cal,send:sendPage,chat,friends,lib,quiz:startQuiz,me})[k]();if(k=='home')toList();else scrollTo(0,k=='chat'?9e9:0);if(then)then()})};
-let calAt=-1;const back=()=>{if(view=='contacts')return goTo('friends',()=>{ftab='add'});if(view=='edit'&&calAt>=0){const y=calAt;calAt=-1;return turn('page',-1,()=>{cal();scrollTo(0,y)})}const y=homeY,a=TABS.findIndex(t=>t[0]==view);turn(a>0?'slide':'page',-1,()=>{home();y<0?toList():scrollTo(0,y)})};
+const goTo=(k,first,then)=>{if(k=='home'&&view=='home'){const y=listY();return scrollTo({top:scrollY<y-4?y:0,behavior:calm?'auto':'smooth'})}leaving();calAt=-1;find='';editCat='';if(k=='cal'&&view!='cal')calDay='';const at=x=>TABS.findIndex(t=>t[0]==(x=='cal'?'home':x=='contacts'?'friends':x=='cat'&&catFrom=='lib'?'lib':x)),a=at(view),b=at(k),same=view==k;turn(a>=0&&b>=0?'slide':'page',same?0:a<0?(b<0?1:-1):b<0?1:Math.sign(b-a),()=>{if(first)first();({home,cal,send:sendPage,chat,friends,lib,quiz:startQuiz,me})[k]();if(k=='home')toList();else scrollTo(0,k=='chat'?9e9:0);if(then)then()})};
+let calAt=-1;const back=()=>{if(view=='edit'&&editCat){const k=editCat;editCat='';return turn('page',-1,()=>{catKey=k;catPage();scrollTo(0,0)})}if(view=='cat'&&catFrom=='lib')return goTo('lib');if(view=='contacts')return goTo('friends',()=>{ftab='add'});if(view=='edit'&&calAt>=0){const y=calAt;calAt=-1;return turn('page',-1,()=>{cal();scrollTo(0,y)})}const y=homeY,a=TABS.findIndex(t=>t[0]==view);turn(a>0?'slide':'page',-1,()=>{home();y<0?toList():scrollTo(0,y)})};
 // A row that opens in place. Which ones are open survives a redraw.
 const DOWN='<svg viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg>',opened=new Set;
 const acc=(k,title,pill,body)=>`<details class="acc" data-acc="${k}" ${opened.has(k)?'open':''}><summary><span>${title}</span>${pill!==''?`<i class="pill" style="font-style:normal">${pill}</i>`:''}${DOWN}</summary><div>${body}</div></details>`;
@@ -535,7 +545,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='send')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='7.2',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='7.3',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -571,7 +581,7 @@ function slider(){const el=$('.ps'),rail=el.querySelector('.ps-rail'),cs=[...rai
  rail.onkeydown=e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(!s)return;e.preventDefault();const i=Math.max(0,Math.min(cs.length-1,want+s*(LANG=='he'?-1:1)));cs[i].focus({preventScroll:true});to(i,calm?'auto':'smooth')}}
 let psAsk=()=>{};addEventListener('scroll',()=>psAsk(),{passive:true});
 // The card grows to fill the screen, and the library is there behind it, open on that category.
-function openCat(k,c){if(pend||$('.ps-zoom'))return;const show=()=>{leaving();for(const x of[...opened])if(x.startsWith('lib-'))opened.delete(x);opened.add('lib-'+k);slid=true;try{lib()}finally{slid=false}const y=()=>scrollTo(0,Math.max(0,$(`[data-acc="lib-${k}"]`).getBoundingClientRect().top+scrollY-css('--st')-44-36-14));y()};
+function openCat(k,c){if(pend||$('.ps-zoom'))return;const show=()=>{leaving();slid=true;try{toCat(k,'home')}finally{slid=false}};
  if(calm)return show();const b=c.firstChild.getBoundingClientRect(),z=document.createElement('div');z.className='ps-zoom';document.body.append(z);
  z.animate([{left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px',borderRadius:'38px'},{left:0,top:0,width:innerWidth+'px',height:innerHeight+'px',borderRadius:0}],{duration:620,easing:MO,fill:'forwards'}).finished.then(()=>{show();return z.animate([{opacity:1},{opacity:0}],{duration:380,easing:'ease',fill:'forwards'}).finished}).catch(()=>{}).then(()=>z.remove())}
 let find='';
@@ -692,9 +702,15 @@ function calTap(d){const y=scrollY,stay=()=>{cal();scrollTo(0,y)};
  const lead=d.ev?((e.lead||0)<=inDays(day)?e.lead||0:0):+l,date=ymd(plusDays(midday(day),-lead)),msg=lead==7?$t('זה בעוד שבוע. הזמן להתארגן.'):lead?$t('זה מחר. עדיין יש זמן להתכונן.'):$t(e.m);
  if(i<0)S.items.push({id,cat:e.cat,name:$t(e.n),color:RED,on:true,date,days:[],times:[calTime(date)],msgs:[msg]});else{const x=S.items[i];x.date=date;x.on=true;if(!x.times.length||date==ymd(new Date))x.times=[calTime(date)];const auto=[$t('זה בעוד שבוע. הזמן להתארגן.'),$t('זה מחר. עדיין יש זמן להתכונן.'),$t(e.m)];if(x.msgs.length<2&&(!x.msgs[0]||auto.includes(x.msgs[0])))x.msgs=[msg]}
  save();stay();toast($t('נזכיר לך: {0}',dateName(date)+' '+S.items.find(x=>x.id==id).times[0]));if(N&&!N.allowed())N.askPermission()}
+let catKey='',catQ='',catFrom='home',editCat='';
+const catRows=()=>{const q=catQ.trim().toLowerCase(),has=a=>!q||a.filter(Boolean).join(' ').toLowerCase().includes(q),own=S.items.filter(r=>r.cat==catKey&&r.id!='bday'&&!LIB.some(t=>t.id==r.id)&&has([r.name,r.note,...r.msgs])),L=LIB.filter(t=>t.cat==catKey&&has([$t(t.name),...t.msgs.map(m=>$t(m))]));
+ return(own.length?`<h3>${$t('מה שכתבת')}</h3>${own.map(row).join('')}<h3>${$t('מוכנות')}</h3>`:'')+L.map(t=>{const x=S.items.find(i=>i.id==t.id),name=x?x.name:$t(t.name);return`<div class="tpl"><div><strong>${esc(name)}</strong><small>${esc(x&&x.msgs[0]||$t(t.msgs[0]))}</small></div><button class="ns" data-tsend="${t.id}" aria-label="${$t('לשלוח את {0} לחבר',esc(name))}">${$t('שליחה')}</button><button class="pick" data-l="${t.id}" aria-pressed="${!!x}" aria-label="${x?$t('הסרת'):$t('הוספת')} ${esc(name)}">${x?'✓':'+'}</button></div>`}).join('')||(own.length?'':`<p class="none">${$t('לא נמצא כלום.')}</p>`)};
+function catPage(){cur=null;view='cat';
+ draw('cat',`${hd($t(CATS[catKey]))}${tabs()}<div class="sheet"><input id="cq" class="inp" type="search" enterkeyhint="search" autocomplete="off" value="${esc(catQ)}" placeholder="${$t('לחפש ב{0}',$t(CATS[catKey]))}" aria-label="${$t('לחפש ב{0}',$t(CATS[catKey]))}"><p class="note">${$t('פלוס שומר reminder לעצמך. שליחה שולחת note לחבר.')}</p><div id="clist">${catRows()}</div><button class="big" data-own="${catKey}">${$t('לכתוב התראה משלי')}</button></div>`,catKey)}
+function toCat(k,from){catKey=k;catQ='';catFrom=from;catPage();scrollTo(0,0)}
 function lib(){cur=null;view='lib';
  draw('lib',`${hd($t('מאגר'),`<button class="x" id="lreset">${$t('איפוס')}</button>`)}${tabs()}<div class="sheet">${searchBox()}<div class="browse" ${find.trim()?'hidden':''}><p class="note">${$t('בוחרים קטגוריה ומוסיפים.')}</p><button class="big alt" id="talk">${$t('לספר ל־zanzullie ושהוא יציע')}</button>
- <div style="margin-top:18px">${Object.keys(CATS).map(c=>{const L=LIB.filter(t=>t.cat==c),q=L.filter(t=>S.items.some(x=>x.id==t.id)).length;return acc('lib-'+c,$t(CATS[c]),q?$t('{0} מתוך {1}',q,L.length):L.length,L.map(t=>{const on=S.items.some(x=>x.id==t.id);return`<div class="row lib"><div class="open"><span><strong>${$t(t.name)}</strong><small>${$t(t.msgs[0])}</small></span></div><button class="pick" data-l="${t.id}" aria-pressed="${on}" aria-label="${on?$t('הסרת'):$t('הוספת')} ${$t(t.name)}">${on?'✓':'+'}</button></div>`}).join('')+`<button class="big alt" data-own="${c}">${$t('לכתוב התראה משלי')}</button>`)}).join('')}</div></div></div>`)}
+ <div style="margin-top:18px">${Object.keys(CATS).map(c=>{const L=LIB.filter(t=>t.cat==c),q=L.filter(t=>S.items.some(x=>x.id==t.id)).length;return`<button class="cr" data-cat="${c}"><span>${$t(CATS[c])}</span><small>${q?$t('{0} מתוך {1}',q,L.length):L.length}</small>${LEFT}</button>`}).join('')}</div></div></div>`)}
 // Joining: hello, a name, a birthday, the habits quiz, permission, done. Nothing leaves the device.
 let js=0,joining=false;let MON;live(()=>MON=[$t('ינואר'),$t('פברואר'),$t('מרץ'),$t('אפריל'),$t('מאי'),$t('יוני'),$t('יולי'),$t('אוגוסט'),$t('ספטמבר'),$t('אוקטובר'),$t('נובמבר'),$t('דצמבר')]);const STEPS=()=>3+QUIZ.length;
 const langs=c=>`<div class="zf langs ${c||''}" role="group" aria-label="${$t('שפה')}">${Object.entries(LANGS).map(([k,n])=>`<button data-lang="${k}" lang="${k}" aria-pressed="${LANG==k}">${n}</button>`).join('')}</div>`;
@@ -772,14 +788,16 @@ app.addEventListener('click',e=>{if(e.target.closest('.wm')&&view=='home')return
  if(d.rm){if(b.dataset.sure||b.closest('.req,.m')){if(N)N.socialRemove(d.rm);to='';again();return toast($t('הוסר'))}b.dataset.sure=1;b.textContent=$t('בטוח? לחיצה נוספת מסירה');return}
  if(d.pd){if(!b.dataset.sure){b.dataset.sure=1;b.textContent=$t('להסיר?');return}S.people=(S.people||[]).filter(p=>p.id!=d.pd);save();const y=scrollY;friends();scrollTo(0,y);return toast($t('הוסר'))}
  if(b.id=='ppick')return void pickPeople();
- if(d.own){const x={id:'r'+Date.now(),cat:d.own,name:'',color:RED,on:true,times:['10:00'],days:[...EV],msgs:[]};S.items.push(x);save();homeY=-1;return turn('page',1,()=>{open(x);$('#name').focus()})}
+ if(d.cat)return turn('page',1,()=>toCat(d.cat,'lib'));
+ if(d.tsend){const t=LIB.find(t=>t.id==d.tsend);return card(S.items.find(x=>x.id==t.id)||make(t,S.quiz||BASE))}
+ if(d.own){editCat=view=='cat'?catKey:'';const x={id:'r'+Date.now(),cat:d.own,name:'',color:RED,on:true,times:['10:00'],days:[...EV],msgs:[]};S.items.push(x);save();homeY=-1;return turn('page',1,()=>{open(x);$('#name').focus()})}
  if(d.r){$('#msg').value=READY[d.r];return}
  if(d.c){filter=d.c;return home()}
  if(d.k){r.cat=d.k;return redo()}
- if(d.l){const i=S.items.findIndex(x=>x.id==d.l),y=scrollY;if(i<0)S.items.push(make(LIB.find(t=>t.id==d.l),S.quiz||BASE));else{const x=S.items.splice(i,1)[0];toast($t('ההתראה הוסרה'),$t('ביטול'),()=>{S.items.push(x);save();if(view=='lib')lib();else if(view=='home')home()})}save();(view=='home'?home:lib)();return scrollTo(0,y)}
+ if(d.l){const i=S.items.findIndex(x=>x.id==d.l),y=scrollY;if(i<0)S.items.push(make(LIB.find(t=>t.id==d.l),S.quiz||BASE));else{const x=S.items.splice(i,1)[0];toast($t('ההתראה הוסרה'),$t('ביטול'),()=>{S.items.push(x);save();if(view=='lib')lib();else if(view=='cat')catPage();else if(view=='home')home()})}save();({home,cat:catPage}[view]||lib)();return scrollTo(0,y)}
  if(d.o){const q=QUIZ[qi];if(!q.multi){ans[q.k]=d.o;quiz();if(calm)return qnext();pend=true;return void setTimeout(()=>{pend=false;turn('page',1,qnext)},260)}const a=ans[q.k]||[];ans[q.k]=a.includes(d.o)?a.filter(x=>x!=d.o):[...a,d.o];return quiz()}
  if(d.cd||d.cm||d.ev||d.ld)return calTap(d);
- if(d.id){leaving();calAt=view=='cal'?scrollY:-1;return turn('page',1,()=>open(S.items.find(x=>x.id==d.id)))}
+ if(d.id){editCat=view=='cat'?catKey:'';leaving();calAt=view=='cal'?scrollY:-1;return turn('page',1,()=>open(S.items.find(x=>x.id==d.id)))}
  if(d.lang)return turn('fade',d.lang==LANG?0:1,()=>{speak(d.lang);view=='join'?join(js):me()});
  if(b.id=='night'){const on=!S.night;b.setAttribute('aria-checked',on);return void setTimeout(()=>turn('fade',1,()=>night(on)),calm?0:240)}
  if(d.zm){S.zan.on=d.zm!='0';if(S.zan.on)S.zan.much=+d.zm;save();const y=scrollY;me();return scrollTo(0,y)}
@@ -828,13 +846,13 @@ app.addEventListener('click',e=>{if(e.target.closest('.wm')&&view=='home')return
  case'snd1':card(r);break;
  case'test':{const nt=(r.note||'').trim(),m=r.msgs.filter(x=>x.trim());if(!m.length&&nt)m.push(nt);if(!m.length){toast($t('קודם צריך לכתוב הודעה'));break}if(N&&!N.allowed()){N.askPermission();break}const t0=m[Math.floor(Math.random()*m.length)],t=nt&&nt!=t0?t0+'\n'+nt:t0;if(N)N.test(r.name||'zanzullie',t,r.color);else toast(t);break}
  case'del':{const i=S.items.indexOf(r);S.items.splice(i,1);save();back();toast($t('נמחק'),$t('ביטול'),()=>{S.items.splice(i,0,r);save();if(view=='home')home();else if(view=='cal')cal()})}}});
-app.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id=='find'){find=t.value;$('#found').innerHTML=found();$('.browse').hidden=!!find.trim();return}if(t.id=='uname'){S.user={...(S.user||{since:ymd(new Date)}),name:t.value.trim()};party();save();return}if(t.id=='wmsg'){wa.t=t.value;if($('#wgo'))$('#wgo').href=wa.h(t.value);return}if(d.ni){S.items.find(x=>x.id==d.ni).note=t.value;save();return}if(t.id=='note'){cur.note=t.value;save();return}if(t.id=='name')cur.name=t.value;else if(d.m){cur.msgs[d.m]=t.value;grow(t)}else return;save()});
+app.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id=='cq'){catQ=t.value;$('#clist').innerHTML=catRows();return}if(t.id=='find'){find=t.value;$('#found').innerHTML=found();$('.browse').hidden=!!find.trim();return}if(t.id=='uname'){S.user={...(S.user||{since:ymd(new Date)}),name:t.value.trim()};party();save();return}if(t.id=='wmsg'){wa.t=t.value;if($('#wgo'))$('#wgo').href=wa.h(t.value);return}if(d.ni){S.items.find(x=>x.id==d.ni).note=t.value;save();return}if(t.id=='note'){cur.note=t.value;save();return}if(t.id=='name')cur.name=t.value;else if(d.m){cur.msgs[d.m]=t.value;grow(t)}else return;save()});
 app.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(t.id=='bd'||t.id=='bm'){if(view!='me')return;const v=readBday();if(v||!($('#bd').value&&$('#bm').value)){S.user={...(S.user||{since:ymd(new Date)}),bday:v};party();save();if(v)toast($t('נשמר'))}return}if(t.id=='dt'){if(t.value){cur.date=t.value;redo()}return}if(t.id=='at'){if(t.value)when=t.value;return}if(d.t){if(t.value)cur.times[d.t]=t.value;norm(cur);redo()}else if(d.m&&!t.value.trim()){cur.msgs.splice(d.m,1);redo()}});
 app.addEventListener('focusout',e=>{if(e.target.dataset.ni&&view=='home')setTimeout(()=>{if(view=='home'&&!document.activeElement.dataset.ni){const y=scrollY;home();scrollTo(0,y)}},150)});
 app.addEventListener('toggle',e=>{const k=e.target.dataset.acc;if(!k)return;if(e.target.open){opened.add(k);e.target.querySelectorAll('.m textarea').forEach(grow)}else opened.delete(k)},true);
 app.addEventListener('keydown',e=>{if(e.target.id=='cq'&&e.key=='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();send()}});
 window.onBack=()=>{if(pend)return true;if($('#scan:not([data-out])')){closeScan();return true}if($(CARD)){closeCard();return true}const mm=$('#menu:not([data-out])');if(mm){shut(mm);return true}if(view=='home'||(view=='join'&&(!js||js>3)))return false;if(view=='join'){turn('page',-1,()=>join(js==3?2:js-1));return true}if(view=='quiz'&&!qi&&joining){turn('page',-1,()=>join(2));return true}if(view=='quiz'&&qi){turn('page',-1,()=>{qi--;quiz();scrollTo(0,0)});return true}back();return true};
-window.say=t=>toast(t);window.adopt=()=>{try{const n=JSON.parse(N.load());if(n&&n.items){S=n;if(S.quiz)wakeHer();if(view=='friends'&&N.inClaude)wa();else if(view=='send')sendPage();else if(joining&&S.user&&S.quiz){joining=false;home()}else if(!joining&&view!='contacts'&&view!='friends'&&view!='lib'&&view!='chat')home();else window.refresh()}}catch(e){}};
+window.say=t=>toast(t);window.adopt=()=>{try{const n=JSON.parse(N.load());if(n&&n.items){S=n;if(S.quiz)wakeHer();if(view=='friends'&&N.inClaude)wa();else if(view=='send')sendPage();else if(joining&&S.user&&S.quiz){joining=false;home()}else if(!joining&&view!='cat'&&view!='contacts'&&view!='friends'&&view!='lib'&&view!='chat')home();else window.refresh()}}catch(e){}};
 // The Android app fetches newer screens by itself and says so here.
 // A new version takes its place by itself, the moment nobody is in the middle of something: on the first screen, with nothing written, open or just touched. It comes back to the same spot, without the opening.
 let due=false,touched=0;for(const t of['pointerdown','keydown','scroll'])addEventListener(t,()=>touched=Date.now(),{passive:true,capture:true});
