@@ -339,6 +339,7 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 #contacts .plus.on{background:#059669;font-size:17px}
 #card .pals small{display:block;font-size:10px;color:var(--mute)}
 #card a.big{display:block;text-align:center}
+@media(max-width:899px){.ps-rail{padding-inline:16px calc(100% - var(--cw) - 16px);scroll-padding-inline:16px}.ps-c{scroll-snap-align:start}}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -534,7 +535,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='send')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='7.1',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='7.2',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -558,10 +559,12 @@ if(/iP(hone|ad|od)/.test(navigator.userAgent)){const v=$('meta[name=viewport]');
 let psAt=0;const psCats=()=>Object.keys(CATS);
 function slider(){const el=$('.ps'),rail=el.querySelector('.ps-rail'),cs=[...rail.children],keys=psCats();let raf=0,cur=-1,want=0,W=[],X=[],RW=0,gap=8;
  const geo=()=>{RW=rail.clientWidth;gap=parseFloat(getComputedStyle(rail).columnGap)||8;cs.forEach((c,i)=>{W[i]=c.offsetWidth||1;X[i]=c.offsetLeft+W[i]/2})};
- const frame=()=>{raf=0;if(!el.isConnected)return;if(!RW)return;const mid=rail.scrollLeft+RW/2,top=el.getBoundingClientRect().top,p=calm?1:Math.max(0,Math.min(1,(innerHeight*.98-top)/(innerHeight*.62))),un=(1-p)**3;let best=0,bd=1e9;
+ // on a phone the card at rest sits by the starting edge, with more of the next one showing
+ const rest=()=>innerWidth<900?(LANG=='he'?RW-16-W[0]/2:16+W[0]/2):RW/2;
+ const frame=()=>{raf=0;if(!el.isConnected)return;if(!RW)return;const mid=rail.scrollLeft+rest(),top=el.getBoundingClientRect().top,p=calm?1:Math.max(0,Math.min(1,(innerHeight*.98-top)/(innerHeight*.62))),un=(1-p)**3;let best=0,bd=1e9;
   cs.forEach((c,i)=>{const sd=(X[i]-mid)/(W[i]+gap),d=Math.abs(sd),sc=1-Math.min(d,1.2)*.14,dd=Math.min(d,2);c.firstChild.style.transform=`translate3d(${(-Math.sign(sd)*W[i]*(1-sc)/2).toFixed(1)}px,${(un*(34+26*dd)).toFixed(1)}px,0) scale(${(sc*(1+un*(.12+.1*dd))).toFixed(3)})`;c.firstChild.style.opacity=(1-.8*un).toFixed(3);if(d<bd){bd=d;best=i}});
   cs.forEach((c,i)=>{c.tabIndex=i==best?0:-1;c.classList.toggle('on',i==best)});want=cur=psAt=best;};
- const ask=()=>{if(!raf)raf=requestAnimationFrame(frame)},to=(i,how)=>rail.scrollTo({left:X[i]-RW/2,behavior:how});
+ const ask=()=>{if(!raf)raf=requestAnimationFrame(frame)},to=(i,how)=>rail.scrollTo({left:X[i]-rest(),behavior:how});
  rail.addEventListener('scroll',ask,{passive:true});psAsk=ask;
  new ResizeObserver(()=>{const i=cur<0?psAt:cur;geo();if(RW){to(i,'instant');frame()}}).observe(rail);
  rail.onclick=e=>{const i=cs.indexOf(e.target.closest('.ps-c'));if(i<0)return;i==want?openCat(keys[i],cs[i]):to(i,calm?'auto':'smooth')};
