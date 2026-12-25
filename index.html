@@ -451,7 +451,7 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 #nsout small::after{content:none!important}
 #nsr .inp{background:var(--lift);box-shadow:0 8px 22px -10px rgba(30,32,28,.4),inset 0 0 0 1px rgba(127,127,127,.16)}
 #buddy .babout{font-size:12.5px;line-height:1.3;max-width:300px;margin:0}
-#dressb{position:absolute;inset-inline-end:0;bottom:0;min-height:40px;padding:0 16px;border-radius:999px;background:#fff;color:#1f201c;font-size:12.5px;box-shadow:0 8px 20px -12px rgba(60,50,30,.6)}
+#dressb{flex:none;margin-top:6px;min-height:40px;padding:5px 0;border:0;border-bottom:2px solid #6f8f62;border-radius:0;background:none;color:inherit;font-size:14px;font-weight:500}
 #dress{position:fixed;left:0;right:0;bottom:0;z-index:40;max-width:520px;margin:0 auto;padding:10px 12px calc(12px + var(--sb));border-radius:26px 26px 0 0;background:var(--lift);color:var(--ink);box-shadow:0 -14px 34px -16px rgba(30,32,28,.45)}
 #dress button{min-height:40px;border:0;border-radius:999px;font-size:13px;color:var(--ink);background:var(--mist);white-space:nowrap}
 .dtabs{display:flex;gap:6px;margin-bottom:10px}
@@ -669,7 +669,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='11.4',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='11.5',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -934,7 +934,7 @@ function budRun(){const o=bud;if(!o||o.raf||!o.draw)return;const step=now=>{o.ra
   if(seen&&!calm)o.raf=requestAnimationFrame(step)};o.raf=requestAnimationFrame(step)}
 function budMount(){const hero=$('.hero');if(!hero)return;
  if(!bud||bud.lang!=LANG){const el=document.createElement('div');el.id='buddy';
-  el.innerHTML=`<h2 class="bname"></h2><div class="bst"><canvas role="img" aria-label="${$t('עציץ עם תאורה סולארית')}"></canvas><button type="button" id="dressb">${$t('להלביש')}</button></div><p class="babout">${$t('zanzullie היא אפליקציית תזכורות. בוחרים התראה מוכנה מהקטגוריות, שמים אותה כתזכורת לעצמכם, או שולחים אותה לחבר כ־note.')}</p>`;
+  el.innerHTML=`<h2 class="bname"></h2><div class="bst"><canvas role="img" aria-label="${$t('עציץ עם תאורה סולארית')}"></canvas></div><p class="babout">${$t('zanzullie היא אפליקציית תזכורות. בוחרים התראה מוכנה מהקטגוריות, שמים אותה כתזכורת לעצמכם, או שולחים אותה לחבר כ־note.')}</p><button type="button" id="dressb">${$t('להלביש')}</button>`;
   const cv=el.querySelector('canvas');bud={el,lang:LANG,draw:budGL(cv),talkTill:0,jump:-999,lx:0,ly:0,tx:0,ty:0,raf:0};if(!bud.draw){cv.remove();el.querySelector('#dressb').remove()}else el.querySelector('#dressb').onclick=openDress;
   addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();bud.tx=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/160));bud.ty=Math.max(-1,Math.min(1,(r.top+r.height/2-e.clientY)/160))},{passive:true});
   hero.append(el)}
