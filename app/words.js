@@ -763,5 +763,11 @@ const WORDS={
 "מתחברים פעם אחת: החבר סורק את הקוד הזה במצלמה, או מקבל ממך קישור. אחרי אישור הכול קופץ כהתראה.":["Connect once: your friend scans this code with their camera, or gets a link from you. After that, everything arrives as a notification.","On se connecte une fois : votre ami scanne ce code avec son appareil photo, ou reçoit un lien. Ensuite, tout arrive en notification.","Se conecta una vez: tu amigo escanea este código con la cámara, o recibe un enlace. Después todo llega como notificación."],
 "הפלוס פותח הודעת SMS עם הקישור לחיבור.":["The plus opens a text message with the connection link.","Le plus ouvre un SMS avec le lien de connexion.","El más abre un SMS con el enlace de conexión."],
 "כדי לשלוח צריך חבר אחד לפחות.":["You need at least one friend to send.","Il faut au moins un ami pour envoyer.","Necesitas al menos un amigo para enviar."],
-"מתחברים פעם אחת, ואחרי אישור הכול קופץ כהתראה.":["Connect once; after approval everything arrives as a notification.", "On se connecte une fois ; après accord, tout arrive en notification.", "Se conecta una vez; tras aceptar, todo llega como notificación."]
+"מתחברים פעם אחת, ואחרי אישור הכול קופץ כהתראה.":["Connect once; after approval everything arrives as a notification.", "On se connecte une fois ; après accord, tout arrive en notification.", "Se conecta una vez; tras aceptar, todo llega como notificación."],
+"להדביק כאן קישור שקיבלת":["Paste a link you got","Collez le lien reçu","Pega el enlace recibido"],
+"כבר נרשמת באפליקציה? לא צריך להירשם שוב: פותחים שם, או מעתיקים את הקישור ומדביקים בחברים, אחרי הפלוס.":["Already signed up in the app? No need to sign up again: open it there, or copy the link and paste it under Friends, behind the plus.","Déjà inscrit dans l’application ? Inutile de recommencer : ouvrez-la, ou copiez le lien et collez-le dans Amis, derrière le plus.","¿Ya te registraste en la app? No hace falta repetirlo: ábrela allí, o copia el enlace y pégalo en Amigos, tras el más."],
+"להעתיק את הקישור":["Copy the link","Copier le lien","Copiar el enlace"],
+"הקישור הועתק":["Link copied","Lien copié","Enlace copiado"],
+"אין לי, נרשמים כאן":["I don’t have it, sign up here","Je ne l’ai pas, m’inscrire ici","No la tengo, registrarme aquí"],
+"שלי":["Mine","À moi","Mío"]
 };
