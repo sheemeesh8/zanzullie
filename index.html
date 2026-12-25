@@ -481,6 +481,9 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 #card .clk-d button{width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--mist);color:var(--ink);font-size:13px}
 #card .clk-d button[aria-pressed=true]{background:#2e2f2b;color:#fff}
 #card.clk .big{margin-top:18px}
+#card .clk-v,.when .clk-v{min-height:44px;padding:0 4px;border:0;border-bottom:2px solid #6f8f62;border-radius:0;background:none;color:var(--ink);font-size:14px;font-weight:600}
+.clk-date{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:20px;font-size:14px}
+.clk-date input{min-height:44px;padding:0 12px;border:0;border-bottom:2px solid #6f8f62;background:none;color:var(--ink);font:inherit}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -638,7 +641,7 @@ let to='',busy=false,ftab='sent';const typing={msg:'',pname:'',ptel:''};
 // Sending now or at a chosen time: `when` is '' or a local date and time.
 let when='';const pad=n=>String(n).padStart(2,0),loc=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 const day=t=>{const d=new Date(t),n=new Date,k=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);return(k==0?$t('היום'):k==1?$t('מחר'):`${DAYN[d.getDay()]} ${dm(d)}`)+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
-const whenBox=()=>`<div class="when"><button data-wn="0" aria-pressed="${!when}">${$t('עכשיו')}</button><button data-wn="1" aria-pressed="${!!when}">${$t('לתזמן')}</button>${when?`<input type="datetime-local" id="at" value="${when}" min="${loc(new Date)}" aria-label="${$t('מתי לשלוח')}">`:''}</div>`;
+const whenBox=()=>`<div class="when"><button data-wn="0" aria-pressed="${!when}">${$t('עכשיו')}</button><button data-wn="1" aria-pressed="${!!when}">${$t('לתזמן')}</button>${when?`<button class="clk-v" data-wn="1">${day(new Date(when).getTime())}</button>`:''}</div>`;
 const whenAt=()=>{if(!when)return 0;const t=new Date(when).getTime();if(!(t>Date.now()+3e4)){toast($t('צריך לבחור שעה שעוד לא עברה'));return-1}return t};
 const planned=(l,to)=>l.length?`<section><h2>${$t('מתוזמנות')}</h2>${l.map(x=>`<div class="pl"><div><small>${x.who?$t('ל{0}',esc(x.who))+' · ':''}${x.at>Date.now()?day(x.at):$t('הגיע הזמן לשלוח')}</small><p>${esc(x.text)}</p>${x.at<=Date.now()?`<a href="${wa.h(x.text)}" target="_blank" rel="noopener">${$t('לשלוח בוואטסאפ')}</a>`:''}</div><button data-un="${esc(x.id)}" data-ut="${esc(x.topic||'')}" aria-label="${$t('ביטול')}">×</button></div>`).join('')}</section>`:'';
 function wa(){const t=wa.t||READY[0];draw('friends',`${hd($t('חברים'))}${tabs()}<div class="sheet"><section><textarea id="wmsg" class="inp" rows="3" maxlength="240" aria-label="${$t('ההודעה')}">${esc(t)}</textarea>${whenBox()}${when?`<button class="big" style="margin:12px 0 10px" id="wplan">${$t('לתזמן')}</button>`:`<a class="big" style="margin:12px 0 10px" id="wgo" target="_blank" rel="noopener" href="${wa.h(t)}">${$t('לשלוח בוואטסאפ')}</a>`}<button class="big alt" id="wcopy">${$t('להעתיק')}</button></section>
@@ -686,7 +689,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='11.9',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='12.0',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -750,10 +753,11 @@ const invite=()=>{const t=$t('בוא/י נשלח התראות אחד לשני ב
 let sending=null;
 function card(r){closeCard();$('#toast').hidden=true;const m=r.msgs.filter(x=>x.trim()),nt=(r.note||'').trim(),t=m.length?m[Math.floor(Math.random()*m.length)]:nt||r.name;
  if(N&&!N.inClaude&&S.user&&S.user.name&&!soc().name)N.socialName(S.user.name);
- sending={r,to:'',at:'',text:nt&&nt!=t?t+'\n'+nt:t};const el=document.createElement('div');el.id='card';el.setAttribute('role','dialog');el.setAttribute('aria-label',$t('שליחת התראה'));document.body.append(el);el.addEventListener('click',cardTap);el.addEventListener('submit',e=>{e.preventDefault();cardSend()});el.addEventListener('input',e=>{if(e.target.id=='ctext')sending.text=e.target.value;if(e.target.id=='cat')sending.at=e.target.value;const w=$('#cwa');if(w)w.href=wa.h(sending.text)});fillCard()}
+ sending={r,to:'',at:'',text:nt&&nt!=t?t+'\n'+nt:t};sendSheet()}
+function sendSheet(){const el=document.createElement('div');el.id='card';el.setAttribute('role','dialog');el.setAttribute('aria-label',$t('שליחת התראה'));document.body.append(el);el.addEventListener('click',cardTap);el.addEventListener('submit',e=>{e.preventDefault();cardSend()});el.addEventListener('input',e=>{if(e.target.id=='ctext')sending.text=e.target.value;const w=$('#cwa');if(w)w.href=wa.h(sending.text)});fillCard()}
 const CARD='#card:not([data-out])',closeCard=()=>{const c=$(CARD);if(c)leave(c,'0 100%');sending=null};
 function fillCard(){const q=sending,claude=N&&N.inClaude,ok=claude?[]:(soc().friends||[]).filter(f=>f.ok);
- const when=`<p class="lb">${$t('מתי')}</p><div class="when"><button type="button" data-cw="0" aria-pressed="${!q.at}">${$t('עכשיו')}</button><button type="button" data-cw="1" aria-pressed="${!!q.at}">${$t('לתזמן')}</button>${q.at?`<input type="datetime-local" id="cat" value="${q.at}" min="${loc(new Date)}" aria-label="${$t('מתי לשלוח')}">`:''}</div>`;
+ const when=`<p class="lb">${$t('מתי')}</p><div class="when"><button type="button" data-cw="0" aria-pressed="${!q.at}">${$t('עכשיו')}</button><button type="button" data-cw="1" aria-pressed="${!!q.at}">${$t('לתזמן')}</button>${q.at?`<button type="button" class="clk-v" data-cw="1">${day(new Date(q.at).getTime())}</button>`:''}</div>`;
  const html=`<form><div class="ch"><h2>${$t('שליחת התראה')}</h2><button type="button" data-cx aria-label="${$t('סגירה')}">×</button></div>
  <textarea class="inp" id="ctext" rows="2" maxlength="240" aria-label="${$t('מה יהיה כתוב')}">${esc(q.text)}</textarea>
  ${claude?when+(q.at?`<button class="big">${$t('לתזמן שליחה')}</button>`:`<a class="big" id="cwa" target="_blank" rel="noopener" href="${wa.h(q.text)}">${$t('לשלוח בוואטסאפ')}</a>`)
@@ -767,23 +771,32 @@ function ask(title,note,list){closeCard();$('#toast').hidden=true;const el=docum
 function noteCard(text,label,send,cat){ask($t('מה לעשות עם זה?'),esc(text),[[label,send],[$t('לשים לעצמי תזכורת'),()=>clockCard(text,cat),'alt']])}
 // A note kept for oneself is a reminder of its own. The clock asks when: the hour and the minutes each on a slider,
 // once or again on chosen days.
-function clockCard(text,cat){closeCard();$('#toast').hidden=true;const old=S.items.find(x=>x.msgs[0]==text),next1=((new Date().getHours()+1)%24)*60;
- const t=old&&old.times[0]?old.times[0].split(':').map(Number):[next1/60,0];let h=t[0],m=t[1],again=!!(old&&!old.date&&old.days.length),days=again?[...old.days]:[...ALL];
+function clockSheet(o){closeCard();$('#toast').hidden=true;let h=o.h,m=o.m;
  const rail=(id,n,name)=>`<section class="clk-s"><div class="clk-r" id="${id}" dir="ltr" tabindex="0" role="spinbutton" aria-label="${name}" aria-valuemin="0" aria-valuemax="${n-1}">${[...Array(n)].map((_,i)=>`<span data-v="${i}">${pad(i)}</span>`).join('')}</div><small>${name}</small><i></i></section>`;
- const el=document.createElement('div');el.id='card';el.className='clk';el.setAttribute('role','dialog');el.setAttribute('aria-label',$t('מתי להזכיר לך?'));
- el.innerHTML=`<form><div class="ch"><h2>${$t('מתי להזכיר לך?')}</h2><button type="button" data-cx aria-label="${$t('סגירה')}">×</button></div><p class="clk-t" dir="auto">${esc(text)}</p>${rail('clkh',24,$t('שעות'))}${rail('clkm',60,$t('דקות'))}<div class="clk-k">${[[0,'פעם אחת'],[1,'חוזר']].map(([v,n])=>`<button type="button" data-again="${v}">${$t(n)}</button>`).join('')}</div><div class="clk-d">${DAYS.map((d,i)=>`<button type="button" data-wd="${i}">${d}</button>`).join('')}</div><button class="big">${$t('לשמור')}</button></form>`;
+ const el=document.createElement('div');el.id='card';el.className='clk';el.setAttribute('role','dialog');el.setAttribute('aria-label',o.title);
+ el.innerHTML=`<form><div class="ch"><h2>${o.title}</h2><button type="button" data-cx aria-label="${$t('סגירה')}">×</button></div><p class="clk-t" dir="auto">${esc(o.text||'')}</p>${rail('clkh',24,$t('שעות'))}${rail('clkm',60,$t('דקות'))}${o.extra}<button class="big">${o.ok}</button></form>`;
  document.body.append(el);
- const paint=()=>{el.querySelectorAll('[data-again]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.again==+again));el.querySelector('.clk-d').hidden=!again;el.querySelectorAll('[data-wd]').forEach(b=>b.setAttribute('aria-pressed',days.includes(+b.dataset.wd)))};
  const slider=(id,v,set)=>{const r=el.querySelector('#'+id),all=[...r.children],W=()=>all[0].offsetWidth||96;let cur=-1,aim=v,key=0;
   const mark=()=>{const i=Math.max(0,Math.min(all.length-1,Math.round(r.scrollLeft/W())));if(i==cur)return;if(cur>=0)all[cur].classList.remove('on');all[i].classList.add('on');cur=i;set(i);r.setAttribute('aria-valuenow',i);if(Date.now()-key>600)aim=i};
   const to=(i,how)=>r.scrollTo({left:Math.max(0,Math.min(all.length-1,i))*W(),behavior:calm?'auto':how});
   r.addEventListener('scroll',mark,{passive:true});r.onclick=e=>{const b=e.target.closest('[data-v]');if(b)to(+b.dataset.v,'smooth')};
   r.onkeydown=e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){e.preventDefault();key=Date.now();aim=Math.max(0,Math.min(all.length-1,aim+d));to(aim,'smooth')}};
   to(v,'instant');mark()};
- slider('clkh',h,v=>h=v);slider('clkm',m,v=>m=v);paint();
- el.onclick=e=>{const b=e.target.closest('button');if(e.target==el||b&&'cx'in b.dataset)return closeCard();if(!b)return;
-  if(b.dataset.again!=null){again=b.dataset.again=='1';paint()}else if(b.dataset.wd!=null){const d=+b.dataset.wd;days=days.includes(d)?days.filter(x=>x!=d):[...days,d].sort();paint()}};
- el.querySelector('form').onsubmit=e=>{e.preventDefault();if(again&&!days.length)return toast($t('לבחור לפחות יום אחד'));closeCard();keepNote(text,cat,h*60+m,again?days:null)}}
+ slider('clkh',h,v=>h=v);slider('clkm',m,v=>m=v);if(o.wire)o.wire(el);
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target==el||b&&'cx'in b.dataset){closeCard();if(o.cancel)o.cancel()}});
+ el.querySelector('form').onsubmit=e=>{e.preventDefault();o.done(h,m,el)}}
+function clockCard(text,cat){const old=S.items.find(x=>x.msgs[0]==text),t=old&&old.times[0]?old.times[0].split(':').map(Number):[(new Date().getHours()+1)%24,0];
+ let again=!!(old&&!old.date&&old.days.length),days=again?[...old.days]:[...ALL];
+ clockSheet({title:$t('מתי להזכיר לך?'),text,h:t[0],m:t[1],ok:$t('לשמור'),
+  extra:`<div class="clk-k">${[[0,'פעם אחת'],[1,'חוזר']].map(([v,n])=>`<button type="button" data-again="${v}">${$t(n)}</button>`).join('')}</div><div class="clk-d">${DAYS.map((d,i)=>`<button type="button" data-wd="${i}">${d}</button>`).join('')}</div>`,
+  wire:el=>{const paint=()=>{el.querySelectorAll('[data-again]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.again==+again));el.querySelector('.clk-d').hidden=!again;el.querySelectorAll('[data-wd]').forEach(b=>b.setAttribute('aria-pressed',days.includes(+b.dataset.wd)))};
+   el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.again!=null){again=b.dataset.again=='1';paint()}else if(b.dataset.wd!=null){const d=+b.dataset.wd;days=days.includes(d)?days.filter(x=>x!=d):[...days,d].sort();paint()}});paint()},
+  done:(h,m)=>{if(again&&!days.length)return toast($t('לבחור לפחות יום אחד'));closeCard();keepNote(text,cat,h*60+m,again?days:null)}})}
+// When to send: the same clock with a date. An hour that has passed today means tomorrow.
+function clockSend(at,text,done,cancel){const d=at?new Date(at):new Date(Date.now()+36e5);
+ clockSheet({title:$t('מתי לשלוח'),text,h:d.getHours(),m:at?d.getMinutes():0,ok:$t('לתזמן'),cancel,
+  extra:`<label class="clk-date"><span>${$t('תאריך')}</span><input type="date" id="clkday" value="${ymd(d)}" min="${ymd(new Date)}"></label>`,
+  done:(h,m,el)=>{let x=new Date((el.querySelector('#clkday').value||ymd(new Date))+'T'+hhmm(h*60+m));if(x<=new Date)x=plusDays(new Date,1),x.setHours(h,m,0,0);closeCard();done(loc(x))}})}
 // days: the weekdays it comes back on, or null for once (today, or tomorrow when the hour has passed).
 function keepNote(text,cat,at,days){const before=JSON.stringify(S.items);let x=S.items.find(x=>x.msgs[0]==text);
  if(!x){x={id:'n'+Date.now(),...(cat?{cat}:{}),name:'',color:RED,msgs:[text]};S.items.push(x)}
@@ -803,7 +816,7 @@ window.arrive=t=>{const m=CODE.exec(String(t).toLowerCase());if(!m||(N&&N.inClau
 function hello(){if(!guest||ready())return;if(ROOT.classList.contains('hold')||$(CARD))return void setTimeout(hello,600);const c=guest;
  ask($t('הזמנה מחבר'),$t('כבר נרשמת באפליקציה? לא צריך להירשם שוב: פותחים שם, או מעתיקים את הקישור ומדביקים בחברים, אחרי הפלוס.'),[...(DROID?[[$t('לפתוח באפליקציה'),inApp(c)]]:[]),[$t('להעתיק את הקישור'),()=>{Promise.resolve(navigator.clipboard&&navigator.clipboard.writeText(SITE+'#'+c)).then(()=>toast($t('הקישור הועתק'))).catch(()=>{})},'alt'],[$t('אין לי, נרשמים כאן'),()=>{},'alt']])}
 function cardTap(e){const b=e.target.closest('button,a');if(e.target.id=='card')return closeCard();if(!b)return;const d=b.dataset;
- if('cx'in d)closeCard();else if('ct'in d){sending.to=d.ct;fillCard()}else if(d.cw){sending.at=d.cw=='1'?sending.at||loc(new Date(Date.now()+36e5)):'';fillCard()}else if('cs'in d){closeCard();addSheet()}else if('cf'in d){closeCard();scan()}}
+ if('cx'in d)closeCard();else if('ct'in d){sending.to=d.ct;fillCard()}else if(d.cw=='0'){sending.at='';fillCard()}else if(d.cw){const q=sending,back=()=>{sending=q;sendSheet()};closeCard();clockSend(q.at,q.text,v=>{q.at=v;back()},back)}else if('cs'in d){closeCard();addSheet()}else if('cf'in d){closeCard();scan()}}
 function cardSend(){const q=sending,v=q.text.trim();if(!v)return toast($t('צריך לכתוב משהו'));when=q.at;const at=whenAt();if(at<0)return;
  if(N&&N.inClaude){if(!at)return;S.sends=[...(S.sends||[]).slice(-50),{id:String(Date.now()),text:v,at}];when='';save();closeCard();return toast($t('תוזמן ל{0}',day(at)))}
  go('send',q.to,at+'|'+v)}
@@ -1003,7 +1016,7 @@ const redo=()=>{save();edit(cur)};
 const norm=r=>r.times=[...new Set(r.times)].sort();
 function addMsg(){const v=$('#nm').value.trim();if(!v)return $('#nm').focus();cur.msgs.unshift(v);redo();toast($t('נוסף'))}
 app.addEventListener('click',e=>{if(e.target.closest('.wm')&&view=='home')return scrollTo({top:0,behavior:calm?'auto':'smooth'});const b=e.target.closest('button');if(!b||pend)return;const d=b.dataset,r=cur;
- if(d.wn){when=d.wn=='1'?when||loc(new Date(Date.now()+36e5)):'';const y=scrollY;again();return scrollTo(0,y)}
+ if(d.wn){const set=v=>{when=v;const y=scrollY;again();scrollTo(0,y)};if(d.wn=='0')return set('');const w=$('#wmsg');if(w)wa.t=w.value;return clockSend(when,'',set)}
  if(d.un){if(d.ut)return go('unsend',d.ut,d.un);S.sends=S.sends.filter(x=>x.id!=d.un);save();return wa()}
  if(d.w){wa.t=READY[d.w];return wa()}
  if(b.id=='wcopy')return void navigator.clipboard.writeText($('#wmsg').value).then(()=>toast($t('הועתק')),()=>toast($t('ההעתקה נחסמה')));
