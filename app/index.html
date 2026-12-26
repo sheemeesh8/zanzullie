@@ -877,7 +877,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='16.5',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='16.6',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -1131,17 +1131,16 @@ let bud=null;
 // Each feeler: where it leaves the leaves, the bend, the end of the wire and its lamp, in the picture's own pixels.
 const FEELERS=[[242,184,226,97,105,42,72.7,24.7],[172,182,100,143,54,130,25.5,124.4],[319,172,346,101,404,45,422.5,39.3],[340,184,390,101,500,76,528,65.5]];
 const budFace=()=>`<div class="fig"><img src="buddy.webp" width="560" height="844" alt=""><img class="bush" src="bush.webp" width="560" height="844" alt=""><svg class="feel" viewBox="0 0 560 844" aria-hidden="true"><defs><radialGradient id="lamp" cx=".4" cy=".38"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff6d6"/><stop offset="1" stop-color="#f3dc9c"/></radialGradient><radialGradient id="dead" cx=".4" cy=".38"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#d9d9d4"/><stop offset="1" stop-color="#a9a9a2"/></radialGradient><radialGradient id="halo"><stop offset=".2" stop-color="#ffdd8a" stop-opacity=".75"/><stop offset="1" stop-color="#ffdd8a" stop-opacity="0"/></radialGradient></defs>${FEELERS.map(()=>`<g><path class="w"/><path class="hi"/><path class="sk"/><circle class="halo" r="46" fill="url(#halo)"/><circle class="lamp" r="17"/><circle class="grab" r="42"/></g>`).join('')}</svg><i class="eye" style="left:32.08%;top:43.36%"><b></b></i><i class="eye" style="left:68.70%;top:43.97%"><b></b></i></div>`;
-// The feelers have weight: each lamp is a mass on a springy wire. They drop into place, lean when the phone is tilted,
-// sway when the page moves, and can be pulled with a finger and let go.
+// The feelers stand still. They can be pulled with a finger, and spring back when let go.
 let feel=null;
 function feelers(fig){const svg=fig.querySelector('.feel'),parts=[...svg.querySelectorAll('g')].map((g,i)=>{const[rx,ry,cx,cy,ex,ey,bx,by]=FEELERS[i];return{rx,ry,cx,cy,ex,ey,bx,by,x:0,y:0,vx:0,vy:0,k:38+i%2*14,w:g.querySelector('.w'),hi:g.querySelector('.hi'),sk:g.querySelector('.sk'),dots:g.querySelectorAll('circle'),grab:g.querySelector('.grab')}});
- let raf=0,last=0,lean=0,sag=30,low=0,held=null,seen=true;
+ let raf=0,last=0,held=null,seen=true;
  const paint=p=>{const ex=p.ex+p.x,ey=p.ey+p.y,cx=p.cx+p.x*.45,cy=p.cy+p.y*.45,d=`M${p.rx} ${p.ry}Q${cx} ${cy} ${ex} ${ey}`;p.w.setAttribute('d',d);p.hi.setAttribute('d',d);
   // the lamp keeps to the direction the wire ends in
   const turn=Math.atan2(ey-cy,ex-cx)-Math.atan2(p.ey-p.cy,p.ex-p.cx),dx=p.bx-p.ex,dy=p.by-p.ey,bx=ex+dx*Math.cos(turn)-dy*Math.sin(turn),by=ey+dx*Math.sin(turn)+dy*Math.cos(turn);
   p.sk.setAttribute('d',`M${ex} ${ey}L${ex+(bx-ex)*.6} ${ey+(by-ey)*.6}`);for(const c of p.dots){c.setAttribute('cx',bx);c.setAttribute('cy',by)}};
  const step=now=>{raf=0;if(!svg.isConnected)return;const dt=Math.min((now-(last||now))/1000,.032);last=now;let busy=!!held;
-  for(const p of parts){if(p!==held){const ax=-p.k*(p.x-lean)-1.9*p.vx,ay=-p.k*(p.y-sag-low)-1.9*p.vy;p.vx+=ax*dt;p.vy+=ay*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(Math.abs(p.vx)+Math.abs(p.vy)>2||Math.hypot(p.x-lean,p.y-sag-low)>.4)busy=true}paint(p)}
+  for(const p of parts){if(p!==held){const ax=-p.k*(p.x)-1.9*p.vx,ay=-p.k*(p.y)-1.9*p.vy;p.vx+=ax*dt;p.vy+=ay*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(Math.abs(p.vx)+Math.abs(p.vy)>2||Math.hypot(p.x,p.y)>.4)busy=true}paint(p)}
   if(busy&&seen)raf=requestAnimationFrame(step);else last=0};
  const wake=()=>{if(!raf&&!calm&&seen)raf=requestAnimationFrame(step)};
  const at=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*560/r.width,(e.clientY-r.top)*844/r.height]};
@@ -1151,10 +1150,7 @@ function feelers(fig){const svg=fig.querySelector('.feel'),parts=[...svg.querySe
   for(const k of['pointerup','pointercancel'])g.addEventListener(k,()=>{if(held===p){held=null;wake()}});
   g.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation()},{passive:false})}
  new IntersectionObserver(([x])=>{seen=x.isIntersecting;if(seen){wake()}}).observe(svg);
- feel={wake,droop:v=>{low=v;if(calm){for(const p of parts){p.y=v;paint(p)}}else wake()},tilt:(l,s)=>{lean=l;sag=s;wake()},push:(vx,vy)=>{for(const p of parts){p.vx+=vx*(.7+Math.random()*.6);p.vy+=vy*(.7+Math.random()*.6)}wake()},
-  drop:()=>{if(calm)return;for(const p of parts){p.y=-110;p.x=0;p.vx=(Math.random()-.5)*60;p.vy=0}wake()}}}
-addEventListener('deviceorientation',e=>{if(!feel||e.gamma==null)return;const rad=v=>Math.max(-90,Math.min(90,v))*Math.PI/180;feel.tilt(Math.round(Math.sin(rad(e.gamma))*100),Math.round(Math.sin(rad(e.beta==null?45:e.beta))*55))});
-let feltY=0;addEventListener('scroll',()=>{const d=Math.max(-60,Math.min(60,scrollY-feltY));feltY=scrollY;if(feel&&view=='home'&&d)feel.push(0,d*5)},{passive:true});
+ feel={wake}}
 // Looking after him: five needs that run down with the hours, a mood made of them, food to choose, a shower to scrub,
 // and a notification when something is missing. Asleep (lamps off) he rests and gets his strength back.
 const NEEDS=[['water','להשקות','<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',100,'אני צמא'],
@@ -1165,7 +1161,10 @@ const NEEDS=[['water','להשקות','<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0
 // name, picture, and what it does to him
 const FOODS=[['תפוח','🍎',{food:18,water:4}],['בננה','🍌',{food:20}],['גזר','🥕',{food:15,water:3}],['אבטיח','🍉',{food:12,water:20}],['פיצה','🍕',{food:35,clean:-6}],['המבורגר','🍔',{food:40,water:-8,clean:-6}],['גלידה','🍦',{food:15,love:15,clean:-8}],['עוגה','🍰',{food:22,love:18,clean:-5}],['קפה','☕',{rest:25,water:-5}],['דשן','🌱',{food:30,water:5}]];
 const isPet=x=>String(x.id).startsWith('pet-');
-const pet=()=>{const now=Date.now(),p=S.pet||(S.pet={water:70,food:70,love:70,rest:80,t:now}),h=Math.max(0,(now-p.t)/36e5),asleep=S.lights===false;if(p.clean==null)p.clean=80;
+const pet=()=>{const now=Date.now();
+ // asked for in 16.6: he starts from zero once, so that it can be seen
+ if(S.petZero!=166){S.petZero=166;S.pet={water:0,food:0,love:0,rest:0,clean:0,t:now};delete S.lights;save()}
+ const p=S.pet||(S.pet={water:70,food:70,love:70,rest:80,t:now}),h=Math.max(0,(now-p.t)/36e5),asleep=S.lights===false;if(p.clean==null)p.clean=80;
  for(const[k,,,rate]of NEEDS)p[k]=Math.max(0,Math.min(100,p[k]+h*(k=='rest'&&asleep?150:-rate*(asleep?.4:1))));p.t=now;return p};
 const moodOf=p=>{const v=NEEDS.map(n=>p[n[0]]);return Math.round(v.reduce((a,b)=>a+b,0)/v.length*.6+Math.min(...v)*.4)};
 // When will each need run low? One notification for it, inside waking hours, kept apart from the person's own reminders.
@@ -1181,7 +1180,7 @@ const careRow=()=>`<div class="care">${NEEDS.map(([k,t,icon])=>`<button type="bu
 let sayTime=0,said='',scrub=false;
 const petLook=()=>{if(!bud)return;const el=bud.el,p=pet(),asleep=S.lights===false,low=NEEDS.filter(n=>p[n[0]]<35).sort((a,b)=>p[a[0]]-p[b[0]])[0],mood=moodOf(p);
  for(const b of el.querySelectorAll('[data-care]')){const k=b.dataset.care;b.style.setProperty('--v',Math.round(p[k]));b.classList.toggle('low',p[k]<35);b.setAttribute('aria-label',`${b.textContent}, ${Math.round(p[k])}%`)}
- el.querySelector('[data-care=rest] span').textContent=$t(asleep?'להעיר':'לישון');el.classList.toggle('sad',!asleep&&(!!low||mood<40));if(feel)feel.droop(asleep?30:low||mood<40?55:0);
+ el.querySelector('[data-care=rest] span').textContent=$t(asleep?'להעיר':'לישון');el.classList.toggle('sad',!asleep&&(!!low||mood<40));
  const fig=el.querySelector('.fig'),part=v=>Math.max(0,Math.min(1,v)).toFixed(2);fig.style.setProperty('--dry',part((60-p.food)/45));fig.style.setProperty('--lush',part((p.food-65)/35));
  el.querySelector('.fig').style.setProperty('--dirt',Math.max(0,Math.min(1,(60-p.clean)/55)).toFixed(2));
  const m=el.querySelector('.mood');m.querySelector('b').textContent=['😢','😟','😐','🙂','😄'][Math.min(4,Math.floor(mood/20))];m.querySelector('i').style.setProperty('--v',mood+'%');m.querySelector('i').classList.toggle('low',mood<40);m.setAttribute('aria-label',`${$t('מצב רוח')}, ${mood}%`);
@@ -1200,11 +1199,11 @@ const care=k=>{const p=pet();
  if(!awake())return;
  if(k=='food'){soap(false);return tray(true)}
  if(k=='clean'){soap(!scrub);said='';return petLook()}
- p[k]=Math.min(100,p[k]+(k=='love'?12:25));petFx(k);if(feel)feel.push(0,90);didCare();petSay(k=='water'?'איזה כיף, מים':'עוד קצת')};
+ p[k]=Math.min(100,p[k]+(k=='love'?12:25));petFx(k);didCare();petSay(k=='water'?'איזה כיף, מים':'עוד קצת')};
 const eat=i=>{if(!awake())return;const p=pet(),[,e,fx]=FOODS[i];
  for(const k in fx)p[k]=Math.max(0,Math.min(100,p[k]+fx[k]));
  if(!calm){const fig=bud.el.querySelector('.fig'),f=document.createElement('u');f.className='bite';f.textContent=e;fig.append(f);f.onanimationend=()=>{f.remove();petFx('food',7)};fig.classList.add('munch');setTimeout(()=>fig.classList.remove('munch'),1500)}
- if(feel)feel.push(0,60);didCare();petSay(k_taste(fx))};
+ didCare();petSay(k_taste(fx))};
 const k_taste=fx=>fx.rest?'התעוררתי!':fx.love?'טעים ומפנק':'טעים';
 // Scrubbing: a finger over him leaves foam. When he is all soaped, the shower rinses him.
 let foamAt=0;
@@ -1241,7 +1240,7 @@ function budRun(){const o=bud;if(!o||o.raf||!o.draw)return;const step=now=>{o.ra
 function budMount(){const hero=$('.hero');if(!hero)return;
  if(!bud||bud.lang!=LANG){const el=document.createElement('div');el.id='buddy';
   el.innerHTML=`<h2 class="bname"></h2><div class="mood" role="img"><b aria-hidden="true"></b><i></i></div><p class="psay" aria-live="polite"></p><div class="bst" role="img" aria-label="${$t('עציץ עם תאורה סולארית')}">${budFace()}</div><p class="babout">${$t('zanzullie היא אפליקציית תזכורות. בוחרים התראה מוכנה מהקטגוריות, שמים אותה כתזכורת לעצמכם, או שולחים אותה לחבר כ־note.')}</p>${careRow()}`;
-  bud={el,lang:LANG};el.querySelector('.care').onclick=e=>{const b=e.target.closest('[data-care]');if(b)care(b.dataset.care)};el.querySelector('.tray').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.food)eat(+b.dataset.food);else tray(false)};el.querySelector('.ptry').onclick=()=>{if(!N)return;if(!N.allowed())return N.askPermission();const p=pet(),low=NEEDS.filter(n=>p[n[0]]<35).sort((a,b)=>p[a[0]]-p[b[0]])[0];N.test('zanzullie',$t(low?low[4]:'אני רעב'),RED)};el.querySelector('.ptell').onclick=()=>{S.petTell=S.petTell===false;didCare()};const fg=el.querySelector('.fig');let washing=false;fg.onclick=e=>{if(!washing&&!scrub&&!e.target.closest('.grab'))care('love')};fg.onpointerdown=e=>{washing=scrub;wash(e)};fg.onpointermove=wash;feelers(el.querySelector('.fig'));setTimeout(()=>feel.drop(),500)}
+  bud={el,lang:LANG};el.querySelector('.care').onclick=e=>{const b=e.target.closest('[data-care]');if(b)care(b.dataset.care)};el.querySelector('.tray').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.food)eat(+b.dataset.food);else tray(false)};el.querySelector('.ptry').onclick=()=>{if(!N)return;if(!N.allowed())return N.askPermission();const p=pet(),low=NEEDS.filter(n=>p[n[0]]<35).sort((a,b)=>p[a[0]]-p[b[0]])[0];N.test('zanzullie',$t(low?low[4]:'אני רעב'),RED)};el.querySelector('.ptell').onclick=()=>{S.petTell=S.petTell===false;didCare()};const fg=el.querySelector('.fig');let washing=false;fg.onclick=e=>{if(!washing&&!scrub&&!e.target.closest('.grab'))care('love')};fg.onpointerdown=e=>{washing=scrub;wash(e)};fg.onpointermove=wash;feelers(el.querySelector('.fig'))}
  hero.append(bud.el);
  bud.el.querySelector('.bname').textContent=S.user&&S.user.name||'';lights();if(S.user&&S.quiz)setTimeout(petPlan,800)}
 function catPage(){cur=null;view='cat';
