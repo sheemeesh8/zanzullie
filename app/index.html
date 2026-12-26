@@ -521,7 +521,6 @@ h1,h2,h3,.hd h1,.ps-h h2,.lh h2,[data-v=home] .lh h2,#card h2,.qz h1,.cg-h h2,.c
 .pn[hidden]{display:none!important}
 #card.npk .ch h2{flex:1;margin:0}
 #card.npk .ch svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.600}
-.hot,.hot.hot{color:#d0342c!important}
 /* each category's square carries its drawing, which draws itself and moves while the square is in the middle */
 .ps-art{flex:none;width:72px;height:72px;margin:-4px 0 0;margin-inline-start:-4px;opacity:.3;pointer-events:none;transform-origin:50% 50%}
 .ps-c.on .ps-art{opacity:1;color:#a9c29d;animation:art-float 3.600s ease-in-out infinite}
@@ -544,6 +543,9 @@ h1,h2,h3,.hd h1,.ps-h h2,.lh h2,[data-v=home] .lh h2,#card h2,.qz h1,.cg-h h2,.c
 .ps-c.ps-c[data-art=adult] .ps-art{color:#fff;opacity:.5}
 .ps-c.ps-c.on[data-art=adult] .ps-art{opacity:.95}
 @media(prefers-reduced-motion:reduce){.ps-c .ps-art,.ps-c .ps-art *{animation:none!important}}
+/* in 18+ the search line is reddish */
+.emb.emb.red{--well:#f9e1df;--eink:#8c251f}
+[data-night] .emb.emb.red{--well:#47231f;--eink:#f6d5d2}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -751,7 +753,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='13.5',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='13.6',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -798,7 +800,7 @@ function embSet(e,open){e.classList.toggle('open',open);const i=e.querySelector(
  e.dispatchEvent(new CustomEvent('emb',{bubbles:true,detail:open}))}
 // A search line at the head of a category. It stays open, and its × only empties it.
 let noteQ='',noteKey='';
-const noteFind=key=>{if(key!=noteKey){noteKey=key;noteQ=''}return emb('mid stay',true,`<input class="noteq" type="search" enterkeyhint="search" autocomplete="off" value="${esc(noteQ)}" placeholder="${$t('חיפוש notes')}" aria-label="${$t('חיפוש notes')}">`,$t('חיפוש notes'))+`<p class="note noq" hidden>${$t('לא נמצא כלום.')}</p>`};
+const noteFind=key=>{if(key!=noteKey){noteKey=key;noteQ=''}return emb(key.endsWith('adult')?'mid stay red':'mid stay',true,`<input class="noteq" type="search" enterkeyhint="search" autocomplete="off" value="${esc(noteQ)}" placeholder="${$t('חיפוש notes')}" aria-label="${$t('חיפוש notes')}">`,$t('חיפוש notes'))+`<p class="note noq" hidden>${$t('לא נמצא כלום.')}</p>`};
 function noteFilter(){const i=$('#card:not([data-out]) .noteq')||$('#app .noteq');if(!i)return;const box=i.closest('#card form,.sheet'),q=noteQ.trim().toLowerCase();let n=0;
  box.querySelectorAll('.pn[data-nx],.pn[data-nt]').forEach(b=>{b.hidden=!b.textContent.toLowerCase().includes(q);if(!b.hidden)n++});box.querySelector('.noq').hidden=!!n}
 addEventListener('input',e=>{if(e.target.matches('.noteq')){noteQ=e.target.value;noteFilter()}});
@@ -1021,12 +1023,6 @@ function compose(k){closeCard();$('#toast').hidden=true;const el=document.create
   else if(d.nt){const text=notesOf(k)[d.nt];card({id:'free',cat:k,name:text.slice(0,30),msgs:[text],note:'',times:[],days:[]});sending.to=null;fillCard()}};
  document.body.append(el);if(k)el.classList.add('long')}
 addEventListener('click',e=>{if(e.target.closest('.tb [data-new]'))compose()});
-// The 18+ notes are red wherever their words are shown.
-let hotLang='',hotSet=new Set(),hotDue=0;
-function hot(){hotDue=0;if(hotLang!=LANG){hotLang=LANG;hotSet=new Set(allNotes('adult').map(t=>t.trim()))}
- document.querySelectorAll('.pn span,.log p,.rc small,#app strong,#app em,#card .clk-t,#ctext,#pops p,#pops strong').forEach(e=>e.classList.toggle('hot',hotSet.has((e.value??(e.matches('.pn span')?e.lastChild?.textContent:e.textContent)??'').trim())))}
-const hotSoon=()=>{hotDue=hotDue||requestAnimationFrame(hot)};
-new MutationObserver(hotSoon).observe(document.body,{subtree:true,childList:true,characterData:true});addEventListener('input',hotSoon);
 // Search beside the categories: the category names and every ready notification in them.
 let nsQ='',nsOpen=false;
 // The icon beside the heading opens a line that searches the notes.
