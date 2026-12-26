@@ -769,7 +769,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='14.3',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='14.4',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -792,7 +792,7 @@ new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;roll()}).observe(
 if(/iP(hone|ad|od)/.test(navigator.userAgent)){const v=$('meta[name=viewport]');v.content+=',maximum-scale=1'}
 const CDESC=k=>({romance:$t('מילים טובות, דייטים ומחוות'),money:$t('חשבונות, חיסכון וקניות חכמות'),sleep:$t('לכבות, לנוח ולקום בזמן'),pets:$t('אוכל, טיולים וטיפול'),travel:$t('אריזה, טיסות וטיולים'),adult:$t('פלרטוט, לילה ושתייה')})[k]||'';
 let psAt=0;const psCats=()=>SHOWN;
-const psSlides=()=>[...SHOWN,'acts'],slideName=k=>$t(k=='acts'?'פעילויות':CATS[k]);
+const psSlides=()=>['acts',...SHOWN],slideName=k=>$t(k=='acts'?'פעילויות':CATS[k]);
 function actSheet(){closeCard();$('#toast').hidden=true;const el=document.createElement('div');el.id='card';el.className='npk';el.setAttribute('role','dialog');el.setAttribute('aria-label',$t('פעילויות'));
  el.innerHTML=`<form><div class="top-s"><div class="ch"><h2>${$t('פעילויות')}</h2><button type="button" data-cx aria-label="${$t('סגירה')}">×</button></div></div>${ACTS.map((a,i)=>`<button type="button" class="pn" data-act="${i}"><span>${esc(actText(a))}</span><i class="go">${LEFT}</i></button>`).join('')}</form>`;
  el.onclick=e=>{if(e.target==el||e.target.closest('[data-cx]'))closeCard()};document.body.append(el)}
