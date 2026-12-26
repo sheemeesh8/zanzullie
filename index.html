@@ -880,7 +880,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='16.4',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='16.5',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -1160,16 +1160,16 @@ addEventListener('deviceorientation',e=>{if(!feel||e.gamma==null)return;const ra
 let feltY=0;addEventListener('scroll',()=>{const d=Math.max(-60,Math.min(60,scrollY-feltY));feltY=scrollY;if(feel&&view=='home'&&d)feel.push(0,d*5)},{passive:true});
 // Looking after him: five needs that run down with the hours, a mood made of them, food to choose, a shower to scrub,
 // and a notification when something is missing. Asleep (lamps off) he rests and gets his strength back.
-const NEEDS=[['water','להשקות','<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',8,'אני צמא'],
- ['food','להאכיל','<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7.5c0-2 2-2 2-4M14 7.5c0-2 2-2 2-4"/>',6,'אני רעב'],
- ['clean','מקלחת','<path d="M5 21V7a4 4 0 0 1 8 0"/><path d="M9.5 9a3.5 3.5 0 0 1 7 0z"/><path d="M10.5 13v.1M13 13v.1M15.5 13v.1M11.5 16.5v.1M14.5 16.5v.1"/>',4,'אני מלוכלך, בא לי מקלחת'],
- ['love','ללטף','<path d="M12 20s-8-4.8-8-10.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5C20 15.2 12 20 12 20z"/>',4,'בא לי ליטוף'],
- ['rest','לישון','<path d="M19 14.5A8 8 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',5,'אני עייף']];
+const NEEDS=[['water','להשקות','<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',100,'אני צמא'],
+ ['food','להאכיל','<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7.5c0-2 2-2 2-4M14 7.5c0-2 2-2 2-4"/>',100,'אני רעב'],
+ ['clean','מקלחת','<path d="M5 21V7a4 4 0 0 1 8 0"/><path d="M9.5 9a3.5 3.5 0 0 1 7 0z"/><path d="M10.5 13v.1M13 13v.1M15.5 13v.1M11.5 16.5v.1M14.5 16.5v.1"/>',100,'אני מלוכלך, בא לי מקלחת'],
+ ['love','ללטף','<path d="M12 20s-8-4.8-8-10.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5C20 15.2 12 20 12 20z"/>',100,'בא לי ליטוף'],
+ ['rest','לישון','<path d="M19 14.5A8 8 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',100,'אני עייף']];
 // name, picture, and what it does to him
 const FOODS=[['תפוח','🍎',{food:18,water:4}],['בננה','🍌',{food:20}],['גזר','🥕',{food:15,water:3}],['אבטיח','🍉',{food:12,water:20}],['פיצה','🍕',{food:35,clean:-6}],['המבורגר','🍔',{food:40,water:-8,clean:-6}],['גלידה','🍦',{food:15,love:15,clean:-8}],['עוגה','🍰',{food:22,love:18,clean:-5}],['קפה','☕',{rest:25,water:-5}],['דשן','🌱',{food:30,water:5}]];
 const isPet=x=>String(x.id).startsWith('pet-');
 const pet=()=>{const now=Date.now(),p=S.pet||(S.pet={water:70,food:70,love:70,rest:80,t:now}),h=Math.max(0,(now-p.t)/36e5),asleep=S.lights===false;if(p.clean==null)p.clean=80;
- for(const[k,,,rate]of NEEDS)p[k]=Math.max(0,Math.min(100,p[k]+h*(k=='rest'&&asleep?30:-rate*(asleep?.4:1))));p.t=now;return p};
+ for(const[k,,,rate]of NEEDS)p[k]=Math.max(0,Math.min(100,p[k]+h*(k=='rest'&&asleep?150:-rate*(asleep?.4:1))));p.t=now;return p};
 const moodOf=p=>{const v=NEEDS.map(n=>p[n[0]]);return Math.round(v.reduce((a,b)=>a+b,0)/v.length*.6+Math.min(...v)*.4)};
 // When will each need run low? One notification for it, inside waking hours, kept apart from the person's own reminders.
 function petPlan(){const p=pet(),q=S.quiz||BASE,wake=+q.wake,bed=+q.sleep,asleep=S.lights===false,old=S.items.filter(isPet),list=[];
