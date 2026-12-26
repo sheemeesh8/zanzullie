@@ -877,7 +877,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='16.0',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='16.1',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -1134,27 +1134,27 @@ const budFace=()=>`<div class="fig"><img src="buddy.webp" width="560" height="84
 // The feelers have weight: each lamp is a mass on a springy wire. They drop into place, lean when the phone is tilted,
 // sway when the page moves, and can be pulled with a finger and let go.
 let feel=null;
-function feelers(fig){const svg=fig.querySelector('.feel'),parts=[...svg.querySelectorAll('g')].map((g,i)=>{const[rx,ry,cx,cy,ex,ey,bx,by]=FEELERS[i];return{rx,ry,cx,cy,ex,ey,bx,by,x:0,y:0,vx:0,vy:0,k:70+i%2*22,w:g.querySelector('.w'),hi:g.querySelector('.hi'),sk:g.querySelector('.sk'),dots:g.querySelectorAll('circle'),grab:g.querySelector('.grab')}});
- let raf=0,last=0,lean=0,sag=0,low=0,held=null,seen=true;
+function feelers(fig){const svg=fig.querySelector('.feel'),parts=[...svg.querySelectorAll('g')].map((g,i)=>{const[rx,ry,cx,cy,ex,ey,bx,by]=FEELERS[i];return{rx,ry,cx,cy,ex,ey,bx,by,x:0,y:0,vx:0,vy:0,k:38+i%2*14,w:g.querySelector('.w'),hi:g.querySelector('.hi'),sk:g.querySelector('.sk'),dots:g.querySelectorAll('circle'),grab:g.querySelector('.grab')}});
+ let raf=0,last=0,lean=0,sag=30,low=0,held=null,seen=true;
  const paint=p=>{const ex=p.ex+p.x,ey=p.ey+p.y,cx=p.cx+p.x*.45,cy=p.cy+p.y*.45,d=`M${p.rx} ${p.ry}Q${cx} ${cy} ${ex} ${ey}`;p.w.setAttribute('d',d);p.hi.setAttribute('d',d);
   // the lamp keeps to the direction the wire ends in
   const turn=Math.atan2(ey-cy,ex-cx)-Math.atan2(p.ey-p.cy,p.ex-p.cx),dx=p.bx-p.ex,dy=p.by-p.ey,bx=ex+dx*Math.cos(turn)-dy*Math.sin(turn),by=ey+dx*Math.sin(turn)+dy*Math.cos(turn);
   p.sk.setAttribute('d',`M${ex} ${ey}L${ex+(bx-ex)*.6} ${ey+(by-ey)*.6}`);for(const c of p.dots){c.setAttribute('cx',bx);c.setAttribute('cy',by)}};
  const step=now=>{raf=0;if(!svg.isConnected)return;const dt=Math.min((now-(last||now))/1000,.032);last=now;let busy=!!held;
-  for(const p of parts){if(p!==held){const ax=-p.k*(p.x-lean)-3.2*p.vx,ay=-p.k*(p.y-sag-low)-3.2*p.vy;p.vx+=ax*dt;p.vy+=ay*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(Math.abs(p.vx)+Math.abs(p.vy)>2||Math.hypot(p.x-lean,p.y-sag-low)>.4)busy=true}paint(p)}
+  for(const p of parts){if(p!==held){const ax=-p.k*(p.x-lean)-1.9*p.vx,ay=-p.k*(p.y-sag-low)-1.9*p.vy;p.vx+=ax*dt;p.vy+=ay*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(Math.abs(p.vx)+Math.abs(p.vy)>2||Math.hypot(p.x-lean,p.y-sag-low)>.4)busy=true}paint(p)}
   if(busy&&seen)raf=requestAnimationFrame(step);else last=0};
  const wake=()=>{if(!raf&&!calm&&seen)raf=requestAnimationFrame(step)};
  const at=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*560/r.width,(e.clientY-r.top)*844/r.height]};
  for(const p of parts){paint(p);const g=p.grab;
   g.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();held=p;g.setPointerCapture(e.pointerId);p.from=at(e);p.was=[p.x,p.y];p.t=performance.now();wake()});
-  g.addEventListener('pointermove',e=>{if(held!==p)return;const[x,y]=at(e),now=performance.now(),dt=Math.max(16,now-p.t)/1000,nx=Math.max(-90,Math.min(90,p.was[0]+x-p.from[0])),ny=Math.max(-70,Math.min(120,p.was[1]+y-p.from[1]));p.vx=(nx-p.x)/dt*.4;p.vy=(ny-p.y)/dt*.4;p.x=nx;p.y=ny;p.t=now;wake()});
+  g.addEventListener('pointermove',e=>{if(held!==p)return;const[x,y]=at(e),now=performance.now(),dt=Math.max(16,now-p.t)/1000,nx=Math.max(-130,Math.min(130,p.was[0]+x-p.from[0])),ny=Math.max(-90,Math.min(170,p.was[1]+y-p.from[1]));p.vx=(nx-p.x)/dt*.4;p.vy=(ny-p.y)/dt*.4;p.x=nx;p.y=ny;p.t=now;wake()});
   for(const k of['pointerup','pointercancel'])g.addEventListener(k,()=>{if(held===p){held=null;wake()}});
   g.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation()},{passive:false})}
  new IntersectionObserver(([x])=>{seen=x.isIntersecting;if(seen){wake()}}).observe(svg);
  feel={wake,droop:v=>{low=v;if(calm){for(const p of parts){p.y=v;paint(p)}}else wake()},tilt:(l,s)=>{lean=l;sag=s;wake()},push:(vx,vy)=>{for(const p of parts){p.vx+=vx*(.7+Math.random()*.6);p.vy+=vy*(.7+Math.random()*.6)}wake()},
-  drop:()=>{if(calm)return;for(const p of parts){p.y=-48;p.x=0;p.vx=(Math.random()-.5)*60;p.vy=0}wake()}}}
-addEventListener('deviceorientation',e=>{if(!feel||e.gamma==null)return;const l=Math.sin(Math.max(-60,Math.min(60,e.gamma))*Math.PI/180)*46,s=Math.max(-1,Math.min(1,(45-Math.abs(e.beta||45))/60))*14;feel.tilt(Math.round(l),Math.round(s))});
-let feltY=0;addEventListener('scroll',()=>{const d=Math.max(-60,Math.min(60,scrollY-feltY));feltY=scrollY;if(feel&&view=='home'&&d)feel.push(0,d*2.2)},{passive:true});
+  drop:()=>{if(calm)return;for(const p of parts){p.y=-110;p.x=0;p.vx=(Math.random()-.5)*60;p.vy=0}wake()}}}
+addEventListener('deviceorientation',e=>{if(!feel||e.gamma==null)return;const rad=v=>Math.max(-90,Math.min(90,v))*Math.PI/180;feel.tilt(Math.round(Math.sin(rad(e.gamma))*100),Math.round(Math.sin(rad(e.beta==null?45:e.beta))*55))});
+let feltY=0;addEventListener('scroll',()=>{const d=Math.max(-60,Math.min(60,scrollY-feltY));feltY=scrollY;if(feel&&view=='home'&&d)feel.push(0,d*5)},{passive:true});
 // Looking after him: five needs that run down with the hours, a mood made of them, food to choose, a shower to scrub,
 // and a notification when something is missing. Asleep (lamps off) he rests and gets his strength back.
 const NEEDS=[['water','להשקות','<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',8,'אני צמא'],
