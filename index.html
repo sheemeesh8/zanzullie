@@ -602,12 +602,11 @@ h1,h2,h3,.hd h1,.ps-h h2,.lh h2,[data-v=home] .lh h2,#card h2,.qz h1,.cg-h h2,.c
 .ps-c:not([data-art=adult]) small{opacity:1}
 .ps-c.ps-c:not([data-art=adult]) .ps-art{color:#fff;opacity:.85;filter:drop-shadow(0 0 3px #001a05) drop-shadow(0 0 8px #001a05)}
 .ps-c.ps-c.on:not([data-art=adult]) .ps-art{opacity:1}
-/* the feelers, and the switch of the lamps */
+/* the feelers, and the lamps out in his sleep */
 .fig .feel{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .feel path{fill:none;stroke-linecap:round}.feel .w{stroke:#161616;stroke-width:7.5}.feel .hi{stroke:#6d6d6d;stroke-width:1.6;translate:-1.5px -1.5px}.feel .sk{stroke:#222;stroke-width:15}
 .feel .lamp{fill:url(#lamp);transition:fill .3s}.feel .halo{transition:opacity .35s}.feel .grab{fill:transparent;pointer-events:all;touch-action:none;cursor:grab}
 #buddy{position:relative}
-#buddy .lsw{position:absolute;z-index:2;top:calc(var(--hh) + 8px);inset-inline-end:20px;display:flex;flex-direction:column;align-items:center;gap:0;font-size:11px;opacity:.9}
 #buddy.dark .feel .lamp{fill:url(#dead)}
 #buddy.dark .feel .halo{opacity:0}
 #buddy.dark .eye b{animation:none;background:radial-gradient(circle at 40% 36%,#fff 0 6%,#59605a 22%,#161a17 80%);box-shadow:0 1px 3px #0007}
@@ -628,6 +627,37 @@ h1,h2,h3,.hd h1,.ps-h h2,.lh h2,[data-v=home] .lh h2,#card h2,.qz h1,.cg-h h2,.c
 @keyframes fx-fall{0%{opacity:0;translate:0 0}15%{opacity:1}100%{opacity:0;translate:0 170px}}
 @keyframes fx-rise{0%{opacity:0;translate:0 0;scale:.5}20%{opacity:1}100%{opacity:0;translate:0 -120px;scale:1.2}}
 #buddy{padding-bottom:66px}
+/* the mood, the food, the shower */
+#buddy .mood{display:flex;align-items:center;gap:8px}
+.mood b{font-size:20px;line-height:1}
+.mood i{width:150px;height:8px;border-radius:9px;background:linear-gradient(90deg,#6f8f62 0 0) 0 0/var(--v,0) 100% no-repeat #0000001a;transition:background-size .4s}
+[dir=rtl] .mood i{background-position:100% 0}
+.mood i.low{background-image:linear-gradient(90deg,#c4332c 0 0)}
+.care{gap:12px}.care[hidden],.tray[hidden]{display:none}
+.tray{display:flex;align-items:center;gap:6px;width:100%;margin-top:4px}
+.tray>div{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:2px}
+.tray>div button{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:58px;background:none;border:0;padding:0;color:inherit;font-size:11.5px}
+.tray>div b{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--bg,#fff);font-size:28px;font-weight:400}
+[data-night] .tray{--bg:#262624}
+.tray .tx{flex:none;background:none;border:0;color:inherit;font-size:24px;width:32px;height:44px}
+.ptell{background:none;border:0;color:inherit;font-size:11.5px;opacity:.65;text-decoration:underline;padding:4px}
+.fig::after{content:"";position:absolute;inset:40% 16% 6%;pointer-events:none;opacity:var(--dirt,0);background:radial-gradient(circle at 20% 30%,#6b4a2acc 0 5%,transparent 9%),radial-gradient(circle at 68% 18%,#6b4a2abb 0 4%,transparent 8%),radial-gradient(circle at 45% 60%,#6b4a2acc 0 7%,transparent 11%),radial-gradient(circle at 80% 52%,#6b4a2aaa 0 4%,transparent 7%),radial-gradient(circle at 30% 82%,#6b4a2abb 0 5%,transparent 8%),radial-gradient(circle at 62% 86%,#6b4a2aaa 0 3%,transparent 6%)}
+#buddy.scrub .fig{touch-action:none;cursor:grab}
+.fig .foam{position:absolute;translate:-50% -50%;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 34% 30%,#fff 0 18%,#eef7ffee 55%,#cfe4f5cc);box-shadow:0 0 0 1px #fff9}
+.fig .foam.gone{animation:foam-go .5s ease-in both}
+@keyframes foam-go{to{opacity:0;translate:-50% 40px}}
+.fig .bite{position:absolute;left:50%;top:92%;translate:-50% -50%;font-size:46px;text-decoration:none;pointer-events:none;animation:bite 1s cubic-bezier(.3,.7,.4,1) both}
+@keyframes bite{0%{top:96%;scale:1.2}60%{top:53%;scale:1}100%{top:53%;scale:0}}
+.fig.munch::before{opacity:1}
+.fig.munch .feel{animation:none}
+.fig.munch>img{animation:munch .25s ease-in-out .6s 3}
+@keyframes munch{50%{scale:1.015 .985}}
+#buddy{padding-bottom:48px;gap:5px}
+#buddy .babout{font-size:11.5px}
+.fig,.care,.tray{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+/* fed, the leaves turn a deeper green; hungry, they dry out */
+.fig img.bush{position:absolute;inset:0;filter:sepia(var(--dry,0)) saturate(calc(1 + var(--lush,0)*.5 + var(--dry,0)*.7)) brightness(calc(1 + var(--dry,0)*.12 - var(--lush,0)*.04)) hue-rotate(calc(var(--lush,0)*9deg - var(--dry,0)*6deg));transition:filter 1.2s ease}
+.fig.munch>img{transition:filter 1.2s ease}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -748,7 +778,7 @@ let ITEMS;live(()=>ITEMS=[['home',$t('ההתראות שלי'),'<path d="M6 16.5V
 const QRI='<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/>',MOON='<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>',SUN='<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>';
 const letters=()=>{const w=(S.user&&S.user.name||'zanzullie').trim().split(/\s+/);return esc(w.slice(0,2).map(x=>[...x][0]).join('').toUpperCase())};
 const nightBtn=()=>`<button data-n>${S.night?ic(SUN)+$t('מצב יום'):ic(MOON)+$t('מצב לילה')}</button>`;
-function menu(){const m=document.createElement('div'),un=soc().unread,nums=[[S.items.filter(x=>x.on&&x.id!='bday').length,$t('התראות פעילות')],[(soc().friends||[]).filter(f=>f.ok).length,$t('חברים')]];m.id='menu';m.setAttribute('role','dialog');m.setAttribute('aria-label',$t('תפריט'));
+function menu(){const m=document.createElement('div'),un=soc().unread,nums=[[S.items.filter(x=>x.on&&x.id!='bday'&&!isPet(x)).length,$t('התראות פעילות')],[(soc().friends||[]).filter(f=>f.ok).length,$t('חברים')]];m.id='menu';m.setAttribute('role','dialog');m.setAttribute('aria-label',$t('תפריט'));
  m.innerHTML=`<div><div class="mx"><button data-x aria-label="${$t('סגירה')}">${ic('<path d="M6 6l12 12M18 6 6 18"/>','')}</button></div>
  <div class="ma" style="--i:0"><button class="av" data-to2="me" aria-label="${$t('הגדרות')}">${letters()}</button><div><div class="nums">${nums.map(([n,t],i)=>`<div class="${i?'':'on'}"><b>${n}</b><small>${t}</small></div>`).join('')}</div>${N&&N.inClaude?'':`<button class="sw2" data-to2="qr">${ic(QRI,'')}<span>${$t('הקוד שלי')}</span></button>`}</div></div>
  ${ITEMS.map(([k,t,p],i)=>`<button class="it" style="--i:${i+1}" data-go="${k}" aria-current="${view==k}">${ic(p)}<span>${t}</span>${un&&k==unreadAt()?`<em>${un}</em>`:''}${GO2}</button>`).join('')}${offer()?`<a class="it" style="--i:8" href="download.html">${ic('<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/>')}<span>${$t('להוריד את האפליקציה')}</span>${GO2}</a>`:''}
@@ -849,7 +879,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='15.8',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='15.9',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -933,10 +963,10 @@ addEventListener('click',ev=>{const b=ev.target.closest('.emb-t,.emb-x');if(!b)r
 addEventListener('keydown',ev=>{const e=ev.key=='Escape'&&ev.target.closest&&ev.target.closest('.emb.open:not(.stay)');if(e){embSet(e,false);e.querySelector('.emb-t').focus()}});
 const searchBox=()=>emb('mid',find,`<input id="find" class="inp" type="search" enterkeyhint="search" autocomplete="off" value="${esc(find)}" placeholder="${$t('לחפש התראה או note')}" aria-label="${$t('לחפש התראה או note')}">`,$t('לחפש התראה או note'))+`<div id="found" aria-live="polite">${found()}</div>`;
 function found(){const q=find.trim().toLowerCase();if(!q)return'';const has=a=>a.filter(Boolean).join(' ').toLowerCase().includes(q),d=soc(),nm=t=>((d.friends||[]).find(f=>f.topic==t)||{}).name||'';
- const mine=S.items.filter(r=>r.id!='bday'&&has([r.name,r.note,...r.msgs])),lb=LIB.filter(t=>SHOWN.includes(t.cat)&&!S.items.some(x=>x.id==t.id)&&has([$t(t.name),...t.msgs.map(m=>$t(m))])).slice(0,30),notes=(d.log||[]).filter(l=>has([l.text,nm(l.topic)])).sort((a,b)=>b.at-a.at).slice(0,20);
+ const mine=S.items.filter(r=>r.id!='bday'&&!isPet(r)&&has([r.name,r.note,...r.msgs])),lb=LIB.filter(t=>SHOWN.includes(t.cat)&&!S.items.some(x=>x.id==t.id)&&has([$t(t.name),...t.msgs.map(m=>$t(m))])).slice(0,30),notes=(d.log||[]).filter(l=>has([l.text,nm(l.topic)])).sort((a,b)=>b.at-a.at).slice(0,20);
  return(mine.length?`<h3>${$t('ההתראות שלי')}</h3>${mine.map(row).join('')}`:'')+(lb.length?`<h3>${$t('מהקטגוריות')}</h3>${lb.map(t=>`<div class="row lib"><div class="open"><span><strong>${$t(t.name)}</strong><small>${$t(CATS[t.cat])} · ${$t(t.msgs[0])}</small></span></div><button class="pick" data-l="${t.id}" aria-pressed="false" aria-label="${$t('הוספת')} ${$t(t.name)}">+</button></div>`).join('')}`:'')+(notes.length?`<h3>Notes</h3>${notes.map(l=>`<button class="rc" data-to="${l.topic}">${ini(nm(l.topic))}<span><strong>${esc(nm(l.topic))}</strong><small>${esc(l.text)}</small></span><time>${ago(l.at)}</time></button>`).join('')}`:'')||`<p class="none">${$t('לא נמצא כלום.')}</p>`}
 function home(){cur=null;view='home';const ok=!N||N.allowed();
- const when1=r=>{const q=r.on&&next([r]);return q?q.x.getTime():9e15},list=S.items.filter(r=>r.id!='bday').map(r=>[when1(r),r]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]);
+ const when1=r=>{const q=r.on&&next([r]);return q?q.x.getTime():9e15},list=S.items.filter(r=>r.id!='bday'&&!isPet(r)).map(r=>[when1(r),r]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]);
  draw('home',`${hd()}${tabs()}<div class="hero"></div>
  <section class="ps" aria-label="${$t('קטגוריות')}"><div class="ps-h${nsOpen?' find':''}"><h2>${$t('קטגוריות')}</h2>${emb('end',nsOpen,`<input id="nsq" class="inp" type="search" enterkeyhint="search" autocomplete="off" value="${esc(nsQ)}" placeholder="${$t('חיפוש notes')}" aria-label="${$t('חיפוש notes')}">`,$t('חיפוש notes'))}</div><div id="nsr" ${nsOpen?'':'hidden'}><div id="nsout" aria-live="polite"></div></div><div class="ps-rail">${psSlides().map(k=>`<button class="ps-c" data-art="${k}" aria-label="${slideName(k)}"><i><svg class="ps-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k].replace(/<(path|circle|rect|ellipse|line)/g,'<$1 pathLength="1"')}</svg><b>${slideName(k)}</b><small>${k=='acts'?ACTS.slice(0,3).map(a=>esc(actText(a))).join(', '):LIB.filter(x=>x.cat==k).slice(0,3).map(x=>$t(x.name)).join(', ')||CDESC(k)}</small><span class="ps-go">${LEFT}</span>${k=='adult'?'<canvas class="fire" width="420" height="630" aria-hidden="true"></canvas>':''}</i></button>`).join('')}</div></section>
  <div class="sheet">${ok?'':`<div class="warn">${$t('בלי אישור להתראות שום דבר לא יקפוץ.')}<br><button id="perm">${$t('לאשר התראות')}</button></div>`}
@@ -1035,7 +1065,7 @@ const RULES=()=>{const n=new Date,z=S.zan||{},q=S.quiz||BASE;const SAY={he:'Hebr
 Write in natural spoken ${SAY}, at most two short sentences: warm, a little dry humour, never mean. Address the person without assuming gender (infinitives, nouns). When they did something hard, say so sincerely, for example "כל הכבוד" or "אני גאה בך על העבודה הקשה".
 Offer 1 to 4 reminders, only ones tied to what they said. If one detail is missing and matters, ask one short question and offer what you can. Put reminders before the moment they help with, not at it. Use "date" for something that happens once, "days" for something that repeats. Keep inside waking hours unless they ask. Don't repeat a reminder they already have.
 Medicines: only the reminder itself, never doses or advice. If they seem to be in real distress, or mention hurting themselves or not wanting to live: no jokes and no reminders ("ideas": []); say warmly that this matters, ask if someone is with them, and give ער״ן 1201 (phone, any hour, Israel) and 101 for immediate danger. If they describe not eating, purging or punishing themselves over food or weight: no food, weight or exercise reminders; be kind and suggest talking to a doctor or someone close.
-Now: ${ymd(n)} ${n.toLocaleDateString("en",{weekday:"long"})} (weekday ${n.getDay()}, Sunday is 0) ${pad(n.getHours())}:${pad(n.getMinutes())}. Awake about ${hhmm(+q.wake)} to ${hhmm(+q.sleep)}. Reminders they have: ${S.items.filter(x=>x.on).map(x=>x.name+' '+x.times.join(',')).join('; ').slice(0,1500)||'none'}.
+Now: ${ymd(n)} ${n.toLocaleDateString("en",{weekday:"long"})} (weekday ${n.getDay()}, Sunday is 0) ${pad(n.getHours())}:${pad(n.getMinutes())}. Awake about ${hhmm(+q.wake)} to ${hhmm(+q.sleep)}. Reminders they have: ${S.items.filter(x=>x.on&&!isPet(x)).map(x=>x.name+' '+x.times.join(',')).join('; ').slice(0,1500)||'none'}.
 Reply with only this JSON: {"say": string, "ideas": [{"name": string up to 30 characters, "cat": one of ${Object.keys(CATS).join('|')}, "times": ["HH:MM"], "date": "YYYY-MM-DD" or null, "days": [0-6] or null, "msgs": [1 to 3 short notification texts in ${SAY}, in your voice]}]}`};
 async function send(){if(think){think.abort();think=null;return chat()}const v=$('#cq').value.trim();if(!v)return $('#cq').focus();$('#cq').value='';
  S.chat=[...(S.chat||[]),{me:true,t:v}].slice(-40);save();const ctl=think=new AbortController,show=()=>{if(view=='chat'){chat();scrollTo(0,9e9)}};show();
@@ -1056,7 +1086,7 @@ function evCard(x,again){const r=S.items.find(i=>i.id==evId(x.e,x.d)),k=x.e.k+'|
 // The calendar is shown on its own page from the menu, and in place of the list on the first screen.
 let homeCal=false;
 function calBody(){const now=new Date,today=ymd(now);if(!calDay||calDay<today&&calDay.slice(0,7)<today.slice(0,7)){calDay=today;calM=today.slice(0,7)}
- const[y,m]=calM.split('-').map(Number),first=new Date(y,m-1,1),len=new Date(y,m,0).getDate(),ev=eventsOf(y),mine=S.items.filter(r=>r.date&&!r.id.startsWith('ev-')),sel=midday(calDay),on=eventsOf(sel.getFullYear()).filter(x=>x.d==calDay),own=mine.filter(r=>r.date==calDay),dated=S.items.filter(r=>r.date&&r.on),last=ymd(new Date(now.getFullYear()+1,now.getMonth(),1)).slice(0,7);
+ const[y,m]=calM.split('-').map(Number),first=new Date(y,m-1,1),len=new Date(y,m,0).getDate(),ev=eventsOf(y),mine=S.items.filter(r=>r.date&&!r.id.startsWith('ev-')&&!isPet(r)),sel=midday(calDay),on=eventsOf(sel.getFullYear()).filter(x=>x.d==calDay),own=mine.filter(r=>r.date==calDay),dated=S.items.filter(r=>r.date&&r.on&&!isPet(r)),last=ymd(new Date(now.getFullYear()+1,now.getMonth(),1)).slice(0,7);
  let heb='';try{heb=new Intl.DateTimeFormat(LANG+'-u-ca-hebrew',{day:'numeric',month:'long'}).format(sel)}catch(e){}
  const cells=Array.from({length:len},(_,i)=>{const d=ymd(new Date(y,m-1,i+1)),e=ev.filter(x=>x.d==d),r=dated.some(x=>x.date==d);return`<button data-cd="${d}" ${i?'':`style="grid-column:${first.getDay()+1}"`} class="${d<today?'old':d==today?'now':''}" aria-pressed="${d==calDay}" aria-label="${[midday(d).toLocaleDateString(LANG,{day:'numeric',month:'long'}),...e.map(x=>$t(x.e.n)),...(r?[$t('יש תזכורת')]:[])].join(', ')}">${i+1}${e.length||r?`<i>${e.length?'<b></b>':''}${r?'<b class="mine"></b>':''}</i>`:''}</button>`}).join('');
  return`<div class="cg"><div class="cg-h"><h2>${first.toLocaleDateString(LANG,{month:'long'})}<em>${y}</em></h2><button class="pv" data-cm="-1" ${calM<=today.slice(0,7)?'disabled':''} aria-label="${$t('החודש הקודם')}">${LEFT}</button><button class="nx" data-cm="1" ${calM>=last?'disabled':''} aria-label="${$t('החודש הבא')}">${LEFT}</button></div>
@@ -1102,7 +1132,7 @@ function toG(t,g){if(LANG!='he')return t;if(!toF){toF=new Map;toM=new Map;for(co
 let bud=null;
 // Each feeler: where it leaves the leaves, the bend, the end of the wire and its lamp, in the picture's own pixels.
 const FEELERS=[[242,184,226,97,105,42,72.7,24.7],[172,182,100,143,54,130,25.5,124.4],[319,172,346,101,404,45,422.5,39.3],[340,184,390,101,500,76,528,65.5]];
-const budFace=()=>`<div class="fig"><img src="buddy.webp" width="560" height="844" alt=""><svg class="feel" viewBox="0 0 560 844" aria-hidden="true"><defs><radialGradient id="lamp" cx=".4" cy=".38"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff6d6"/><stop offset="1" stop-color="#f3dc9c"/></radialGradient><radialGradient id="dead" cx=".4" cy=".38"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#d9d9d4"/><stop offset="1" stop-color="#a9a9a2"/></radialGradient><radialGradient id="halo"><stop offset=".2" stop-color="#ffdd8a" stop-opacity=".75"/><stop offset="1" stop-color="#ffdd8a" stop-opacity="0"/></radialGradient></defs>${FEELERS.map(()=>`<g><path class="w"/><path class="hi"/><path class="sk"/><circle class="halo" r="46" fill="url(#halo)"/><circle class="lamp" r="17"/><circle class="grab" r="42"/></g>`).join('')}</svg><i class="eye" style="left:32.08%;top:43.36%"><b></b></i><i class="eye" style="left:68.70%;top:43.97%"><b></b></i></div>`;
+const budFace=()=>`<div class="fig"><img src="buddy.webp" width="560" height="844" alt=""><img class="bush" src="bush.webp" width="560" height="844" alt=""><svg class="feel" viewBox="0 0 560 844" aria-hidden="true"><defs><radialGradient id="lamp" cx=".4" cy=".38"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff6d6"/><stop offset="1" stop-color="#f3dc9c"/></radialGradient><radialGradient id="dead" cx=".4" cy=".38"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#d9d9d4"/><stop offset="1" stop-color="#a9a9a2"/></radialGradient><radialGradient id="halo"><stop offset=".2" stop-color="#ffdd8a" stop-opacity=".75"/><stop offset="1" stop-color="#ffdd8a" stop-opacity="0"/></radialGradient></defs>${FEELERS.map(()=>`<g><path class="w"/><path class="hi"/><path class="sk"/><circle class="halo" r="46" fill="url(#halo)"/><circle class="lamp" r="17"/><circle class="grab" r="42"/></g>`).join('')}</svg><i class="eye" style="left:32.08%;top:43.36%"><b></b></i><i class="eye" style="left:68.70%;top:43.97%"><b></b></i></div>`;
 // The feelers have weight: each lamp is a mass on a springy wire. They drop into place, lean when the phone is tilted,
 // sway when the page moves, and can be pulled with a finger and let go.
 let feel=null;
@@ -1127,28 +1157,69 @@ function feelers(fig){const svg=fig.querySelector('.feel'),parts=[...svg.querySe
   drop:()=>{if(calm)return;for(const p of parts){p.y=-48;p.x=0;p.vx=(Math.random()-.5)*60;p.vy=0}wake()}}}
 addEventListener('deviceorientation',e=>{if(!feel||e.gamma==null)return;const l=Math.sin(Math.max(-60,Math.min(60,e.gamma))*Math.PI/180)*46,s=Math.max(-1,Math.min(1,(45-Math.abs(e.beta||45))/60))*14;feel.tilt(Math.round(l),Math.round(s))});
 let feltY=0;addEventListener('scroll',()=>{const d=Math.max(-60,Math.min(60,scrollY-feltY));feltY=scrollY;if(feel&&view=='home'&&d)feel.push(0,d*2.2)},{passive:true});
-// Looking after him: four needs that run down with the hours. Asleep (lamps off) he rests and gets his strength back.
-// Nothing here sends notifications: he only shows how he is.
-const NEEDS=[['water','להשקות','<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',8],['food','להאכיל','<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7.5c0-2 2-2 2-4M14 7.5c0-2 2-2 2-4"/>',6],['love','ללטף','<path d="M12 20s-8-4.8-8-10.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5C20 15.2 12 20 12 20z"/>',4],['rest','לישון','<path d="M19 14.5A8 8 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',5]];
-const pet=()=>{const now=Date.now(),p=S.pet||(S.pet={water:70,food:70,love:70,rest:80,t:now}),h=Math.max(0,(now-p.t)/36e5),asleep=S.lights===false;
+// Looking after him: five needs that run down with the hours, a mood made of them, food to choose, a shower to scrub,
+// and a notification when something is missing. Asleep (lamps off) he rests and gets his strength back.
+const NEEDS=[['water','להשקות','<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',8,'אני צמא'],
+ ['food','להאכיל','<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7.5c0-2 2-2 2-4M14 7.5c0-2 2-2 2-4"/>',6,'אני רעב'],
+ ['clean','מקלחת','<path d="M5 21V7a4 4 0 0 1 8 0"/><path d="M9.5 9a3.5 3.5 0 0 1 7 0z"/><path d="M10.5 13v.1M13 13v.1M15.5 13v.1M11.5 16.5v.1M14.5 16.5v.1"/>',4,'אני מלוכלך, בא לי מקלחת'],
+ ['love','ללטף','<path d="M12 20s-8-4.8-8-10.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5C20 15.2 12 20 12 20z"/>',4,'בא לי ליטוף'],
+ ['rest','לישון','<path d="M19 14.5A8 8 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',5,'אני עייף']];
+// name, picture, and what it does to him
+const FOODS=[['תפוח','🍎',{food:18,water:4}],['בננה','🍌',{food:20}],['גזר','🥕',{food:15,water:3}],['אבטיח','🍉',{food:12,water:20}],['פיצה','🍕',{food:35,clean:-6}],['המבורגר','🍔',{food:40,water:-8,clean:-6}],['גלידה','🍦',{food:15,love:15,clean:-8}],['עוגה','🍰',{food:22,love:18,clean:-5}],['קפה','☕',{rest:25,water:-5}],['דשן','🌱',{food:30,water:5}]];
+const isPet=x=>String(x.id).startsWith('pet-');
+const pet=()=>{const now=Date.now(),p=S.pet||(S.pet={water:70,food:70,love:70,rest:80,t:now}),h=Math.max(0,(now-p.t)/36e5),asleep=S.lights===false;if(p.clean==null)p.clean=80;
  for(const[k,,,rate]of NEEDS)p[k]=Math.max(0,Math.min(100,p[k]+h*(k=='rest'&&asleep?30:-rate*(asleep?.4:1))));p.t=now;return p};
-const careRow=()=>`<div class="care">${NEEDS.map(([k,t,icon])=>`<button type="button" data-care="${k}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg></i><span>${$t(t)}</span></button>`).join('')}</div>`;
-let sayTime=0,said='';
-const petLook=()=>{if(!bud)return;const p=pet(),asleep=S.lights===false,low=NEEDS.map(n=>n[0]).filter(k=>p[k]<35).sort((a,b)=>p[a]-p[b])[0];
- for(const b of bud.el.querySelectorAll('[data-care]')){const k=b.dataset.care;b.style.setProperty('--v',Math.round(p[k]));b.classList.toggle('low',p[k]<35);b.setAttribute('aria-label',`${b.textContent}, ${Math.round(p[k])}%`)}
- bud.el.querySelector('[data-care=rest] span').textContent=$t(asleep?'להעיר':'לישון');bud.el.classList.toggle('sad',!asleep&&!!low);if(feel)feel.droop(asleep?30:low?55:0);
- bud.el.querySelector('.psay').textContent=said?$t(said):$t(asleep?'ששש… אני ישן':low?{water:'אני צמא',food:'אני רעב',love:'בא לי ליטוף',rest:'אני עייף'}[low]:'כיף לי')};
+const moodOf=p=>{const v=NEEDS.map(n=>p[n[0]]);return Math.round(v.reduce((a,b)=>a+b,0)/v.length*.6+Math.min(...v)*.4)};
+// When will each need run low? One notification for it, inside waking hours, kept apart from the person's own reminders.
+function petPlan(){const p=pet(),q=S.quiz||BASE,wake=+q.wake,bed=+q.sleep,asleep=S.lights===false,old=S.items.filter(isPet),list=[];
+ if(S.petTell!==false){const due=NEEDS.filter(n=>!(asleep&&n[0]=='rest')).map(([k,,,rate,text])=>[Date.now()+Math.max(.5,(p[k]-35)/(rate*(asleep?.4:1)))*36e5,k,text]).sort((a,b)=>a[0]-b[0]);let last=0;
+  for(let[at,k,text]of due){const d=new Date(at),m=d.getHours()*60+d.getMinutes();if(m<wake)d.setHours(0,wake+10,0,0);else if(m>bed-10){d.setDate(d.getDate()+1);d.setHours(0,wake+10,0,0)}
+   if(d-last<36e5)d.setTime(last+36e5);last=+d;list.push({id:'pet-'+k,cat:'daily',name:'zanzullie',color:RED,on:true,date:ymd(d),days:[],times:[pad(d.getHours())+':'+pad(d.getMinutes())],msgs:[$t(text)],note:''})}}
+ const sig=a=>a.map(x=>x.id+x.date+x.times[0].slice(0,4)+x.msgs[0]).sort().join();
+ if(sig(old)!=sig(list)){S.items=[...S.items.filter(x=>!isPet(x)),...list];save()}}
+const careRow=()=>`<div class="care">${NEEDS.map(([k,t,icon])=>`<button type="button" data-care="${k}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg></i><span>${$t(t)}</span></button>`).join('')}</div>
+<div class="tray" hidden><button type="button" class="tx" data-tray aria-label="${$t('סגירה')}">×</button><div>${FOODS.map(([n,e],i)=>`<button type="button" data-food="${i}"><b aria-hidden="true">${e}</b><span>${$t(n)}</span></button>`).join('')}</div></div>
+<button type="button" class="ptell" role="switch"></button>`;
+let sayTime=0,said='',scrub=false;
+const petLook=()=>{if(!bud)return;const el=bud.el,p=pet(),asleep=S.lights===false,low=NEEDS.filter(n=>p[n[0]]<35).sort((a,b)=>p[a[0]]-p[b[0]])[0],mood=moodOf(p);
+ for(const b of el.querySelectorAll('[data-care]')){const k=b.dataset.care;b.style.setProperty('--v',Math.round(p[k]));b.classList.toggle('low',p[k]<35);b.setAttribute('aria-label',`${b.textContent}, ${Math.round(p[k])}%`)}
+ el.querySelector('[data-care=rest] span').textContent=$t(asleep?'להעיר':'לישון');el.classList.toggle('sad',!asleep&&(!!low||mood<40));if(feel)feel.droop(asleep?30:low||mood<40?55:0);
+ const fig=el.querySelector('.fig'),part=v=>Math.max(0,Math.min(1,v)).toFixed(2);fig.style.setProperty('--dry',part((60-p.food)/45));fig.style.setProperty('--lush',part((p.food-65)/35));
+ el.querySelector('.fig').style.setProperty('--dirt',Math.max(0,Math.min(1,(60-p.clean)/55)).toFixed(2));
+ const m=el.querySelector('.mood');m.querySelector('b').textContent=['😢','😟','😐','🙂','😄'][Math.min(4,Math.floor(mood/20))];m.querySelector('i').style.setProperty('--v',mood+'%');m.querySelector('i').classList.toggle('low',mood<40);m.setAttribute('aria-label',`${$t('מצב רוח')}, ${mood}%`);
+ const tell=el.querySelector('.ptell');tell.setAttribute('aria-checked',S.petTell!==false);tell.textContent=$t(S.petTell!==false?'התראות ממנו: פעיל':'התראות ממנו: כבוי');
+ el.querySelector('.psay').textContent=said?$t(said):$t(asleep?'ששש… אני ישן':scrub?'עכשיו לשפשף אותי באצבע':low?low[4]:'כיף לי')};
 const petSay=t=>{said=t;petLook();clearTimeout(sayTime);sayTime=setTimeout(()=>{said='';petLook()},2200)};
-// Drops, crumbs and hearts over him.
-const petFx=k=>{if(calm||!bud)return;const box=bud.el.querySelector('.fig');for(let i=0;i<9;i++){const d=document.createElement('u');d.className='fx '+k;d.style.left=(30+Math.random()*40)+'%';d.style.top=(k=='love'?46:12)+Math.random()*10+'%';d.style.animationDelay=i*.07+'s';box.append(d);d.onanimationend=()=>d.remove()}};
-const care=k=>{const p=pet(),asleep=S.lights===false;
- if(k=='rest'){S.lights=asleep;save();lights();return petSay(asleep?'בוקר טוב':'לילה טוב')}
- if(asleep)return petSay('ששש… אני ישן');
+// Drops, crumbs, hearts and foam over him.
+const petBit=(k,x,y,delay=0)=>{if(calm||!bud)return;const d=document.createElement('u');d.className='fx '+k;d.style.left=x+'%';d.style.top=y+'%';d.style.animationDelay=delay+'s';bud.el.querySelector('.fig').append(d);d.onanimationend=()=>d.remove()};
+const petFx=(k,n=9)=>{for(let i=0;i<n;i++)petBit(k,30+Math.random()*40,(k=='love'?46:12)+Math.random()*10,i*.07)};
+const tray=open=>{if(!bud)return;bud.el.querySelector('.care').hidden=open;bud.el.querySelector('.tray').hidden=!open};
+const soap=on=>{scrub=on;if(bud)bud.el.classList.toggle('scrub',on)};
+const awake=()=>{if(S.lights!==false)return true;petSay('ששש… אני ישן');return false};
+const didCare=()=>{save();petPlan();petLook();if(N&&S.petTell!==false&&!N.allowed())N.askPermission()};
+const care=k=>{const p=pet();
+ if(k=='rest'){const asleep=S.lights===false;soap(false);tray(false);S.lights=asleep;lights();didCare();return petSay(asleep?'בוקר טוב':'לילה טוב')}
+ if(!awake())return;
+ if(k=='food'){soap(false);return tray(true)}
+ if(k=='clean'){if(p.clean>96)return petSay('אני כבר נקי');soap(!scrub);said='';return petLook()}
  if(p[k]>96)return petSay(k=='love'?'כיף לי':'אני מלא, תודה');
- p[k]=Math.min(100,p[k]+(k=='love'?12:25));save();petFx(k);if(feel)feel.push(0,90);petSay(k=='water'?'איזה כיף, מים':k=='food'?'טעים':'עוד קצת')};
+ p[k]=Math.min(100,p[k]+(k=='love'?12:25));petFx(k);if(feel)feel.push(0,90);didCare();petSay(k=='water'?'איזה כיף, מים':'עוד קצת')};
+const eat=i=>{if(!awake())return;const p=pet(),[,e,fx]=FOODS[i];if((fx.food||0)>0&&p.food>96)return petSay('אני מלא, תודה');
+ for(const k in fx)p[k]=Math.max(0,Math.min(100,p[k]+fx[k]));
+ if(!calm){const fig=bud.el.querySelector('.fig'),f=document.createElement('u');f.className='bite';f.textContent=e;fig.append(f);f.onanimationend=()=>{f.remove();petFx('food',7)};fig.classList.add('munch');setTimeout(()=>fig.classList.remove('munch'),1500)}
+ if(feel)feel.push(0,60);didCare();petSay(k_taste(fx))};
+const k_taste=fx=>fx.rest?'התעוררתי!':fx.love?'טעים ומפנק':'טעים';
+// Scrubbing: a finger over him leaves foam. When he is all soaped, the shower rinses him.
+let foamAt=0;
+const wash=e=>{if(!scrub||!(e.buttons||e.pointerType=='touch'))return;const now=Date.now();if(now-foamAt<60)return;foamAt=now;const p=pet(),box=bud.el.querySelector('.fig'),r=box.getBoundingClientRect();
+ const d=document.createElement('u');d.className='foam';d.style.left=(e.clientX-r.left)/r.width*100+'%';d.style.top=(e.clientY-r.top)/r.height*100+'%';d.style.width=d.style.height=18+Math.random()*26+'px';box.append(d);
+ p.clean=Math.min(100,p.clean+4);box.style.setProperty('--dirt',Math.max(0,Math.min(1,(60-p.clean)/55)).toFixed(2));
+ if(p.clean>=100||box.querySelectorAll('.foam').length>=28)rinse()};
+const rinse=()=>{soap(false);const p=pet(),box=bud.el.querySelector('.fig');p.clean=100;for(let i=0;i<36;i++)petBit('water',14+Math.random()*72,6+Math.random()*30,i*.04);
+ box.querySelectorAll('.foam').forEach((d,i)=>{d.classList.add('gone');d.style.animationDelay=.5+i*.03+'s';if(calm)d.remove();else d.onanimationend=()=>d.remove()});didCare();petSay('אה, איזה נקי')};
 setInterval(()=>{if(view=='home'&&!document.hidden)petLook()},30000);
-// The switch of the lamps.
-const lights=()=>{if(!bud)return;const on=S.lights!==false;bud.el.classList.toggle('dark',!on);bud.el.querySelector('.lsw .sw').setAttribute('aria-checked',on);petLook()};
+// His lamps are out only while he sleeps.
+const lights=()=>{if(!bud)return;const on=S.lights!==false;bud.el.classList.toggle('dark',!on);petLook()};
 // On a phone the page stops with the categories right under the headers: a swipe down from the plant ends there,
 // and so does a swipe up that would have left it halfway. Only a finger or a wheel is caught, never the app's own scrolls.
 // The keyboard shortens the window. The hero keeps its height while someone types, so the page does not move.
@@ -1172,10 +1243,10 @@ function budRun(){const o=bud;if(!o||o.raf||!o.draw)return;const step=now=>{o.ra
   if(seen&&!calm)o.raf=requestAnimationFrame(step)};o.raf=requestAnimationFrame(step)}
 function budMount(){const hero=$('.hero');if(!hero)return;
  if(!bud||bud.lang!=LANG){const el=document.createElement('div');el.id='buddy';
-  el.innerHTML=`<h2 class="bname"></h2><p class="psay" aria-live="polite"></p><div class="bst" role="img" aria-label="${$t('עציץ עם תאורה סולארית')}">${budFace()}</div><div class="lsw"><button type="button" class="sw" role="switch" aria-checked="true" aria-label="${$t('אורות')}"><i></i></button><span>${$t('אורות')}</span></div><p class="babout">${$t('zanzullie היא אפליקציית תזכורות. בוחרים התראה מוכנה מהקטגוריות, שמים אותה כתזכורת לעצמכם, או שולחים אותה לחבר כ־note.')}</p>${careRow()}`;
-  bud={el,lang:LANG};el.querySelector('.care').onclick=e=>{const b=e.target.closest('[data-care]');if(b)care(b.dataset.care)};el.querySelector('.fig').onclick=e=>{if(!e.target.closest('.grab'))care('love')};el.querySelector('.lsw .sw').onclick=()=>{pet();S.lights=S.lights===false;save();lights()};feelers(el.querySelector('.fig'));setTimeout(()=>feel.drop(),500)}
+  el.innerHTML=`<h2 class="bname"></h2><div class="mood" role="img"><b aria-hidden="true"></b><i></i></div><p class="psay" aria-live="polite"></p><div class="bst" role="img" aria-label="${$t('עציץ עם תאורה סולארית')}">${budFace()}</div><p class="babout">${$t('zanzullie היא אפליקציית תזכורות. בוחרים התראה מוכנה מהקטגוריות, שמים אותה כתזכורת לעצמכם, או שולחים אותה לחבר כ־note.')}</p>${careRow()}`;
+  bud={el,lang:LANG};el.querySelector('.care').onclick=e=>{const b=e.target.closest('[data-care]');if(b)care(b.dataset.care)};el.querySelector('.tray').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.food)eat(+b.dataset.food);else tray(false)};el.querySelector('.ptell').onclick=()=>{S.petTell=S.petTell===false;didCare()};const fg=el.querySelector('.fig');let washing=false;fg.onclick=e=>{if(!washing&&!scrub&&!e.target.closest('.grab'))care('love')};fg.onpointerdown=e=>{washing=scrub;wash(e)};fg.onpointermove=wash;feelers(el.querySelector('.fig'));setTimeout(()=>feel.drop(),500)}
  hero.append(bud.el);
- bud.el.querySelector('.bname').textContent=S.user&&S.user.name||'';lights()}
+ bud.el.querySelector('.bname').textContent=S.user&&S.user.name||'';lights();if(S.user&&S.quiz)setTimeout(petPlan,800)}
 function catPage(){cur=null;view='cat';
  draw('cat',`<header class="hd"><button class="bk" id="back" aria-label="${$t('חזרה')}">${CHEV}</button><h1>${$t(CATS[catKey])}</h1></header><div class="sheet">${noteFind('c'+catKey)}<div class="free"><textarea id="free" class="inp" rows="1" maxlength="240" placeholder="${$t('התראה חופשית: לכתוב כאן')}" aria-label="${$t('התראה חופשית: לכתוב כאן')}">${esc(freeText)}</textarea><button class="go" data-free aria-label="${$t('מה לעשות עם זה?')}">${LEFT}</button></div>${notesOf(catKey).map((t,i)=>`<button class="pn" data-nx="${i}"><span>${esc(t)}</span><i class="go">${LEFT}</i></button>`).join('')}</div>`,catKey);
  const f=$('#free');if(f)f.oninput=()=>freeText=f.value;noteFilter()}
@@ -1222,7 +1293,7 @@ const bdayPick=v=>{const[m,d]=(v||'-').split('-').map(Number);return`<div class=
 const readBday=()=>{const d=+$('#bd').value,m=+$('#bm').value;return d&&m&&d<=new Date(2024,m,0).getDate()?pad2(m)+'-'+pad2(d):null};
 // The birthday is a one-day reminder, set again each year.
 // Reminders are added only by the person: a birthday no longer puts one in the list.
-function party(){S.items=S.items.filter(x=>x.id!='bday')}
+function party(){S.items=S.items.filter(x=>x.id!='bday'&&!isPet(x))}
 const jtop=(k,skip)=>`<div class="top"><button id="jback">${$t('חזרה')}</button>${skip?`<button id="jskip">${skip}</button>`:`<small>${$t('{0} מתוך {1}',k,STEPS())}</small>`}</div><div class="bar"><i style="width:${k/STEPS()*100}%"></i></div>`;
 function join(k){js=k;joining=true;cur=null;view='join';const u=S.user||{},nm=esc(u.name||'');
  if(k==3&&(!N||N.allowed()))k=js=4;
@@ -1245,7 +1316,7 @@ function me(){cur=null;view='me';const u=S.user||{};
  <div class="duo"><div class="srow"><span>${$t('שפה')}</span></div>${langs()}</div>
  ${acc('p-who',$t('הפרטים שלי'),esc(u.name||''),`<label class="f" style="margin-top:0"><small>${$t('שם')}</small><input id="uname" maxlength="30" value="${esc(u.name||'')}"></label><p class="note" style="margin-top:22px">${$t('מגדר')}</p><div class="zf" role="group" aria-label="${$t('מגדר')}">${[['m','זכר'],['f','נקבה']].map(([k,t])=>`<button data-sex="${k}" aria-pressed="${u.g==k}">${$t(t)}</button>`).join('')}</div><p class="note">${$t('כשחברים שולחים לך note מהצ׳אט, הוא מנוסח לפי הבחירה שלך. הם מתעדכנים בהודעה הבאה ממך.')}</p><p class="note" style="margin-top:22px">${$t('יום הולדת')}</p>${bdayPick(u.bday)}<p class="note">${$t('הפרטים נשמרים {0}.',N&&N.inClaude?$t('בחשבון שלך'):$t('רק במכשיר הזה. במכשיר אחר צריך להירשם מחדש'))}</p>`)}
  <div class="duo"><button class="big" data-zan>${$t('הגדרות שיחה')} · zanzullie</button></div>
- ${acc('p-quiz',$t('שאלון ההרגלים'),$t('{0} פעילות',S.items.filter(x=>x.on&&x.id!='bday').length),`<p class="note" style="margin:0 0 14px">${$t('לפי התשובות נקבעות השעות. תזכורות מוסיפים רק בעצמך.')}</p><button class="big" id="quiz">${$t('למלא שוב את השאלון')}</button>`)}
+ ${acc('p-quiz',$t('שאלון ההרגלים'),$t('{0} פעילות',S.items.filter(x=>x.on&&x.id!='bday'&&!isPet(x)).length),`<p class="note" style="margin:0 0 14px">${$t('לפי התשובות נקבעות השעות. תזכורות מוסיפים רק בעצמך.')}</p><button class="big" id="quiz">${$t('למלא שוב את השאלון')}</button>`)}
  ${N&&N.web?acc('p-cal',$t('שיקפוץ גם כשהאתר סגור'),'',`<p class="note" style="margin:0 0 14px">${$t('הדפדפן מתריע רק כשהאתר פתוח. קובץ יומן מעביר את ההתראות הפעילות ליומן של הטלפון או המחשב, לחודשיים קדימה.')}</p><button class="big" id="cal">${$t('להוסיף ליומן')}</button>`):''}
  ${acc('p-app',$t('האפליקציה'),VER,`<p class="note" style="margin:0">${N&&N.web?$t('האתר מתעדכן לבד בכל פתיחה.'):$t('האפליקציה מתעדכנת לבד, בלי להתקין שוב.')}</p>${getApp()}`)}
  ${acc('p-wipe',$t('מחיקת הפרופיל'),'',`<p class="note" style="margin:0 0 10px">${$t('מוחק מהמכשיר את הפרטים, ההתראות והחברים. אי אפשר לשחזר.')}</p><button class="big del" id="wipe">${$t('למחוק את הפרופיל וההתראות')}</button>`)}
