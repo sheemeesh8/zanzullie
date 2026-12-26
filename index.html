@@ -655,9 +655,10 @@ h1,h2,h3,.hd h1,.ps-h h2,.lh h2,[data-v=home] .lh h2,#card h2,.qz h1,.cg-h h2,.c
 #buddy{padding-bottom:48px;gap:5px}
 #buddy .babout{font-size:11.5px}
 .fig,.care,.tray{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-/* fed, the leaves turn a deeper green; hungry, they dry out */
-.fig img.bush{position:absolute;inset:0;filter:sepia(var(--dry,0)) saturate(calc(1 + var(--lush,0)*.5 + var(--dry,0)*.7)) brightness(calc(1 + var(--dry,0)*.12 - var(--lush,0)*.04)) hue-rotate(calc(var(--lush,0)*9deg - var(--dry,0)*6deg));transition:filter 1.2s ease}
-.fig.munch>img{transition:filter 1.2s ease}
+/* the leaves: brown when starved, olive in between, deep green when well fed */
+.fig img.bush{position:absolute;inset:0}
+.fig img.bush.dry{opacity:var(--dry,0);transition:opacity 1.2s ease}
+.fig img.bush.full{opacity:var(--lush,0);transition:opacity 1.2s ease}
 .fig.munch>img.dirt{transition:opacity .25s}
 .prow{display:flex;justify-content:center;gap:18px}
 </style></head><body>
@@ -881,7 +882,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='16.7',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='16.8',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -1134,7 +1135,7 @@ function toG(t,g){if(LANG!='he')return t;if(!toF){toF=new Map;toM=new Map;for(co
 let bud=null;
 // Each feeler: where it leaves the leaves, the bend, the end of the wire and its lamp, in the picture's own pixels.
 const FEELERS=[[242,184,226,97,105,42,72.7,24.7],[172,182,100,143,54,130,25.5,124.4],[319,172,346,101,404,45,422.5,39.3],[340,184,390,101,500,76,528,65.5]];
-const budFace=()=>`<div class="fig"><img src="buddy.webp" width="560" height="844" alt=""><img class="bush" src="bush.webp" width="560" height="844" alt=""><img class="dirt" src="dirt.webp" width="560" height="844" alt=""><svg class="feel" viewBox="0 0 560 844" aria-hidden="true"><defs><radialGradient id="lamp" cx=".4" cy=".38"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff6d6"/><stop offset="1" stop-color="#f3dc9c"/></radialGradient><radialGradient id="dead" cx=".4" cy=".38"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#d9d9d4"/><stop offset="1" stop-color="#a9a9a2"/></radialGradient><radialGradient id="halo"><stop offset=".2" stop-color="#ffdd8a" stop-opacity=".75"/><stop offset="1" stop-color="#ffdd8a" stop-opacity="0"/></radialGradient></defs>${FEELERS.map(()=>`<g><path class="w"/><path class="hi"/><path class="sk"/><circle class="halo" r="46" fill="url(#halo)"/><circle class="lamp" r="17"/><circle class="grab" r="42"/></g>`).join('')}</svg><i class="eye" style="left:32.08%;top:43.36%"><b></b></i><i class="eye" style="left:68.70%;top:43.97%"><b></b></i></div>`;
+const budFace=()=>`<div class="fig"><img src="buddy.webp" width="560" height="844" alt=""><img class="bush" src="bush.webp" width="560" height="844" alt=""><img class="bush dry" src="bush-dry.webp" width="560" height="844" alt=""><img class="bush full" src="bush-full.webp" width="560" height="844" alt=""><img class="dirt" src="dirt.webp" width="560" height="844" alt=""><svg class="feel" viewBox="0 0 560 844" aria-hidden="true"><defs><radialGradient id="lamp" cx=".4" cy=".38"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff6d6"/><stop offset="1" stop-color="#f3dc9c"/></radialGradient><radialGradient id="dead" cx=".4" cy=".38"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#d9d9d4"/><stop offset="1" stop-color="#a9a9a2"/></radialGradient><radialGradient id="halo"><stop offset=".2" stop-color="#ffdd8a" stop-opacity=".75"/><stop offset="1" stop-color="#ffdd8a" stop-opacity="0"/></radialGradient></defs>${FEELERS.map(()=>`<g><path class="w"/><path class="hi"/><path class="sk"/><circle class="halo" r="46" fill="url(#halo)"/><circle class="lamp" r="17"/><circle class="grab" r="42"/></g>`).join('')}</svg><i class="eye" style="left:32.08%;top:43.36%"><b></b></i><i class="eye" style="left:68.70%;top:43.97%"><b></b></i></div>`;
 // The feelers stand still. They can be pulled with a finger, and spring back when let go.
 let feel=null;
 function feelers(fig){const svg=fig.querySelector('.feel'),parts=[...svg.querySelectorAll('g')].map((g,i)=>{const[rx,ry,cx,cy,ex,ey,bx,by]=FEELERS[i];return{rx,ry,cx,cy,ex,ey,bx,by,x:0,y:0,vx:0,vy:0,k:38+i%2*14,w:g.querySelector('.w'),hi:g.querySelector('.hi'),sk:g.querySelector('.sk'),dots:g.querySelectorAll('circle'),grab:g.querySelector('.grab')}});
@@ -1185,7 +1186,7 @@ let sayTime=0,said='',scrub=false;
 const petLook=()=>{if(!bud)return;const el=bud.el,p=pet(),asleep=S.lights===false,low=NEEDS.filter(n=>p[n[0]]<35).sort((a,b)=>p[a[0]]-p[b[0]])[0],mood=moodOf(p);
  for(const b of el.querySelectorAll('[data-care]')){const k=b.dataset.care;b.style.setProperty('--v',Math.round(p[k]));b.classList.toggle('low',p[k]<35);b.setAttribute('aria-label',`${b.textContent}, ${Math.round(p[k])}%`)}
  el.querySelector('[data-care=rest] span').textContent=$t(asleep?'להעיר':'לישון');el.classList.toggle('sad',!asleep&&(!!low||mood<40));
- const fig=el.querySelector('.fig'),part=v=>Math.max(0,Math.min(1,v)).toFixed(2);fig.style.setProperty('--dry',part((60-p.food)/45));fig.style.setProperty('--lush',part((p.food-65)/35));
+ const fig=el.querySelector('.fig'),part=v=>Math.max(0,Math.min(1,v)).toFixed(2);fig.style.setProperty('--dry',part((55-p.food)/40));fig.style.setProperty('--lush',part((p.food-55)/35));
  el.querySelector('.fig').style.setProperty('--dirt',Math.max(0,Math.min(1,(60-p.clean)/55)).toFixed(2));
  const m=el.querySelector('.mood');m.querySelector('b').textContent=['😢','😟','😐','🙂','😄'][Math.min(4,Math.floor(mood/20))];m.querySelector('i').style.setProperty('--v',mood+'%');m.querySelector('i').classList.toggle('low',mood<40);m.setAttribute('aria-label',`${$t('מצב רוח')}, ${mood}%`);
  const tell=el.querySelector('.ptell');tell.setAttribute('aria-checked',S.petTell!==false);tell.textContent=$t(S.petTell!==false?'התראות ממנו: פעיל':'התראות ממנו: כבוי');
