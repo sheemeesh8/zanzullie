@@ -656,6 +656,7 @@ h1,h2,h3,.hd h1,.ps-h h2,.lh h2,[data-v=home] .lh h2,#card h2,.qz h1,.cg-h h2,.c
 /* fed, the leaves turn a deeper green; hungry, they dry out */
 .fig img.bush{position:absolute;inset:0;filter:sepia(var(--dry,0)) saturate(calc(1 + var(--lush,0)*.5 + var(--dry,0)*.7)) brightness(calc(1 + var(--dry,0)*.12 - var(--lush,0)*.04)) hue-rotate(calc(var(--lush,0)*9deg - var(--dry,0)*6deg));transition:filter 1.2s ease}
 .fig.munch>img{transition:filter 1.2s ease}
+.prow{display:flex;justify-content:center;gap:18px}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -876,7 +877,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='15.9',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='16.0',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -1176,7 +1177,7 @@ function petPlan(){const p=pet(),q=S.quiz||BASE,wake=+q.wake,bed=+q.sleep,asleep
  if(sig(old)!=sig(list)){S.items=[...S.items.filter(x=>!isPet(x)),...list];save()}}
 const careRow=()=>`<div class="care">${NEEDS.map(([k,t,icon])=>`<button type="button" data-care="${k}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg></i><span>${$t(t)}</span></button>`).join('')}</div>
 <div class="tray" hidden><button type="button" class="tx" data-tray aria-label="${$t('סגירה')}">×</button><div>${FOODS.map(([n,e],i)=>`<button type="button" data-food="${i}"><b aria-hidden="true">${e}</b><span>${$t(n)}</span></button>`).join('')}</div></div>
-<button type="button" class="ptell" role="switch"></button>`;
+<div class="prow"><button type="button" class="ptell" role="switch"></button><button type="button" class="ptell ptry">${$t('לנסות התראה')}</button></div>`;
 let sayTime=0,said='',scrub=false;
 const petLook=()=>{if(!bud)return;const el=bud.el,p=pet(),asleep=S.lights===false,low=NEEDS.filter(n=>p[n[0]]<35).sort((a,b)=>p[a[0]]-p[b[0]])[0],mood=moodOf(p);
  for(const b of el.querySelectorAll('[data-care]')){const k=b.dataset.care;b.style.setProperty('--v',Math.round(p[k]));b.classList.toggle('low',p[k]<35);b.setAttribute('aria-label',`${b.textContent}, ${Math.round(p[k])}%`)}
@@ -1241,7 +1242,7 @@ function budRun(){const o=bud;if(!o||o.raf||!o.draw)return;const step=now=>{o.ra
 function budMount(){const hero=$('.hero');if(!hero)return;
  if(!bud||bud.lang!=LANG){const el=document.createElement('div');el.id='buddy';
   el.innerHTML=`<h2 class="bname"></h2><div class="mood" role="img"><b aria-hidden="true"></b><i></i></div><p class="psay" aria-live="polite"></p><div class="bst" role="img" aria-label="${$t('עציץ עם תאורה סולארית')}">${budFace()}</div><p class="babout">${$t('zanzullie היא אפליקציית תזכורות. בוחרים התראה מוכנה מהקטגוריות, שמים אותה כתזכורת לעצמכם, או שולחים אותה לחבר כ־note.')}</p>${careRow()}`;
-  bud={el,lang:LANG};el.querySelector('.care').onclick=e=>{const b=e.target.closest('[data-care]');if(b)care(b.dataset.care)};el.querySelector('.tray').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.food)eat(+b.dataset.food);else tray(false)};el.querySelector('.ptell').onclick=()=>{S.petTell=S.petTell===false;didCare()};const fg=el.querySelector('.fig');let washing=false;fg.onclick=e=>{if(!washing&&!scrub&&!e.target.closest('.grab'))care('love')};fg.onpointerdown=e=>{washing=scrub;wash(e)};fg.onpointermove=wash;feelers(el.querySelector('.fig'));setTimeout(()=>feel.drop(),500)}
+  bud={el,lang:LANG};el.querySelector('.care').onclick=e=>{const b=e.target.closest('[data-care]');if(b)care(b.dataset.care)};el.querySelector('.tray').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.food)eat(+b.dataset.food);else tray(false)};el.querySelector('.ptry').onclick=()=>{if(!N)return;if(!N.allowed())return N.askPermission();const p=pet(),low=NEEDS.filter(n=>p[n[0]]<35).sort((a,b)=>p[a[0]]-p[b[0]])[0];N.test('zanzullie',$t(low?low[4]:'אני רעב'),RED)};el.querySelector('.ptell').onclick=()=>{S.petTell=S.petTell===false;didCare()};const fg=el.querySelector('.fig');let washing=false;fg.onclick=e=>{if(!washing&&!scrub&&!e.target.closest('.grab'))care('love')};fg.onpointerdown=e=>{washing=scrub;wash(e)};fg.onpointermove=wash;feelers(el.querySelector('.fig'));setTimeout(()=>feel.drop(),500)}
  hero.append(bud.el);
  bud.el.querySelector('.bname').textContent=S.user&&S.user.name||'';lights();if(S.user&&S.quiz)setTimeout(petPlan,800)}
 function catPage(){cur=null;view='cat';

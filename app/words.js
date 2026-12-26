@@ -1007,5 +1007,6 @@ const WORDS={
 "גלידה":["Ice cream", "Glace", "Helado"],
 "עוגה":["Cake", "Gâteau", "Tarta"],
 "קפה":["Coffee", "Café", "Café"],
-"דשן":["Plant food", "Engrais", "Abono"]
+"דשן":["Plant food", "Engrais", "Abono"],
+"לנסות התראה":["Try a notification","Essayer une notification","Probar un aviso"]
 };
