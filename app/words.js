@@ -973,5 +973,19 @@ const WORDS={
 "ההודעות מגיעות כהתראות, בין שעת הקימה לשעת השינה.":["The messages arrive as notifications, between wake-up and bedtime.", "Les messages arrivent en notifications, entre le réveil et le coucher.", "Los mensajes llegan como notificaciones, entre la hora de despertar y la de dormir."],
 "הגדרות שיחה":["Chat settings", "Réglages de la discussion", "Ajustes del chat"],
 "האופי וכמה פעמים הוא כותב":["Personality and how often he writes", "Caractère et fréquence", "Carácter y frecuencia"],
-"אורות":["Lights", "Lumières", "Luces"]
+"אורות":["Lights", "Lumières", "Luces"],
+"להשקות":["Water", "Arroser", "Regar"],
+"להאכיל":["Feed", "Nourrir", "Alimentar"],
+"ללטף":["Pet", "Caresser", "Acariciar"],
+"להעיר":["Wake", "Réveiller", "Despertar"],
+"ששש… אני ישן":["Shh… I am asleep", "Chut… je dors", "Shh… estoy durmiendo"],
+"אני צמא":["I am thirsty", "J’ai soif", "Tengo sed"],
+"אני רעב":["I am hungry", "J’ai faim", "Tengo hambre"],
+"בא לי ליטוף":["I could use a pat", "J’aimerais une caresse", "Me vendría bien una caricia"],
+"אני עייף":["I am tired", "Je suis fatigué", "Estoy cansado"],
+"כיף לי":["I am happy", "Je suis content", "Estoy contento"],
+"אני מלא, תודה":["I am full, thanks", "Je suis rassasié, merci", "Estoy lleno, gracias"],
+"איזה כיף, מים":["Lovely, water", "Chouette, de l’eau", "Qué bien, agua"],
+"טעים":["Yummy", "Miam", "Qué rico"],
+"עוד קצת":["A bit more", "Encore un peu", "Un poco más"]
 };
