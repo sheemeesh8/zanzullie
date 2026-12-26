@@ -719,8 +719,10 @@ function friends(){cur=null;view='friends';if(N&&N.inClaude)return wa();let d=so
  ${wait.map(f=>`<div class="m"><span>${$t('הבקשה נשלחה, ממתינים לאישור')}</span><button data-rm="${f.topic}" aria-label="${$t('ביטול הבקשה')}">×</button></div>`).join('')}
  ${ok.length||wait.length||rs.length?'':`<p class="none">${$t('עוד אין צ׳אטים. לוחצים על הפלוס ומצרפים חבר.')}</p><button class="big" id="fadd2">${$t('להוסיף חבר')}</button>`}</section></div>${nav()}`)}
 // One friend: what went back and forth, and ready notes to send. No free writing between people.
-let talkCat='daily';
-const talkCats=()=>Object.keys(CATS).map(k=>[k,$t(CATS[k])]),talkNotes=()=>notesOf(talkCat);
+let talkCat='body';
+// The categories offered. The others stay in the library for what was already saved from them.
+const SHOWN=['body','sleep','fit','money','adult'];
+const talkCats=()=>SHOWN.map(k=>[k,$t(CATS[k])]),talkNotes=()=>notesOf(talkCat);
 function talkPage(){const d=soc(),f=(d.friends||[]).find(x=>x.topic==to&&x.ok);if(!f){to='';return friends()}cur=null;view='talk';if(N)N.socialRead();
  const all=logOf(d).filter(l=>l.topic==to),plan=all.filter(l=>l.me&&l.at>Date.now()),log=all.filter(l=>!(l.me&&l.at>Date.now())).slice(-40); const nx=$('#ncats')?$('#ncats').scrollLeft:0;
  draw('talk',`${hd(esc(f.name))}${tabs()}<div class="sheet"><section id="talkl">${log.map(l=>`<div class="log ${l.me?'mine':''}"><small>${ago(l.at)}</small><p>${esc(l.text)}</p></div>`).join('')||`<p class="none">${$t('עוד לא כתבתם')}</p>`}</section>
@@ -749,7 +751,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='13.3',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='13.4',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -771,7 +773,7 @@ function reel(){if(calm)return;if(!got)got=fetch('hero.mp4').then(r=>{if(!r.ok)t
 new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;roll()}).observe(film);document.addEventListener('visibilitychange',roll);addEventListener('scroll',roll,{passive:true});
 if(/iP(hone|ad|od)/.test(navigator.userAgent)){const v=$('meta[name=viewport]');v.content+=',maximum-scale=1'}
 const CDESC=k=>({romance:$t('מילים טובות, דייטים ומחוות'),money:$t('חשבונות, חיסכון וקניות חכמות'),sleep:$t('לכבות, לנוח ולקום בזמן'),pets:$t('אוכל, טיולים וטיפול'),travel:$t('אריזה, טיסות וטיולים'),adult:$t('פלרטוט, לילה ושתייה')})[k]||'';
-let psAt=0;const psCats=()=>Object.keys(CATS);
+let psAt=0;const psCats=()=>SHOWN;
 function slider(){const el=$('.ps'),rail=el.querySelector('.ps-rail'),cs=[...rail.children],keys=psCats();let raf=0,cur=-1,want=0,W=[],X=[],RW=0,gap=8;
  const geo=()=>{RW=rail.clientWidth;gap=parseFloat(getComputedStyle(rail).columnGap)||8;cs.forEach((c,i)=>{W[i]=c.offsetWidth||1;X[i]=c.offsetLeft+W[i]/2})};
  // on a phone the card at rest sits by the starting edge, with more of the next one showing
@@ -804,7 +806,7 @@ addEventListener('click',ev=>{const b=ev.target.closest('.emb-t,.emb-x');if(!b)r
 addEventListener('keydown',ev=>{const e=ev.key=='Escape'&&ev.target.closest&&ev.target.closest('.emb.open:not(.stay)');if(e){embSet(e,false);e.querySelector('.emb-t').focus()}});
 const searchBox=()=>emb('mid',find,`<input id="find" class="inp" type="search" enterkeyhint="search" autocomplete="off" value="${esc(find)}" placeholder="${$t('לחפש התראה או note')}" aria-label="${$t('לחפש התראה או note')}">`,$t('לחפש התראה או note'))+`<div id="found" aria-live="polite">${found()}</div>`;
 function found(){const q=find.trim().toLowerCase();if(!q)return'';const has=a=>a.filter(Boolean).join(' ').toLowerCase().includes(q),d=soc(),nm=t=>((d.friends||[]).find(f=>f.topic==t)||{}).name||'';
- const mine=S.items.filter(r=>r.id!='bday'&&has([r.name,r.note,...r.msgs])),lb=LIB.filter(t=>!S.items.some(x=>x.id==t.id)&&has([$t(t.name),...t.msgs.map(m=>$t(m))])).slice(0,30),notes=(d.log||[]).filter(l=>has([l.text,nm(l.topic)])).sort((a,b)=>b.at-a.at).slice(0,20);
+ const mine=S.items.filter(r=>r.id!='bday'&&has([r.name,r.note,...r.msgs])),lb=LIB.filter(t=>SHOWN.includes(t.cat)&&!S.items.some(x=>x.id==t.id)&&has([$t(t.name),...t.msgs.map(m=>$t(m))])).slice(0,30),notes=(d.log||[]).filter(l=>has([l.text,nm(l.topic)])).sort((a,b)=>b.at-a.at).slice(0,20);
  return(mine.length?`<h3>${$t('ההתראות שלי')}</h3>${mine.map(row).join('')}`:'')+(lb.length?`<h3>${$t('מהקטגוריות')}</h3>${lb.map(t=>`<div class="row lib"><div class="open"><span><strong>${$t(t.name)}</strong><small>${$t(CATS[t.cat])} · ${$t(t.msgs[0])}</small></span></div><button class="pick" data-l="${t.id}" aria-pressed="false" aria-label="${$t('הוספת')} ${$t(t.name)}">+</button></div>`).join('')}`:'')+(notes.length?`<h3>Notes</h3>${notes.map(l=>`<button class="rc" data-to="${l.topic}">${ini(nm(l.topic))}<span><strong>${esc(nm(l.topic))}</strong><small>${esc(l.text)}</small></span><time>${ago(l.at)}</time></button>`).join('')}`:'')||`<p class="none">${$t('לא נמצא כלום.')}</p>`}
 function home(){cur=null;view='home';const ok=!N||N.allowed();
  const when1=r=>{const q=r.on&&next([r]);return q?q.x.getTime():9e15},list=S.items.filter(r=>r.id!='bday').map(r=>[when1(r),r]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]);
@@ -1040,7 +1042,7 @@ function psSearch(i,out){let hits=[];
  run()}
 function lib(){cur=null;view='lib';
  draw('lib',`${hd($t('קטגוריות'),`<button class="x" id="lreset">${$t('איפוס')}</button>`)}${tabs()}<div class="sheet">${searchBox()}<div class="browse" ${find.trim()?'hidden':''}><p class="note">${$t('בוחרים קטגוריה ומוסיפים.')}</p>${CHAT?`<button class="big alt" id="talk">${$t('לספר ל־zanzullie ושהוא יציע')}</button>`:''}
- <div style="margin-top:18px">${Object.keys(CATS).map(c=>{return`<button class="cr" data-cat="${c}"><span>${$t(CATS[c])}</span><small>${notesOf(c).length}</small>${LEFT}</button>`}).join('')}</div></div></div>`)}
+ <div style="margin-top:18px">${SHOWN.map(c=>{return`<button class="cr" data-cat="${c}"><span>${$t(CATS[c])}</span><small>${notesOf(c).length}</small>${LEFT}</button>`}).join('')}</div></div></div>`)}
 // Joining: hello, a name, a birthday, the habits quiz, permission, done. Nothing leaves the device.
 let js=0,joining=false;let MON;live(()=>MON=[$t('ינואר'),$t('פברואר'),$t('מרץ'),$t('אפריל'),$t('מאי'),$t('יוני'),$t('יולי'),$t('אוגוסט'),$t('ספטמבר'),$t('אוקטובר'),$t('נובמבר'),$t('דצמבר')]);const STEPS=()=>3+QUIZ.length;
 const langs=c=>`<div class="zf langs ${c||''}" role="group" aria-label="${$t('שפה')}">${Object.entries(LANGS).map(([k,n])=>`<button data-lang="${k}" lang="${k}" aria-pressed="${LANG==k}">${n}</button>`).join('')}</div>`;
@@ -1097,7 +1099,7 @@ function edit(r){cur=r;view='edit';const y=scrollY;
  ${r.msgs.map((m,i)=>`<div class="m"><textarea rows="1" id="m${i}" data-m="${i}" maxlength="240" aria-label="${$t('הודעה')}">${esc(m)}</textarea><button data-dm="${i}" aria-label="${$t('מחיקת הודעה')}">×</button></div>`).join('')}
  <p class="note">${r.msgs.length>1?$t('בכל פעם תקפוץ אחת מהן באקראי.'):r.msgs.length?'':$t('צריך לפחות הודעה אחת כדי שמשהו יקפוץ.')}</p>`)}
  ${acc('note',$t('טקסט קבוע משלי'),(r.note||'').trim()?$t('יש'):'',`<textarea class="inp" id="note" rows="2" maxlength="160" placeholder="${$t('יופיע תמיד בתוך ההתראה')}">${esc(r.note||'')}</textarea>`)}
- ${acc('cat',$t('קטגוריה'),$t(CATS[r.cat]),`<div class="chips cats">${Object.keys(CATS).map(c=>`<button data-k="${c}" aria-pressed="${c==r.cat}">${$t(CATS[c])}</button>`).join('')}</div>`)}</div>
+ ${acc('cat',$t('קטגוריה'),$t(CATS[r.cat]),`<div class="chips cats">${[...new Set([...SHOWN,r.cat])].filter(c=>CATS[c]).map(c=>`<button data-k="${c}" aria-pressed="${c==r.cat}">${$t(CATS[c])}</button>`).join('')}</div>`)}</div>
  <div class="stack"><button class="big" id="test">${$t('לשלוח אחת עכשיו לדוגמה')}</button><button class="big alt del" id="del">${$t('מחיקת ההתראה')}</button></div></div>`,r.id);
  document.querySelectorAll('.m textarea').forEach(grow);scrollTo(0,y)}
 const grow=e=>{e.style.height='auto';e.style.height=e.scrollHeight+'px'};
