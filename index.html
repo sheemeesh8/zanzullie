@@ -548,6 +548,29 @@ h1,h2,h3,.hd h1,.ps-h h2,.lh h2,[data-v=home] .lh h2,#card h2,.qz h1,.cg-h h2,.c
 /* in 18+ the search line is reddish */
 .emb.emb.red{--well:#f9e1df;--eink:#8c251f}
 [data-night] .emb.emb.red{--well:#47231f;--eink:#f6d5d2}
+/* the plant and its face */
+#buddy .bst{display:flex;align-items:center;justify-content:center;container-type:size}
+.fig{--lx:0;--ly:0;position:relative;width:min(100cqw,66.3cqh);aspect-ratio:560/844;cursor:pointer;transform-origin:50% 100%;animation:breathe 3.600s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.fig::before{content:"";position:absolute;left:6%;right:-8%;bottom:-3%;height:10%;border-radius:50%;background:radial-gradient(closest-side,#6b5a4440,transparent);z-index:-1}
+.fig img{display:block;width:100%;height:100%;pointer-events:none}
+.fig i{position:absolute;pointer-events:none;translate:-50% -50%}
+.bulb{width:6%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 38%,#fff,#fff6d6 55%,#f3dc9c);box-shadow:0 0 8px 3px #ffdd8aa0,0 0 20px 8px #ffdd8a55;animation:twinkle 2.400s ease-in-out var(--d) infinite}
+.eye{width:7.4%;aspect-ratio:1;transform:translate(calc(var(--lx)*26%),calc(var(--ly)*22%));transition:transform .18s}
+.eye b{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 42% 40%,#fff,#fff7d0 55%,#efd785);box-shadow:0 0 9px 4px #ffe58aaa,0 0 24px 10px #d9f27055;animation:blink 4.200s infinite}
+.mouth{width:13%;height:4.200%;border:0 solid #fff3c4;border-bottom-width:4px;border-radius:0 0 100px 100px;filter:drop-shadow(0 0 6px #ffe07a);opacity:0;transition:opacity .2s}
+.fig:is(.joy,.wink,.talk,.wow) .mouth{opacity:1}
+.fig:is(.joy,.wink,.wow){animation:hop .7s cubic-bezier(.3,0,.4,1)}
+.fig.joy .eye b{inset:14% -8% 36%;background:none;box-shadow:none;border:solid #fff3c4;border-width:4px 3px 0;border-radius:100px 100px 0 0;filter:drop-shadow(0 0 6px #ffe07a);animation:none}
+.fig.wink .eye+.eye b{animation:none;transform:scaleY(.14)}
+.fig.talk .mouth{height:5%;border-width:3px;border-radius:50%;animation:talk .26s ease-in-out infinite alternate}
+.fig.wow .mouth{width:7%;height:5%;border-width:3px;border-radius:50%}
+.fig.wow .eye b{animation:none;transform:scale(1.35)}
+@keyframes breathe{50%{scale:1.014 .986}}
+@keyframes hop{30%{translate:0 -7%;scale:.97 1.04}60%{translate:0 0;scale:1.05 .95}}
+@keyframes blink{0%,44%,50%,100%{transform:none}47%{transform:scaleY(.08)}}
+@keyframes twinkle{50%{opacity:.6;scale:.82}}
+@keyframes talk{from{scale:1 .3}to{scale:1 1}}
+@media(prefers-reduced-motion:reduce){.fig,.fig *{animation:none!important}}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -758,7 +781,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='13.7',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='13.8',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -957,33 +980,14 @@ const allNotes=k=>(NOTES[k]||'').trim().split('\n').filter(Boolean).map(l=>{cons
 // Hebrew speaks differently to a man and to a woman. A note's third column is how it is said to a woman.
 let toF=null,toM=null;
 function toG(t,g){if(LANG!='he')return t;if(!toF){toF=new Map;toM=new Map;for(const k in NOTES)for(const l of NOTES[k].trim().split('\n')){const p=l.split('|');if(p[2]){toF.set(p[0],p[2]);toM.set(p[2],p[0])}}}return(g=='f'?toF:toM).get(t)||t}
-// zanzullie on the first screen: a 3D plant on the first screen who suggests notifications and answers.
-// Three.js and the model are in plant.js, loaded when the first screen is shown. It turns by itself or by a sideways drag.
+// zanzullie on the first screen: a picture of the plant, with a face made of its own lights. It breathes, blinks,
+// looks where the finger is, and answers a tap with a hop, a wink, a smile or a few words' worth of mouth.
 let bud=null;
-let plantLoad;
-const loadPlant=()=>plantLoad||(plantLoad=new Promise((ok,no)=>{const x=document.createElement('script');x.src='plant.js';x.onload=ok;x.onerror=()=>{plantLoad=null;x.remove();no()};document.head.append(x)}));
-function budGL(cv){const test=document.createElement('canvas');if(!(test.getContext('webgl2')||test.getContext('webgl')))return null;
- let R=null,scene,camera,P,hemi,sun,fill,glow,night=0,nightT=-1,last=0,w=0,h=0,dead=false;
- const st={yaw:.25,v:0,drag:false,x:0,moved:0};
- cv.addEventListener('pointerdown',e=>{st.drag=true;st.x=e.clientX;st.moved=0});
- cv.addEventListener('pointermove',e=>{if(!st.drag)return;const d=e.clientX-st.x;st.x=e.clientX;st.moved+=Math.abs(d);st.yaw+=d*.012;st.v=d*.012;bud.drawn=0;budRun()});
- for(const k of['pointerup','pointercancel','pointerleave'])cv.addEventListener(k,()=>st.drag=false);
- const init=()=>{const T=window.THREE;R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.06;
-  scene=new T.Scene();camera=new T.PerspectiveCamera(34,1,.1,100);
-  hemi=new T.HemisphereLight(0xf4f7ee,0x8a8f7d,.85);sun=new T.DirectionalLight(0xfff2dd,2.6);sun.position.set(1.8,9,3);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-4,right:4,top:8,bottom:-2,far:25});sun.shadow.bias=-.0004;
-  fill=new T.DirectionalLight(0xdceaff,.55);fill.position.set(-5,3.5,-3);glow=new T.PointLight(0xffc37a,0,9,1.6);glow.position.set(0,4,.9);scene.add(hemi,sun,fill,glow);
-  const ground=new T.Mesh(new T.CircleGeometry(5,48),new T.ShadowMaterial({opacity:.2}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-  P=window.buildPlant(scene);};
- const draw=(t,bl,m,j)=>{if(!R){if(!dead)loadPlant().then(()=>{if(!R){init();bud.drawn=0;budRun()}}).catch(()=>{dead=true});return}
-  const cw=cv.clientWidth,ch=cv.clientHeight;if(!cw||!ch)return;if(cw!=w||ch!=h){w=cw;h=ch;R.setSize(w,h,false);camera.aspect=w/h;
-   const half=Math.max(2.75,1.9/camera.aspect),far=half/Math.tan(17*Math.PI/180);camera.position.set(0,2.45+far*.16,far);camera.lookAt(0,2.45,0);camera.updateProjectionMatrix()}
-  const dt=Math.min(.05,Math.max(0,t-last));last=t;if(!st.drag){st.yaw+=st.v+(calm?0:dt*.15);st.v*=.92}
-  // while it speaks its bulbs light up
-  const talking=m>.2?1:0,goal=Math.max(night,talking*.55);if(nightT<0)nightT=goal;nightT+=(goal-nightT)*(calm?1:Math.min(1,dt*6));
-  sun.intensity=2.6-2.25*night;hemi.intensity=.85-.55*night;fill.intensity=.55-.3*night;glow.intensity=26*nightT;P.bulbMat.emissiveIntensity=2.4*nightT;P.glowSprites.forEach(x=>x.material.opacity=.9*nightT);
-  P.model.rotation.y=st.yaw;P.model.position.y=j*1.6;R.render(scene,camera)};
- draw.st=st;draw.light=()=>{night=night?0:1;return night};
- return draw}
+const budFace=()=>`<div class="fig"><img src="buddy.webp" width="560" height="844" alt=""><i class="bulb" style="left:12.99%;top:2.93%;--d:0s"></i><i class="bulb" style="left:4.55%;top:14.74%;--d:0.7s"></i><i class="bulb" style="left:75.45%;top:4.66%;--d:1.3s"></i><i class="bulb" style="left:94.29%;top:7.76%;--d:0.4s"></i><i class="eye" style="left:32.08%;top:43.36%"><b></b></i><i class="eye" style="left:68.70%;top:43.97%"><b></b></i><i class="mouth" style="left:50.39%;top:47.16%"></i></div>`;
+const MOODS=['joy','wink','talk','wow'];
+function budTap(fig){const n=bud.taps=(bud.taps||0)+1;fig.classList.remove(...MOODS);void fig.offsetWidth;fig.classList.add(MOODS[(n-1)%MOODS.length]);clearTimeout(bud.calm);bud.calm=setTimeout(()=>fig.classList.remove(...MOODS),1600)}
+addEventListener('pointermove',e=>{const f=bud&&bud.el.querySelector('.fig');if(!f||!f.isConnected)return;const q=f.getBoundingClientRect(),d=v=>Math.max(-1,Math.min(1,v/160));
+ f.style.setProperty('--lx',d(e.clientX-q.left-q.width/2).toFixed(2));f.style.setProperty('--ly',d(e.clientY-q.top-q.height*.44).toFixed(2))},{passive:true});
 // On a phone the page stops with the categories right under the headers: a swipe down from the plant ends there,
 // and so does a swipe up that would have left it halfway. Only a finger or a wheel is caught, never the app's own scrolls.
 // The keyboard shortens the window. The hero keeps its height while someone types, so the page does not move.
@@ -1007,14 +1011,10 @@ function budRun(){const o=bud;if(!o||o.raf||!o.draw)return;const step=now=>{o.ra
   if(seen&&!calm)o.raf=requestAnimationFrame(step)};o.raf=requestAnimationFrame(step)}
 function budMount(){const hero=$('.hero');if(!hero)return;
  if(!bud||bud.lang!=LANG){const el=document.createElement('div');el.id='buddy';
-  el.innerHTML=`<h2 class="bname"></h2><div class="bst"><canvas role="img" aria-label="${$t('עציץ עם תאורה סולארית')}"></canvas></div><p class="babout">${$t('zanzullie היא אפליקציית תזכורות. בוחרים התראה מוכנה מהקטגוריות, שמים אותה כתזכורת לעצמכם, או שולחים אותה לחבר כ־note.')}</p>`;
-  const cv=el.querySelector('canvas');bud={el,lang:LANG,draw:budGL(cv),talkTill:0,jump:-999,lx:0,ly:0,tx:0,ty:0,raf:0};if(!bud.draw)cv.remove();
-  addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();bud.tx=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/160));bud.ty=Math.max(-1,Math.min(1,(r.top+r.height/2-e.clientY)/160))},{passive:true});
-  hero.append(el)}
- else{hero.append(bud.el);bud.drawn=0;budRun()}
+  el.innerHTML=`<h2 class="bname"></h2><div class="bst" role="img" aria-label="${$t('עציץ עם תאורה סולארית')}">${budFace()}</div><p class="babout">${$t('zanzullie היא אפליקציית תזכורות. בוחרים התראה מוכנה מהקטגוריות, שמים אותה כתזכורת לעצמכם, או שולחים אותה לחבר כ־note.')}</p>`;
+  bud={el,lang:LANG};el.querySelector('.fig').onclick=e=>budTap(e.currentTarget)}
+ hero.append(bud.el);
  bud.el.querySelector('.bname').textContent=S.user&&S.user.name||''}
-addEventListener('scroll',()=>budRun(),{passive:true});
-addEventListener('visibilitychange',()=>budRun());
 function catPage(){cur=null;view='cat';
  draw('cat',`<header class="hd"><button class="bk" id="back" aria-label="${$t('חזרה')}">${CHEV}</button><h1>${$t(CATS[catKey])}</h1></header><div class="sheet">${noteFind('c'+catKey)}<div class="free"><textarea id="free" class="inp" rows="1" maxlength="240" placeholder="${$t('התראה חופשית: לכתוב כאן')}" aria-label="${$t('התראה חופשית: לכתוב כאן')}">${esc(freeText)}</textarea><button class="go" data-free aria-label="${$t('מה לעשות עם זה?')}">${LEFT}</button></div>${notesOf(catKey).map((t,i)=>`<button class="pn" data-nx="${i}"><span>${esc(t)}</span><i class="go">${LEFT}</i></button>`).join('')}</div>`,catKey);
  const f=$('#free');if(f)f.oninput=()=>freeText=f.value;noteFilter()}
