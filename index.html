@@ -257,8 +257,8 @@ section{padding:10px 0 20px}.qr{border-radius:28px;box-shadow:var(--fly)}.qn{fon
 .cd-h{margin:26px 0 12px}.cd-h h2{margin:0;font-size:16px}.cd-h small{display:block;margin-top:2px;font-size:14px;color:var(--mute)}
 .evt{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--lift);border-radius:24px;box-shadow:var(--fly);padding:12px 14px;margin-bottom:12px}.evt .dt{min-height:0;height:54px;width:50px;padding:0;border-radius:17px;background:var(--mist);display:grid;place-content:center;text-align:center}.evt .dt b{font-size:17px;font-weight:600;line-height:1.1}.evt .dt small{font-size:10.5px;line-height:1.3}
 .evt strong{display:block;font-size:14px;font-weight:600;line-height:1.3}.evt strong+small{display:block;font-size:12px;color:var(--mute)}.evt .zf{grid-column:1/-1;display:flex;flex-wrap:wrap}.evt .zf button{min-height:36px;padding:0 14px}.evt .zf button:disabled{opacity:.4}.evt .ar{padding:0 8px}.evt .ar svg{width:7px;display:block}.evt.has .dt{background:var(--dk);color:var(--ondk)}
-@media(min-width:900px){[data-v=cal] .cg-d button{height:52px}}
-[data-v=cal] .none{padding:4px 0 14px;text-align:start}
+@media(min-width:900px){:is([data-v=cal],[data-v=home]) .cg-d button{height:52px}}
+:is([data-v=cal],[data-v=home]) .cg~.none{padding:4px 0 14px;text-align:start}
 [dir=ltr] .tb button{padding:0 7px}
 /* the two headers, as slim as they go: 44 and 36. What is tapped keeps its reach past what is seen */
 .hd{gap:12px}.hd button{min-height:44px;min-width:40px}.hd svg{width:20px}.hd .bk svg{width:8px}.hd em{top:9px}.hd .x{min-height:30px}.hd .sw{padding:9px 0}
@@ -664,7 +664,7 @@ const hd=(title,extra='')=>`<header class="hd">${title?`<h1>${title}</h1>${extra
 const CHAT=false;let TABS;live(()=>TABS=[['home',$t('התראות')],...(CHAT?[['chat',$t('צ׳אט')]]:[]),['friends',$t('צ׳אט')]]);
 // a request waits on the friends page; a message that arrived waits where messages are
 const unreadAt=()=>'friends';
-const mineBar=()=>`<div class="ftabs two">${[['home',$t('ההתראות שלי')],['cal',$t('לוח שנה')]].map(([k,t])=>`<button data-mine="${k}" aria-pressed="${(view=='cal'?'cal':'home')==k}">${t}</button>`).join('')}</div>`;
+const mineBar=()=>`<div class="ftabs two">${[['home',$t('ההתראות שלי')],['cal',$t('לוח שנה')]].map(([k,t])=>`<button data-mine="${k}" aria-pressed="${(view=='cal'||view=='home'&&homeCal?'cal':'home')==k}">${t}</button>`).join('')}</div>`;
 const TAB_IC={home:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/>',friends:'<path d="M4 4.5h16A1.5 1.5 0 0 1 21.5 6v9.5a1.5 1.5 0 0 1-1.5 1.5h-8l-4.5 4v-4H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-4 4-5.5 7.500-5.500s6.3 1.500 7.500 5.500"/>'};
 const tabs=()=>`<nav class="tb" aria-label="${$t('דפי האפליקציה')}">${TABS.map(([k,t])=>`<button data-go="${k}" aria-current="${view==k||((view=='cat'||view=='lib')&&k=='home')||((view=='contacts'||view=='talk'||view=='code')&&k=='friends')||((view=='edit'||view=='cal')&&k=='home')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TAB_IC[k]||''}</svg>${t}${soc().unread&&k==unreadAt()?`<em>${soc().unread}</em>`:''}</button>`).join('')}<button class="plus" data-new aria-label="${$t('לכתוב note')}"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button><i class="tl"></i></nav>`;
 // Where the list was left, to come back to it. The tab goes to the list itself, under the picture, and a second press goes back up.
@@ -769,7 +769,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='14.4',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='14.5',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -835,7 +835,7 @@ function home(){cur=null;view='home';const ok=!N||N.allowed();
  draw('home',`${hd()}${tabs()}<div class="hero"></div>
  <section class="ps" aria-label="${$t('קטגוריות')}"><div class="ps-h${nsOpen?' find':''}"><h2>${$t('קטגוריות')}</h2>${emb('end',nsOpen,`<input id="nsq" class="inp" type="search" enterkeyhint="search" autocomplete="off" value="${esc(nsQ)}" placeholder="${$t('חיפוש notes')}" aria-label="${$t('חיפוש notes')}">`,$t('חיפוש notes'))}</div><div id="nsr" ${nsOpen?'':'hidden'}><div id="nsout" aria-live="polite"></div></div><div class="ps-rail">${psSlides().map(k=>`<button class="ps-c" data-art="${k}" aria-label="${slideName(k)}"><i><svg class="ps-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k].replace(/<(path|circle|rect|ellipse|line)/g,'<$1 pathLength="1"')}</svg><b>${slideName(k)}</b><small>${k=='acts'?ACTS.slice(0,3).map(a=>esc(actText(a))).join(', '):LIB.filter(x=>x.cat==k).slice(0,3).map(x=>$t(x.name)).join(', ')||CDESC(k)}</small><span class="ps-go">${LEFT}</span></i></button>`).join('')}</div></section>
  <div class="sheet">${ok?'':`<div class="warn">${$t('בלי אישור להתראות שום דבר לא יקפוץ.')}<br><button id="perm">${$t('לאשר התראות')}</button></div>`}
- ${mineBar()}<div class="browse"><div class="lh"><button class="nw" id="lib" style="margin-inline-start:auto">${$t('התראה חדשה')}</button></div>${list.map(post1).join('')||`<p class="none">${$t('עוד אין פה התראות.')}</p><button class="big" data-go="lib">${$t('לבחור מהקטגוריות')}</button>`}</div></div>`);if(guest)setTimeout(meet,900)}
+ ${mineBar()}${homeCal?calBody():`<div class="browse"><div class="lh"><button class="nw" id="lib" style="margin-inline-start:auto">${$t('התראה חדשה')}</button></div>${list.map(post1).join('')||`<p class="none">${$t('עוד אין פה התראות.')}</p><button class="big" data-go="lib">${$t('לבחור מהקטגוריות')}</button>`}</div>`}</div>`);if(guest)setTimeout(meet,900)}
 let picked=[];const invited=new Set,pkey=p=>String(p.tel).replace(/\D/g,'')||String(p.name).toLowerCase(),canPick=()=>!!(navigator.contacts&&navigator.contacts.select);
 const smsURL=tel=>`sms:${String(tel||'').replace(/[^\d+]/g,'')}?body=${encodeURIComponent($t('בוא/י נשלח התראות אחד לשני ב־zanzullie. פותחים את הקישור ומאשרים:\n')+link())}`;
 async function pickPeople(){let got;try{got=await navigator.contacts.select(['name','tel'],{multiple:true})}catch(e){return toast($t('בלי גישה לאנשי הקשר אי אפשר להציג אותם.'))}
@@ -948,21 +948,31 @@ const farOff=s=>{const k=inDays(s);return k==0?$t('היום'):k==1?$t('מחר'):
 const evDays=()=>{const y=new Date().getFullYear(),t=ymd(new Date);return[...eventsOf(y),...eventsOf(y+1)].filter(x=>x.d>=t)};
 function evCard(x,again){const r=S.items.find(i=>i.id==evId(x.e,x.d)),k=x.e.k+'|'+x.d,n=inDays(x.d),d=midday(x.d);
  return`<div class="evt ${r?'has':''}"><button class="dt" data-cd="${x.d}" aria-label="${$t('להראות בלוח')}"><b>${d.getDate()}</b><small>${d.toLocaleDateString(LANG,{month:'short'}).replace('.','')}</small></button><div><strong>${$t(x.e.n)}</strong><small>${n<0?$t('עבר'):farOff(x.d)}${x.e.eve?' · '+$t('מתחיל בערב הקודם'):''}</small></div>${n<0?'<span></span>':`<button class="pick" data-ev="${k}" aria-pressed="${!!r}" aria-label="${r?$t('הסרת'):$t('הוספת')} ${$t(x.e.n)}">${r?'✓':'+'}</button>`}${r&&!again?`<div class="zf">${[[0,$t('באותו יום')],[1,$t('יום לפני')],[7,$t('שבוע לפני')]].map(([l,t])=>`<button data-ld="${k}|${l}" aria-pressed="${ymd(plusDays(d,-l))==r.date}" ${n<l?'disabled':''}>${t}</button>`).join('')}<button data-id="${r.id}">${r.times[0]||$t('שעה')} · ${$t('עריכה')}</button></div>`:''}</div>`}
-function cal(){cur=null;view='cal';const now=new Date,today=ymd(now);if(!calDay||calDay<today&&calDay.slice(0,7)<today.slice(0,7)){calDay=today;calM=today.slice(0,7)}
+// The calendar is shown on its own page from the menu, and in place of the list on the first screen.
+let homeCal=false;
+function calBody(){const now=new Date,today=ymd(now);if(!calDay||calDay<today&&calDay.slice(0,7)<today.slice(0,7)){calDay=today;calM=today.slice(0,7)}
  const[y,m]=calM.split('-').map(Number),first=new Date(y,m-1,1),len=new Date(y,m,0).getDate(),ev=eventsOf(y),mine=S.items.filter(r=>r.date&&!r.id.startsWith('ev-')),sel=midday(calDay),on=eventsOf(sel.getFullYear()).filter(x=>x.d==calDay),own=mine.filter(r=>r.date==calDay),dated=S.items.filter(r=>r.date&&r.on),last=ymd(new Date(now.getFullYear()+1,now.getMonth(),1)).slice(0,7);
  let heb='';try{heb=new Intl.DateTimeFormat(LANG+'-u-ca-hebrew',{day:'numeric',month:'long'}).format(sel)}catch(e){}
  const cells=Array.from({length:len},(_,i)=>{const d=ymd(new Date(y,m-1,i+1)),e=ev.filter(x=>x.d==d),r=dated.some(x=>x.date==d);return`<button data-cd="${d}" ${i?'':`style="grid-column:${first.getDay()+1}"`} class="${d<today?'old':d==today?'now':''}" aria-pressed="${d==calDay}" aria-label="${[midday(d).toLocaleDateString(LANG,{day:'numeric',month:'long'}),...e.map(x=>$t(x.e.n)),...(r?[$t('יש תזכורת')]:[])].join(', ')}">${i+1}${e.length||r?`<i>${e.length?'<b></b>':''}${r?'<b class="mine"></b>':''}</i>`:''}</button>`}).join('');
- draw('cal',`${hd($t('לוח שנה'))}${tabs()}<div class="sheet">${mineBar()}<div class="cg"><div class="cg-h"><h2>${first.toLocaleDateString(LANG,{month:'long'})}<em>${y}</em></h2><button class="pv" data-cm="-1" ${calM<=today.slice(0,7)?'disabled':''} aria-label="${$t('החודש הקודם')}">${LEFT}</button><button class="nx" data-cm="1" ${calM>=last?'disabled':''} aria-label="${$t('החודש הבא')}">${LEFT}</button></div>
+ return`<div class="cg"><div class="cg-h"><h2>${first.toLocaleDateString(LANG,{month:'long'})}<em>${y}</em></h2><button class="pv" data-cm="-1" ${calM<=today.slice(0,7)?'disabled':''} aria-label="${$t('החודש הקודם')}">${LEFT}</button><button class="nx" data-cm="1" ${calM>=last?'disabled':''} aria-label="${$t('החודש הבא')}">${LEFT}</button></div>
  <div class="cg-w" aria-hidden="true">${DAYS.map(d=>`<span>${d}</span>`).join('')}</div><div class="cg-d">${cells}</div><div class="cg-k"><span>${$t('אירוע')}</span><span class="mine">${$t('יש תזכורת')}</span></div></div>
  <div class="cd-h"><h2>${sel.toLocaleDateString(LANG,{weekday:'long',day:'numeric',month:'long'})}</h2>${heb?`<small>${heb}</small>`:''}</div>
  ${on.map(x=>evCard(x)).join('')}${own.map(r=>`<div class="evt has"><button class="dt" data-id="${esc(r.id)}" tabindex="-1" aria-hidden="true"><b>${sel.getDate()}</b><small>${sel.toLocaleDateString(LANG,{month:'short'}).replace('.','')}</small></button><div><strong>${esc(r.name||$t('בלי שם'))}</strong><small>${r.on?r.times.join(', '):$t('כבויה')}</small></div><button class="ar" data-id="${esc(r.id)}" aria-label="${$t('עריכה')} ${esc(r.name)}">${LEFT}</button></div>`).join('')}${on.length||own.length?'':`<p class="none">${$t('אין אירועים ביום הזה.')}</p>`}
  ${calDay>=today?`<button class="big" id="cnew">${$t('לשים תזכורת ליום הזה')}</button>`:''}
- <div class="cd-h"><h2>${$t('אירועים קרובים')}</h2></div>${evDays().slice(0,8).map(x=>evCard(x,x.d==calDay)).join('')}</div>${nav()}`)}
+ <div class="cd-h"><h2>${$t('אירועים קרובים')}</h2></div>${evDays().slice(0,8).map(x=>evCard(x,x.d==calDay)).join('')}`}
+function cal(){if(view=='home'&&homeCal)return home();cur=null;view='cal';
+ draw('cal',`${hd($t('לוח שנה'))}${tabs()}<div class="sheet">${mineBar()}${calBody()}</div>${nav()}`)}
+// Between the list and the calendar: what is under the switch fades out and the other fades in, and the page stays put.
+let fading=false;
+function mineSwap(k){if(fading||(k=='cal')==homeCal)return;const under=()=>{const bar=$('#app .ftabs'),a=[];for(let e=bar&&bar.nextElementSibling;e;e=e.nextElementSibling)a.push(e);return a};
+ const go=()=>{fading=false;const y=scrollY;homeCal=k=='cal';if(homeCal)calDay='';home();scrollTo(0,y);if(!calm)under().forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'}))};
+ if(calm)return go();fading=true;const out=under().map(e=>e.animate([{opacity:1},{opacity:0}],{duration:160,easing:'ease-in',fill:'forwards'}));
+ setTimeout(()=>{go();out.forEach(x=>x.cancel())},160)}
 function calTap(d){const y=scrollY,stay=()=>{cal();scrollTo(0,y)};
  if(d.cm){const[a,b]=calM.split('-').map(Number),n=new Date(a,b-1+ +d.cm,1),t=ymd(new Date);calM=ymd(n).slice(0,7);calDay=calM==t.slice(0,7)?t:ymd(n);return stay()}
- if(d.cd){const up=!!(event&&event.target.closest('.evt'));calDay=d.cd;calM=d.cd.slice(0,7);stay();if(up)scrollTo({top:0,behavior:calm?'auto':'smooth'});return}
+ if(d.cd){const up=!!(event&&event.target.closest('.evt'));calDay=d.cd;calM=d.cd.slice(0,7);stay();if(up)scrollTo({top:view=='home'?listY():0,behavior:calm?'auto':'smooth'});return}
  const[k,day,l]=(d.ev||d.ld).split('|'),e=EVENTS.find(x=>x.k==k),id=evId(e,day),i=S.items.findIndex(x=>x.id==id);
- if(d.ev&&i>=0){const x=S.items.splice(i,1)[0];save();stay();return toast($t('ההתראה הוסרה'),$t('ביטול'),()=>{S.items.push(x);save();if(view=='cal')cal()})}
+ if(d.ev&&i>=0){const x=S.items.splice(i,1)[0];save();stay();return toast($t('ההתראה הוסרה'),$t('ביטול'),()=>{S.items.push(x);save();if(view=='cal'||view=='home'&&homeCal)cal()})}
  const lead=d.ev?((e.lead||0)<=inDays(day)?e.lead||0:0):+l,date=ymd(plusDays(midday(day),-lead)),msg=lead==7?$t('זה בעוד שבוע. הזמן להתארגן.'):lead?$t('זה מחר. עדיין יש זמן להתכונן.'):$t(e.m);
  if(i<0)S.items.push({id,cat:e.cat,name:$t(e.n),color:RED,on:true,date,days:[],times:[calTime(date)],msgs:[msg]});else{const x=S.items[i];x.date=date;x.on=true;if(!x.times.length||date==ymd(new Date))x.times=[calTime(date)];const auto=[$t('זה בעוד שבוע. הזמן להתארגן.'),$t('זה מחר. עדיין יש זמן להתכונן.'),$t(e.m)];if(x.msgs.length<2&&(!x.msgs[0]||auto.includes(x.msgs[0])))x.msgs=[msg]}
  save();stay();toast($t('נזכיר לך: {0}',dateName(date)+' '+S.items.find(x=>x.id==id).times[0]));if(N&&!N.allowed())N.askPermission()}
@@ -1117,7 +1127,7 @@ app.addEventListener('click',e=>{if(e.target.closest('.wm')&&view=='home')return
  if(d.un){if(d.ut)return go('unsend',d.ut,d.un);S.sends=S.sends.filter(x=>x.id!=d.un);save();return wa()}
  if(d.w){wa.t=READY[d.w];return wa()}
  if(b.id=='wcopy')return void navigator.clipboard.writeText($('#wmsg').value).then(()=>toast($t('הועתק')),()=>toast($t('ההעתקה נחסמה')));
- if(d.mine){if(d.mine==view)return;if(d.mine=='cal'){calDay='';cal();return scrollTo(0,0)}home();return toList()}
+ if(d.mine){if(view=='home')return mineSwap(d.mine);if(d.mine==view)return;homeCal=false;home();return toList()}
  if(b.id=='fadd'||b.id=='fadd2')return addSheet();
  if(d.nc){if(d.nc=='adult'&&!grown(()=>{talkCat='adult';talkPage()}))return;talkCat=d.nc;const y=scrollY;talkPage();return scrollTo(0,y)}
  if(d.nt){const t=talkNotes()[d.nt],f=(soc().friends||[]).find(f=>f.topic==to);if(t&&f)noteCard(t,when?$t('לתזמן ל{0}',esc(f.name)):$t('לשלוח ל{0}',esc(f.name)),()=>{const at=whenAt();if(at>=0)go('send',f.topic,at+'|'+t.slice(0,240))});return}
