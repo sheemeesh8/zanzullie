@@ -931,6 +931,6 @@ const WORDS={
 "מגדר":["Gender", "Genre", "Género"],
 "זכר":["Male", "Homme", "Hombre"],
 "נקבה":["Female", "Femme", "Mujer"],
-"כך ה־notes יודעים איך לפנות אליך. חברים מתעדכנים כשנשלחת אליהם ממך הודעה.":["This is how notes know how to address you. Friends find out when you next send them a message.", "Les notes sauront ainsi comment s'adresser à vous. Vos amis l'apprennent à votre prochain message.", "Así las notas saben cómo dirigirse a ti. Tus amigos se enteran con tu próximo mensaje."],
+"כשחברים שולחים לך note מהצ׳אט, הוא מנוסח לפי הבחירה שלך. הם מתעדכנים בהודעה הבאה ממך.":["When friends send you a note from the chat, it is worded by your choice. They find out with your next message.", "Quand un ami vous envoie une note depuis le chat, elle suit votre choix. Il l'apprend à votre prochain message.", "Cuando un amigo te envía una nota desde el chat, sigue tu elección. Se entera con tu próximo mensaje."],
 "פעילויות":["Activities", "Activités", "Actividades"]
 };
