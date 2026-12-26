@@ -580,21 +580,15 @@ h1,h2,h3,.hd h1,.ps-h h2,.lh h2,[data-v=home] .lh h2,#card h2,.qz h1,.cg-h h2,.c
 .ps-c.on{animation:ps-grow .55s cubic-bezier(.25,1.5,.4,1)}
 @keyframes ps-grow{from{scale:.86}}
 @media(prefers-reduced-motion:reduce){.ps-c.on{animation:none}}
-/* the leaves over each square (leaves.webp is cut from the mock-up he sent); in Hebrew they are mirrored, so the big bunch is away from the words */
-.ps-rail{padding-top:76px}
+/* the leaves behind each square: the canvas sits under it, so only their tips show */
+.ps-rail{padding-top:62px}
 .ps-c i,.ps-c.on i{background:none!important;box-shadow:none!important}
 .ps-c i::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:42px;background:url(tile.webp) center/100% 100% no-repeat;box-shadow:0 4px 8px #0000001f,0 22px 34px -8px #00000038}
 .ps-c.ps-c[data-art=adult] i::before{background-image:url(tile-red.webp)}
-.ps-c .lv{position:absolute;z-index:-2;left:-13%;top:-21%;width:126%;height:135%;background:url(leaves.webp) center/100% 100% no-repeat;pointer-events:none;transform-origin:50% 50%}
-[dir=rtl] .ps-c .lv{transform:scaleX(-1)}
+.ps-c .lv{position:absolute;z-index:-2;left:-16%;top:-12%;width:132%;height:124%;pointer-events:none}
 .ps-rail.lvwait .ps-c i{opacity:0!important}
 .ps-rail.lvgo .ps-c i{animation:ps-slide .6s ease-out both}
-.ps-rail.lvgo .ps-c .lv{animation:ps-leaves 1.5s cubic-bezier(.3,.7,.3,1) .6s both}
-.ps-rail.lvgo .ps-c i>:not(.lv):not(.fire){animation:ps-fade .4s ease-out 1.8s both}
-.ps-rail.lvgo .ps-c.on .ps-art{animation:ps-fade .4s ease-out 1.8s both!important}
 @keyframes ps-slide{from{translate:100px 0;filter:opacity(0)}}
-@keyframes ps-leaves{0%{scale:.55}70%{scale:1.06}100%{scale:1}}
-@keyframes ps-fade{from{filter:opacity(0)}}
 /* the 18+ square is on fire */
 .ps-c.ps-c[data-art=adult] i::before{background:radial-gradient(120% 90% at 50% 45%,#b40f00 0,#cf1c00 45%,#f04400 75%,#ff7a00);box-shadow:0 0 22px 4px #ff7a0059,0 22px 40px -6px #ff5a0066}
 .ps-c .fire{position:absolute;z-index:-1;left:-5.8%;top:-19.5%;width:119.6%;height:127.4%;pointer-events:none}
@@ -826,7 +820,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='15.3',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='15.4',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -876,6 +870,24 @@ function fire(cv){const g=cv.getContext('2d'),W=cv.width,H=cv.height,TAU=Math.PI
  const tick=ms=>{raf=0;if(!cv.isConnected){io.disconnect();return}if(ms-last>32){last=ms;draw(ms)}if(on&&!calm)raf=requestAnimationFrame(tick)};
  const io=new IntersectionObserver(([x])=>{on=x.isIntersecting;if(on&&!raf)raf=requestAnimationFrame(tick)});io.observe(cv);
  fireImg.addEventListener('load',()=>draw(400),{once:true})}
+// Leaves behind a square (leaf.webp: four 3D leaves). Every time a square comes into view it gets a new arrangement of its own,
+// and they sprout one after another from behind its edges: 0.3 s each, about 1.5 s altogether.
+let leafImg=null;
+function sprout(cv,wait){if(!leafImg){leafImg=new Image;leafImg.src='leaf.webp'}
+ let shown=false,run=0;const g=cv.getContext('2d'),between=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const plan=(W,H)=>{const cw=W/1.32,ch=H/1.24,mx=(W-cw)/2,my=(H-ch)/2,R=42,per=2*(cw+ch),
+   bunch=Array.from({length:Math.round(between(3,6))},()=>({p:Math.random(),spread:between(.02,.09)})),n=Math.round(between(34,76));
+  return Array.from({length:n},(_,i)=>{const b=bunch[i%bunch.length],p=((i%5?b.p+between(-1,1)*b.spread:Math.random())%1+1)%1;let d=p*per,x,y,nx=0,ny=0;
+   if(d<cw){x=mx+d;y=my;ny=-1}else if((d-=cw)<ch){x=mx+cw;y=my+d;nx=1}else if((d-=ch)<cw){x=mx+cw-d;y=my+ch;ny=1}else{d-=cw;x=mx;y=my+ch-d;nx=-1}
+   const ix=clamp(x,mx+R,mx+cw-R),iy=clamp(y,my+R,my+ch-R),len=Math.hypot(x-ix,y-iy);if(len){nx=(x-ix)/len;ny=(y-iy)/len}
+   const size=between(34,62),inset=between(16,30);
+   return{x:ix+nx*(R-inset),y:iy+ny*(R-inset),a:Math.atan2(ny,nx)+Math.PI/2+between(-.95,.95),size,kind:Math.floor(Math.random()*4),flip:Math.random()<.5?-1:1,at:i/n*1200+between(0,40)}})};
+ const paint=(leaves,t,k)=>{g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,cv.width,cv.height);for(const l of leaves){const q=clamp((t-l.at)/300,0,1);if(!q)continue;
+   const e=1+2.7*(q-1)**3+1.7*(q-1)**2,z=l.size*(.15+.85*e);g.save();g.translate(l.x,l.y);g.rotate(l.a+(1-e)*.5*l.flip);g.scale(l.flip,1);g.drawImage(leafImg,l.kind*160,0,160,160,-z/2,-z*.96,z,z);g.restore()}};
+ const start=delay=>{const W=cv.offsetWidth,H=cv.offsetHeight,k=Math.min(devicePixelRatio||1,2);if(!W)return;cv.width=Math.round(W*k);cv.height=Math.round(H*k);
+  const leaves=plan(W,H),me=++run,go=()=>{if(me!=run)return;if(calm)return paint(leaves,2000,k);const t0=performance.now()+delay,tick=now=>{if(me!=run||!cv.isConnected)return;paint(leaves,now-t0,k);if(now-t0<1600)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+  leafImg.complete&&leafImg.width?go():leafImg.addEventListener('load',go,{once:true})};
+ new IntersectionObserver(([x],io)=>{if(!cv.isConnected)return io.disconnect();if(x.intersectionRatio>.15){if(!shown){shown=true;start(wait);wait=60}}else if(!x.isIntersecting){shown=false;run++;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height)}},{threshold:[0,.15]}).observe(cv)}
 function slider(){const el=$('.ps'),rail=el.querySelector('.ps-rail'),cs=[...rail.children],keys=psSlides();let raf=0,cur=-1,want=0,W=[],X=[],RW=0,gap=8;
  const geo=()=>{RW=rail.clientWidth;gap=parseFloat(getComputedStyle(rail).columnGap)||8;cs.forEach((c,i)=>{W[i]=c.offsetWidth||1;X[i]=c.offsetLeft+W[i]/2})};
  // on a phone the card at rest sits by the starting edge, with more of the next one showing
@@ -885,8 +897,9 @@ function slider(){const el=$('.ps'),rail=el.querySelector('.ps-rail'),cs=[...rai
   cs.forEach((c,i)=>{c.tabIndex=i==best?0:-1;c.classList.toggle('on',i==best)});want=cur=psAt=best;};
  const ask=()=>{if(!raf)raf=requestAnimationFrame(frame)},to=(i,how)=>rail.scrollTo({left:X[i]-rest(),behavior:how});
  rail.addEventListener('scroll',ask,{passive:true});psAsk=ask;const fc=rail.querySelector('.fire');if(fc)fire(fc);
- // the first time the squares are seen: they come in from the side, the leaves grow over them, then the words show
- if(!calm){rail.classList.add('lvwait');const seen=new IntersectionObserver(([x])=>{if(!x.isIntersecting)return;seen.disconnect();rail.classList.replace('lvwait','lvgo');setTimeout(()=>rail.classList.remove('lvgo'),2600)},{threshold:.35});seen.observe(rail)}
+ // the first time the squares are seen: they come in from the side, then the leaves grow out from behind them
+ const sow=wait=>rail.querySelectorAll('canvas.lv').forEach(cv=>sprout(cv,wait));
+ if(calm)sow(0);else{rail.classList.add('lvwait');const seen=new IntersectionObserver(([x])=>{if(!x.isIntersecting)return;seen.disconnect();rail.classList.replace('lvwait','lvgo');sow(600);setTimeout(()=>rail.classList.remove('lvgo'),900)},{threshold:.35});seen.observe(rail)}
  new ResizeObserver(()=>{const i=cur<0?psAt:cur;geo();if(RW){to(i,'instant');frame()}}).observe(rail);
  rail.onclick=e=>{const i=cs.indexOf(e.target.closest('.ps-c'));if(i<0)return;i==want?(keys[i]=='acts'?actSheet():openCat(keys[i],cs[i])):to(i,calm?'auto':'smooth')};
  rail.onkeydown=e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(!s)return;e.preventDefault();const i=Math.max(0,Math.min(cs.length-1,want+s*(LANG=='he'?-1:1)));cs[i].focus({preventScroll:true});to(i,calm?'auto':'smooth')}}
@@ -915,7 +928,7 @@ function found(){const q=find.trim().toLowerCase();if(!q)return'';const has=a=>a
 function home(){cur=null;view='home';const ok=!N||N.allowed();
  const when1=r=>{const q=r.on&&next([r]);return q?q.x.getTime():9e15},list=S.items.filter(r=>r.id!='bday').map(r=>[when1(r),r]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]);
  draw('home',`${hd()}${tabs()}<div class="hero"></div>
- <section class="ps" aria-label="${$t('קטגוריות')}"><div class="ps-h${nsOpen?' find':''}"><h2>${$t('קטגוריות')}</h2>${emb('end',nsOpen,`<input id="nsq" class="inp" type="search" enterkeyhint="search" autocomplete="off" value="${esc(nsQ)}" placeholder="${$t('חיפוש notes')}" aria-label="${$t('חיפוש notes')}">`,$t('חיפוש notes'))}</div><div id="nsr" ${nsOpen?'':'hidden'}><div id="nsout" aria-live="polite"></div></div><div class="ps-rail">${psSlides().map(k=>`<button class="ps-c" data-art="${k}" aria-label="${slideName(k)}"><i><svg class="ps-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k].replace(/<(path|circle|rect|ellipse|line)/g,'<$1 pathLength="1"')}</svg><b>${slideName(k)}</b><small>${k=='acts'?ACTS.slice(0,3).map(a=>esc(actText(a))).join(', '):LIB.filter(x=>x.cat==k).slice(0,3).map(x=>$t(x.name)).join(', ')||CDESC(k)}</small><span class="ps-go">${LEFT}</span>${k=='adult'?'<canvas class="fire" width="420" height="630" aria-hidden="true"></canvas>':'<em class="lv" aria-hidden="true"></em>'}</i></button>`).join('')}</div></section>
+ <section class="ps" aria-label="${$t('קטגוריות')}"><div class="ps-h${nsOpen?' find':''}"><h2>${$t('קטגוריות')}</h2>${emb('end',nsOpen,`<input id="nsq" class="inp" type="search" enterkeyhint="search" autocomplete="off" value="${esc(nsQ)}" placeholder="${$t('חיפוש notes')}" aria-label="${$t('חיפוש notes')}">`,$t('חיפוש notes'))}</div><div id="nsr" ${nsOpen?'':'hidden'}><div id="nsout" aria-live="polite"></div></div><div class="ps-rail">${psSlides().map(k=>`<button class="ps-c" data-art="${k}" aria-label="${slideName(k)}"><i><svg class="ps-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k].replace(/<(path|circle|rect|ellipse|line)/g,'<$1 pathLength="1"')}</svg><b>${slideName(k)}</b><small>${k=='acts'?ACTS.slice(0,3).map(a=>esc(actText(a))).join(', '):LIB.filter(x=>x.cat==k).slice(0,3).map(x=>$t(x.name)).join(', ')||CDESC(k)}</small><span class="ps-go">${LEFT}</span>${k=='adult'?'<canvas class="fire" width="420" height="630" aria-hidden="true"></canvas>':'<canvas class="lv" aria-hidden="true"></canvas>'}</i></button>`).join('')}</div></section>
  <div class="sheet">${ok?'':`<div class="warn">${$t('בלי אישור להתראות שום דבר לא יקפוץ.')}<br><button id="perm">${$t('לאשר התראות')}</button></div>`}
  ${mineBar()}${homeCal?calBody():`<div class="browse"><div class="lh"><button class="nw" id="lib" style="margin-inline-start:auto">${$t('התראה חדשה')}</button></div>${list.map(post1).join('')||`<p class="none">${$t('עוד אין פה התראות.')}</p><button class="big" data-go="lib">${$t('לבחור מהקטגוריות')}</button>`}</div>`}</div>`);if(guest)setTimeout(meet,900)}
 let picked=[];const invited=new Set,pkey=p=>String(p.tel).replace(/\D/g,'')||String(p.name).toLowerCase(),canPick=()=>!!(navigator.contacts&&navigator.contacts.select);
