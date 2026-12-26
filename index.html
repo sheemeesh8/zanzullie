@@ -560,11 +560,13 @@ h1,h2,h3,.hd h1,.ps-h h2,.lh h2,[data-v=home] .lh h2,#card h2,.qz h1,.cg-h h2,.c
 @keyframes blink{0%,90%,98%,100%{transform:none}94%{transform:scaleY(.08)}}
 @media(prefers-reduced-motion:reduce){.fig,.fig *{animation:none!important}}
 [data-v=zan] .sheet>h2{font-size:16px;margin:22px 0 10px}[data-v=zan] .sheet .cb{margin-top:18px;justify-self:start}[data-v=zan] .sheet .cb small{display:block;margin:0 0 6px}
-/* the category squares: matte black, a soft light on the top edge, resting above the page */
-.ps-c i,.ps-c.on i{background:linear-gradient(168deg,#2d2f31,#27292b 40%,#232527);color:#f4f3ee;box-shadow:inset 0 1.5px 1px #ffffff26,inset 0 -3px 4px #00000073,inset 0 0 0 1px #ffffff0a,0 3px 4px #00000038,0 20px 28px -10px #0000004d}
-.ps-c.ps-c[data-art=adult] i{background:linear-gradient(168deg,#d03a32,#c4332c 40%,#b52d27)}
+/* the category squares are the rectangle of the picture he sent: tile.webp is cut from it */
+.ps-c{aspect-ratio:640/660}
+.ps-c i,.ps-c.on i{background:url(tile.webp) center/100% 100% no-repeat;border-radius:42px;color:#f4f3ee;box-shadow:0 4px 8px #0000001f,0 22px 34px -8px #00000038}
+.ps-c.ps-c[data-art=adult] i{background:url(tile-red.webp) center/100% 100% no-repeat}
 .ps-c .ps-art{color:#a9c29d;opacity:.55}
 .ps-c.ps-c[data-art=adult] .ps-art{color:#fff}
+.ps-c small{-webkit-line-clamp:2}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -786,7 +788,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='14.6',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='14.7',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
