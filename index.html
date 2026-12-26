@@ -599,6 +599,13 @@ h1,h2,h3,.hd h1,.ps-h h2,.lh h2,[data-v=home] .lh h2,#card h2,.qz h1,.cg-h h2,.c
 @keyframes fire-glow{0%,100%{scale:1;filter:drop-shadow(0 0 4px #ffd23c) drop-shadow(0 0 8px #ff8a00)}50%{scale:1.09;filter:drop-shadow(0 0 7px #ffe680) drop-shadow(0 0 18px #ffab00)}}
 .ps-c.ps-c[data-art=adult] .ps-go{background:#fff6e2;color:#d63a00}
 @media(prefers-reduced-motion:reduce){.ps-c.ps-c[data-art=adult] .ps-art{animation:none!important}}
+/* the category square is the card of leaves he sent (hedge.webp is cut from it) */
+.ps-c:not([data-art=adult]) i::before{background:url(hedge.webp) center/100% 100% no-repeat;box-shadow:none;border-radius:0;filter:drop-shadow(0 12px 14px #0b2a1045)}
+.ps-c:not([data-art=adult]) :is(b,small){color:#fff;text-shadow:0 1px 2px #001a05,0 0 8px #001a05,0 0 14px #001a05}
+.ps-c:not([data-art=adult]) small{opacity:1}
+.ps-c.ps-c:not([data-art=adult]) .ps-art{color:#fff;opacity:.85;filter:drop-shadow(0 0 3px #001a05) drop-shadow(0 0 8px #001a05)}
+.ps-c.ps-c.on:not([data-art=adult]) .ps-art{opacity:1}
+.ps-c .lv{filter:brightness(.66) saturate(1.05)}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -820,7 +827,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='15.4',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='15.5',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
