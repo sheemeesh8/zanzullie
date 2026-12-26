@@ -557,16 +557,6 @@ h1,h2,h3,.hd h1,.ps-h h2,.lh h2,[data-v=home] .lh h2,#card h2,.qz h1,.cg-h h2,.c
 .eye b{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 42% 40%,#fff,#fff7d0 55%,#efd785);box-shadow:0 0 9px 4px #ffe58aaa,0 0 24px 10px #d9f27055;animation:blink 3.100s infinite}
 @keyframes blink{0%,90%,98%,100%{transform:none}94%{transform:scaleY(.08)}}
 @media(prefers-reduced-motion:reduce){.fig,.fig *{animation:none!important}}
-/* activities: squares to invite a friend with */
-.acts{margin:0 -20px 18px}
-.acts h2{margin:0;padding:0 20px 12px}
-.acts-r{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:2px 20px 14px;scrollbar-width:none;overscroll-behavior-x:contain}
-.acts-r::-webkit-scrollbar{display:none}
-.act{flex:none;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:12px;width:132px;height:150px;padding:16px;border:0;border-radius:28px;background:#f2f2f2;color:var(--ink);text-align:start;scroll-snap-align:start;font-size:14px;font-weight:600;line-height:1.35}
-.act svg{width:52px;height:52px;color:#4f6b44}
-.act:active{scale:.96}
-[data-night] .act{background:#2b2b27}
-[data-night] .act svg{color:#a9c29d}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -776,12 +766,12 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='14.2',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='14.3',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
 // The slider under the hero, after Moravchick's pages slider: the card in the middle is large, the others smaller and paler at its sides. The one that reaches the middle turns dark.
-const ICONS={adult:'<path d="M12 3c1 4 6 5.5 6 11a6 6 0 0 1-12 0c0-2.5 1.2-4 2.5-5 .2 1.7 1 2.6 2 3C10 9 11 6 12 3z"/>',daily:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/>',
+const ICONS={acts:'<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5v2.5M12 3.5v2.5"/>',adult:'<path d="M12 3c1 4 6 5.5 6 11a6 6 0 0 1-12 0c0-2.5 1.2-4 2.5-5 .2 1.7 1 2.6 2 3C10 9 11 6 12 3z"/>',daily:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/>',
 family:'<circle cx="7.5" cy="7" r="3"/><circle cx="16.5" cy="7" r="3"/><circle cx="12" cy="14.2" r="2.1"/><path d="M2.5 19v-2a5 5 0 0 1 5-5M21.5 19v-2a5 5 0 0 0-5-5M8.2 21a3.8 3.8 0 0 1 7.6 0"/>',
 friends:'<path d="M4 4.5h16A1.5 1.5 0 0 1 21.5 6v9.5a1.5 1.5 0 0 1-1.5 1.5h-8l-4.5 4v-4H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5z"/><path d="M8 10.8h.01M12 10.8h.01M16 10.8h.01"/>',
 study:'<path d="M12 6.5C10 4.8 7 4.2 3 4.5v13.8c4-.3 7 .3 9 2 2-1.7 5-2.3 9-2V4.5c-4-.3-7 .3-9 2zM12 6.5v13.8"/>',
@@ -799,7 +789,11 @@ new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;roll()}).observe(
 if(/iP(hone|ad|od)/.test(navigator.userAgent)){const v=$('meta[name=viewport]');v.content+=',maximum-scale=1'}
 const CDESC=k=>({romance:$t('מילים טובות, דייטים ומחוות'),money:$t('חשבונות, חיסכון וקניות חכמות'),sleep:$t('לכבות, לנוח ולקום בזמן'),pets:$t('אוכל, טיולים וטיפול'),travel:$t('אריזה, טיסות וטיולים'),adult:$t('פלרטוט, לילה ושתייה')})[k]||'';
 let psAt=0;const psCats=()=>SHOWN;
-function slider(){const el=$('.ps'),rail=el.querySelector('.ps-rail'),cs=[...rail.children],keys=psCats();let raf=0,cur=-1,want=0,W=[],X=[],RW=0,gap=8;
+const psSlides=()=>[...SHOWN,'acts'],slideName=k=>$t(k=='acts'?'פעילויות':CATS[k]);
+function actSheet(){closeCard();$('#toast').hidden=true;const el=document.createElement('div');el.id='card';el.className='npk';el.setAttribute('role','dialog');el.setAttribute('aria-label',$t('פעילויות'));
+ el.innerHTML=`<form><div class="top-s"><div class="ch"><h2>${$t('פעילויות')}</h2><button type="button" data-cx aria-label="${$t('סגירה')}">×</button></div></div>${ACTS.map((a,i)=>`<button type="button" class="pn" data-act="${i}"><span>${esc(actText(a))}</span><i class="go">${LEFT}</i></button>`).join('')}</form>`;
+ el.onclick=e=>{if(e.target==el||e.target.closest('[data-cx]'))closeCard()};document.body.append(el)}
+function slider(){const el=$('.ps'),rail=el.querySelector('.ps-rail'),cs=[...rail.children],keys=psSlides();let raf=0,cur=-1,want=0,W=[],X=[],RW=0,gap=8;
  const geo=()=>{RW=rail.clientWidth;gap=parseFloat(getComputedStyle(rail).columnGap)||8;cs.forEach((c,i)=>{W[i]=c.offsetWidth||1;X[i]=c.offsetLeft+W[i]/2})};
  // on a phone the card at rest sits by the starting edge, with more of the next one showing
  const rest=()=>innerWidth<900?(LANG=='he'?RW-16-W[0]/2:16+W[0]/2):RW/2;
@@ -809,7 +803,7 @@ function slider(){const el=$('.ps'),rail=el.querySelector('.ps-rail'),cs=[...rai
  const ask=()=>{if(!raf)raf=requestAnimationFrame(frame)},to=(i,how)=>rail.scrollTo({left:X[i]-rest(),behavior:how});
  rail.addEventListener('scroll',ask,{passive:true});psAsk=ask;
  new ResizeObserver(()=>{const i=cur<0?psAt:cur;geo();if(RW){to(i,'instant');frame()}}).observe(rail);
- rail.onclick=e=>{const i=cs.indexOf(e.target.closest('.ps-c'));if(i<0)return;i==want?openCat(keys[i],cs[i]):to(i,calm?'auto':'smooth')};
+ rail.onclick=e=>{const i=cs.indexOf(e.target.closest('.ps-c'));if(i<0)return;i==want?(keys[i]=='acts'?actSheet():openCat(keys[i],cs[i])):to(i,calm?'auto':'smooth')};
  rail.onkeydown=e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(!s)return;e.preventDefault();const i=Math.max(0,Math.min(cs.length-1,want+s*(LANG=='he'?-1:1)));cs[i].focus({preventScroll:true});to(i,calm?'auto':'smooth')}}
 let psAsk=()=>{};addEventListener('scroll',()=>psAsk(),{passive:true});
 // The card grows to fill the screen, and the library is there behind it, open on that category.
@@ -836,9 +830,8 @@ function found(){const q=find.trim().toLowerCase();if(!q)return'';const has=a=>a
 function home(){cur=null;view='home';const ok=!N||N.allowed();
  const when1=r=>{const q=r.on&&next([r]);return q?q.x.getTime():9e15},list=S.items.filter(r=>r.id!='bday').map(r=>[when1(r),r]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]);
  draw('home',`${hd()}${tabs()}<div class="hero"></div>
- <section class="ps" aria-label="${$t('קטגוריות')}"><div class="ps-h${nsOpen?' find':''}"><h2>${$t('קטגוריות')}</h2>${emb('end',nsOpen,`<input id="nsq" class="inp" type="search" enterkeyhint="search" autocomplete="off" value="${esc(nsQ)}" placeholder="${$t('חיפוש notes')}" aria-label="${$t('חיפוש notes')}">`,$t('חיפוש notes'))}</div><div id="nsr" ${nsOpen?'':'hidden'}><div id="nsout" aria-live="polite"></div></div><div class="ps-rail">${psCats().map(k=>`<button class="ps-c" data-art="${k}" aria-label="${$t(CATS[k])}"><i><svg class="ps-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k].replace(/<(path|circle|rect|ellipse|line)/g,'<$1 pathLength="1"')}</svg><b>${$t(CATS[k])}</b><small>${LIB.filter(x=>x.cat==k).slice(0,3).map(x=>$t(x.name)).join(', ')||CDESC(k)}</small><span class="ps-go">${LEFT}</span></i></button>`).join('')}</div></section>
+ <section class="ps" aria-label="${$t('קטגוריות')}"><div class="ps-h${nsOpen?' find':''}"><h2>${$t('קטגוריות')}</h2>${emb('end',nsOpen,`<input id="nsq" class="inp" type="search" enterkeyhint="search" autocomplete="off" value="${esc(nsQ)}" placeholder="${$t('חיפוש notes')}" aria-label="${$t('חיפוש notes')}">`,$t('חיפוש notes'))}</div><div id="nsr" ${nsOpen?'':'hidden'}><div id="nsout" aria-live="polite"></div></div><div class="ps-rail">${psSlides().map(k=>`<button class="ps-c" data-art="${k}" aria-label="${slideName(k)}"><i><svg class="ps-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k].replace(/<(path|circle|rect|ellipse|line)/g,'<$1 pathLength="1"')}</svg><b>${slideName(k)}</b><small>${k=='acts'?ACTS.slice(0,3).map(a=>esc(actText(a))).join(', '):LIB.filter(x=>x.cat==k).slice(0,3).map(x=>$t(x.name)).join(', ')||CDESC(k)}</small><span class="ps-go">${LEFT}</span></i></button>`).join('')}</div></section>
  <div class="sheet">${ok?'':`<div class="warn">${$t('בלי אישור להתראות שום דבר לא יקפוץ.')}<br><button id="perm">${$t('לאשר התראות')}</button></div>`}
- <section class="acts" aria-label="${$t('פעילויות')}"><h2>${$t('פעילויות')}</h2><div class="acts-r">${ACTS.map((a,i)=>`<button class="act" data-act="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${a[4]}</svg><span>${esc(actText(a))}</span></button>`).join('')}</div></section>
  ${mineBar()}<div class="browse"><div class="lh"><button class="nw" id="lib" style="margin-inline-start:auto">${$t('התראה חדשה')}</button></div>${list.map(post1).join('')||`<p class="none">${$t('עוד אין פה התראות.')}</p><button class="big" data-go="lib">${$t('לבחור מהקטגוריות')}</button>`}</div></div>`);if(guest)setTimeout(meet,900)}
 let picked=[];const invited=new Set,pkey=p=>String(p.tel).replace(/\D/g,'')||String(p.name).toLowerCase(),canPick=()=>!!(navigator.contacts&&navigator.contacts.select);
 const smsURL=tel=>`sms:${String(tel||'').replace(/[^\d+]/g,'')}?body=${encodeURIComponent($t('בוא/י נשלח התראות אחד לשני ב־zanzullie. פותחים את הקישור ומאשרים:\n')+link())}`;
