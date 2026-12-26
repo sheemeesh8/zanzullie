@@ -927,5 +927,9 @@ const WORDS={
 "לבחור לפחות יום אחד":["Pick at least one day", "Choisissez au moins un jour", "Elige al menos un día"],
 "לכתוב note":["Write a note", "Écrire une note", "Escribir una nota"],
 "בוחרים קטגוריה":["Choose a category", "Choisissez une catégorie", "Elige una categoría"],
-"לבחור למי לשלוח":["Choose who to send to", "Choisissez à qui envoyer", "Elige a quién enviar"]
+"לבחור למי לשלוח":["Choose who to send to", "Choisissez à qui envoyer", "Elige a quién enviar"],
+"מגדר":["Gender", "Genre", "Género"],
+"זכר":["Male", "Homme", "Hombre"],
+"נקבה":["Female", "Femme", "Mujer"],
+"כך ה־notes יודעים איך לפנות אליך. חברים מתעדכנים כשנשלחת אליהם ממך הודעה.":["This is how notes know how to address you. Friends find out when you next send them a message.", "Les notes sauront ainsi comment s'adresser à vous. Vos amis l'apprennent à votre prochain message.", "Así las notas saben cómo dirigirse a ti. Tus amigos se enteran con tu próximo mensaje."]
 };
