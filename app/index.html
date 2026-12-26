@@ -751,7 +751,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='13.4',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='13.5',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -946,7 +946,7 @@ function calTap(d){const y=scrollY,stay=()=>{cal();scrollTo(0,y)};
  save();stay();toast($t('נזכיר לך: {0}',dateName(date)+' '+S.items.find(x=>x.id==id).times[0]));if(N&&!N.allowed())N.askPermission()}
 let catKey='',catQ='',catFrom='home',editCat='';
 // Every note of the category: each reminder with all of its wordings, and each wording can be sent as it is.
-const notesOf=k=>(NOTES[k]||'').trim().split('\n').filter(Boolean).map(l=>{const p=l.split('|');return LANG=='he'?p[0]:p[1]||p[0]});
+const allNotes=k=>(NOTES[k]||'').trim().split('\n').filter(Boolean).map(l=>{const p=l.split('|');return LANG=='he'?p[0]:p[1]||p[0]}),notesOf=k=>allNotes(k).slice(0,50);
 // zanzullie on the first screen: a 3D plant on the first screen who suggests notifications and answers.
 // Three.js and the model are in plant.js, loaded when the first screen is shown. It turns by itself or by a sideways drag.
 let bud=null;
@@ -1023,7 +1023,7 @@ function compose(k){closeCard();$('#toast').hidden=true;const el=document.create
 addEventListener('click',e=>{if(e.target.closest('.tb [data-new]'))compose()});
 // The 18+ notes are red wherever their words are shown.
 let hotLang='',hotSet=new Set(),hotDue=0;
-function hot(){hotDue=0;if(hotLang!=LANG){hotLang=LANG;hotSet=new Set(notesOf('adult').map(t=>t.trim()))}
+function hot(){hotDue=0;if(hotLang!=LANG){hotLang=LANG;hotSet=new Set(allNotes('adult').map(t=>t.trim()))}
  document.querySelectorAll('.pn span,.log p,.rc small,#app strong,#app em,#card .clk-t,#ctext,#pops p,#pops strong').forEach(e=>e.classList.toggle('hot',hotSet.has((e.value??(e.matches('.pn span')?e.lastChild?.textContent:e.textContent)??'').trim())))}
 const hotSoon=()=>{hotDue=hotDue||requestAnimationFrame(hot)};
 new MutationObserver(hotSoon).observe(document.body,{subtree:true,childList:true,characterData:true});addEventListener('input',hotSoon);
