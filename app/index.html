@@ -523,7 +523,7 @@ h1,h2,h3,.hd h1,.ps-h h2,.lh h2,[data-v=home] .lh h2,#card h2,.qz h1,.cg-h h2,.c
 #card.npk .ch svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.600}
 .hot,.hot.hot{color:#d0342c!important}
 /* each category's square carries its drawing, which draws itself and moves while the square is in the middle */
-.ps-art{flex:none;width:96px;height:96px;margin:-6px 0 0;margin-inline-start:-6px;opacity:.3;pointer-events:none;transform-origin:50% 50%}
+.ps-art{flex:none;width:72px;height:72px;margin:-4px 0 0;margin-inline-start:-4px;opacity:.3;pointer-events:none;transform-origin:50% 50%}
 .ps-c.on .ps-art{opacity:1;color:#a9c29d;animation:art-float 3.600s ease-in-out infinite}
 .ps-c.on .ps-art *{stroke-dasharray:1 1;animation:art-draw 3.600s ease-in-out infinite}
 .ps-c.on:is([data-art=romance],[data-art=love],[data-art=family]) .ps-art{animation:art-beat 1.400s ease-in-out infinite}
@@ -749,7 +749,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='13.2',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='13.3',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
