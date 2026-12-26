@@ -64,13 +64,47 @@ const ZAN=[
 [16,21,'יש סיכוי טוב שמישהו מחכה לתשובה ממך.'],[17,21,'קצת אוויר בחוץ? אני אשמור על הספה.'],[17,23,'מה היה הדבר הכי טוב היום? לא חייבים לספר לי.'],[19,23,'להכין משהו קטן למחר. מחר יגיד תודה.'],
 [21,29,'להחשיך קצת את המסך. גם לי זה נעים.'],[22,29,'שיניים, מים, מיטה. בסדר הזה.'],[22,29,'אצלי כבר כיבו אורות. ואצלך?'],[23,29,'עוד לא הלכת לישון? גם אני לא. אבל לי מותר.'],
 [8,13,'יום ראשון. אני פה, נעבור את זה ביחד.',0],[16,23,'חמישי! כמעט. ממש כמעט.',4],[9,14,'יום שישי! לתפוס חלה לפני שנשארות רק עם צימוקים.',5],[10,20,'שבת. מותר לא להספיק כלום.',6]];
+// The other characters he can take on. Without a pick he stays the funny one.
+const ZANS={funny:ZAN,
+warm:[
+[5,12,"בוקר טוב. לאט לאט, אין לאן למהר."],
+[8,24,"רק רציתי להגיד שאני פה."],
+[8,24,"אני מאמין בך, גם ביום כזה."],
+[8,24,"לנשום רגע. זה בסדר לעצור."],
+[9,22,"כוס מים, בשביל הגוף שסוחב אותך כל היום."],
+[12,17,"לאכול משהו טוב. מגיע לך."],
+[14,24,"כל מה שעשית היום נחשב."],
+[18,29,"היה יום. אפשר להוריד הילוך."],
+[21,29,"לילה טוב בקרוב. המסך יחכה למחר."]],
+coach:[
+[5,12,"קמים. היום לא יעשה את עצמו."],
+[8,24,"בלי תירוצים. דבר אחד, עכשיו."],
+[8,24,"הטלפון יסתדר בלעדיך. לחזור לעניינים."],
+[9,22,"מים. עכשיו, לא אחר כך."],
+[9,22,"לקום מהכיסא. עשר כפיפות ברכיים."],
+[8,24,"יציבה. גב ישר, כתפיים אחורה."],
+[14,24,"עוד חצי שעה של ריכוז. אפשר לעשות את זה."],
+[18,29,"לסגור את היום: מה נשאר לפתוח?"],
+[22,29,"למיטה. שינה היא חלק מהאימון."]],
+calm:[
+[5,12,"בוקר. לנשום פעם אחת לפני הכול."],
+[8,24,"שאיפה ארוכה, נשיפה ארוכה יותר."],
+[8,24,"להקשיב רגע למה שיש מסביב."],
+[8,24,"להרפות את הלסת ואת הכתפיים."],
+[9,22,"כוס מים, לאט."],
+[9,21,"להסתכל החוצה, בלי לחפש כלום."],
+[12,20,"דבר אחד בכל פעם."],
+[18,29,"מה היה נעים היום?"],
+[21,29,"להנמיך את האורות. ואת הקצב."]],
+};
+const zanSet=v=>ZANS[v]||ZAN;
 const zanN=m=>m<=1?2:m==2?4:7;
 // His moments on one date, in minutes after midnight. Same sums as Zan.java.
 const zanAt=(z,d)=>Array.from({length:zanN(z.much)},(_,i)=>{const x=((d.getFullYear()*372+d.getMonth()*31+d.getDate())*7919+i*104729+z.seed)%100003,r=x*48271%2147483647%1000/1000,a=z.wake+25,w=(z.sleep-20-a)/zanN(z.much);return Math.floor(a+w*(i+.1+r*.8))});
 const zanTimes=(z,now)=>[-1,0,1,2].flatMap(k=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k);return zanAt(z,d).map(m=>new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,m))});
 const zanSuits=(t,l)=>{const h=t.getHours(),n=h<5?h+24:h,day=new Date(t-(h<5?864e5:0)).getDay();return n>=l[0]&&n<l[1]&&(l[3]==null||l[3]==day)};
 let zanLast=[];
-const zanLine=t=>{const fit=ZAN.filter(l=>zanSuits(t,l)).map(l=>$t(l[2])),f=fit.filter(s=>!zanLast.includes(s)),p=f.length?f:fit.length?fit:ZAN.slice(4,7).map(l=>$t(l[2])),s=p[Math.floor(Math.random()*p.length)];zanLast=[...zanLast,s].slice(-10);return s};
+const zanLine=(t,set=zanSet(typeof S!='undefined'&&S.zan&&S.zan.vibe))=>{const fit=set.filter(l=>zanSuits(t,l)).map(l=>$t(l[2])),f=fit.filter(s=>!zanLast.includes(s)),p=f.length?f:fit.length?fit:set.slice(1,4).map(l=>$t(l[2])),s=p[Math.floor(Math.random()*p.length)];zanLast=[...zanLast,s].slice(-10);return s};
 // Ready notifications by category, one a line: Hebrew|English.
 const NOTES={romance:`תגיד ״אני אוהב אותך״ בלי סיבה|Say “I love you” for no reason
 תשלח הודעת בוקר טוב מתוקה|Send a sweet good morning
