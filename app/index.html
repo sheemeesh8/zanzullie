@@ -515,9 +515,13 @@ h1,h2,h3,.hd h1,.ps-h h2,.lh h2,[data-v=home] .lh h2,#card h2,.qz h1,.cg-h h2,.c
 }
 .tb .plus svg{width:18px;height:18px;display:block}
 #card.npk>form{max-height:80vh;overflow-y:auto;overscroll-behavior:contain}
-#card.npk .ch{position:sticky;top:-16px;z-index:1;background:var(--bg);gap:10px;padding-block:8px}
+#card.npk .top-s{position:sticky;top:-16px;z-index:1;background:var(--lift,var(--bg));padding-block:8px}
+#card.npk .ch{gap:10px}
+#card.npk.long>form{height:80vh}
+.pn[hidden]{display:none!important}
 #card.npk .ch h2{flex:1;margin:0}
 #card.npk .ch svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.600}
+.hot,.hot.hot{color:#d0342c!important}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -699,10 +703,10 @@ function talkPage(){const d=soc(),f=(d.friends||[]).find(x=>x.topic==to&&x.ok);i
  const all=logOf(d).filter(l=>l.topic==to),plan=all.filter(l=>l.me&&l.at>Date.now()),log=all.filter(l=>!(l.me&&l.at>Date.now())).slice(-40); const nx=$('#ncats')?$('#ncats').scrollLeft:0;
  draw('talk',`${hd(esc(f.name))}${tabs()}<div class="sheet"><section id="talkl">${log.map(l=>`<div class="log ${l.me?'mine':''}"><small>${ago(l.at)}</small><p>${esc(l.text)}</p></div>`).join('')||`<p class="none">${$t('עוד לא כתבתם')}</p>`}</section>
  ${planned(plan.map(l=>({who:f.name,at:l.at,text:l.text,id:l.n,topic:l.topic})))}
- <section id="write">${whenBox()}<div class="tabs" id="ncats">${talkCats().map(([k,t])=>`<button data-nc="${k}" aria-pressed="${k==talkCat}">${t}</button>`).join('')}</div>
+ <section id="write">${whenBox()}<div class="tabs" id="ncats">${talkCats().map(([k,t])=>`<button data-nc="${k}" aria-pressed="${k==talkCat}">${t}</button>`).join('')}</div>${noteFind('t'+to+talkCat)}
  <div id="notes">${talkNotes().map((t,i)=>`<button class="pn" data-nt="${i}"><span>${esc(t)}</span><i class="go">${LEFT}</i></button>`).join('')}</div></section>
  <div class="stack">${f.name!=f.real?`<p class="note">${$t('השם שבחר: {0}',esc(f.real))}</p>`:''}<button class="big alt" id="nick">${$t('כינוי')}</button><button class="big alt del" data-rm="${to}">${$t('להסיר את {0}',esc(f.name))}</button></div></div>`,to);
- $('#ncats').scrollLeft=nx}
+ $('#ncats').scrollLeft=nx;noteFilter()}
 const again=()=>view=='talk'?talkPage():friends();
 // My code on its own: one pane of glass over the leaf. The code itself stays on solid white, so any camera can read it.
 function codePage(){closeCard();cur=null;view='code';let d=soc();if(!d.name&&S.user&&S.user.name&&N){N.socialName(S.user.name);d=soc()}
@@ -723,7 +727,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='12.8',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='12.9',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -768,8 +772,14 @@ const emb=(cls,open,input,label)=>`<div class="emb ${cls}${open?' open':''}"><di
 function embSet(e,open){e.classList.toggle('open',open);const i=e.querySelector('input');i.inert=!open;e.querySelector('.emb-t').setAttribute('aria-expanded',open);
  if(open)i.focus({preventScroll:true});else{i.blur();if(i.value){i.value='';i.dispatchEvent(new Event('input',{bubbles:true}))}}
  e.dispatchEvent(new CustomEvent('emb',{bubbles:true,detail:open}))}
-addEventListener('click',ev=>{const b=ev.target.closest('.emb-t,.emb-x');if(!b)return;const e=b.closest('.emb');if(b.className=='emb-x')embSet(e,false);else if(!e.classList.contains('open'))embSet(e,true);else e.querySelector('input').focus()});
-addEventListener('keydown',ev=>{const e=ev.key=='Escape'&&ev.target.closest&&ev.target.closest('.emb.open');if(e){embSet(e,false);e.querySelector('.emb-t').focus()}});
+// A search line at the head of a category. It stays open, and its × only empties it.
+let noteQ='',noteKey='';
+const noteFind=key=>{if(key!=noteKey){noteKey=key;noteQ=''}return emb('mid stay',true,`<input class="noteq" type="search" enterkeyhint="search" autocomplete="off" value="${esc(noteQ)}" placeholder="${$t('חיפוש notes')}" aria-label="${$t('חיפוש notes')}">`,$t('חיפוש notes'))+`<p class="note noq" hidden>${$t('לא נמצא כלום.')}</p>`};
+function noteFilter(){const i=$('#card:not([data-out]) .noteq')||$('#app .noteq');if(!i)return;const box=i.closest('#card form,.sheet'),q=noteQ.trim().toLowerCase();let n=0;
+ box.querySelectorAll('.pn[data-nx],.pn[data-nt]').forEach(b=>{b.hidden=!b.textContent.toLowerCase().includes(q);if(!b.hidden)n++});box.querySelector('.noq').hidden=!!n}
+addEventListener('input',e=>{if(e.target.matches('.noteq')){noteQ=e.target.value;noteFilter()}});
+addEventListener('click',ev=>{const b=ev.target.closest('.emb-t,.emb-x');if(!b)return;ev.preventDefault();const e=b.closest('.emb');if(b.className=='emb-x'&&e.classList.contains('stay')){const i=e.querySelector('input');i.value='';i.dispatchEvent(new Event('input',{bubbles:true}));return i.focus({preventScroll:true})}if(b.className=='emb-x')embSet(e,false);else if(!e.classList.contains('open'))embSet(e,true);else e.querySelector('input').focus()});
+addEventListener('keydown',ev=>{const e=ev.key=='Escape'&&ev.target.closest&&ev.target.closest('.emb.open:not(.stay)');if(e){embSet(e,false);e.querySelector('.emb-t').focus()}});
 const searchBox=()=>emb('mid',find,`<input id="find" class="inp" type="search" enterkeyhint="search" autocomplete="off" value="${esc(find)}" placeholder="${$t('לחפש התראה או note')}" aria-label="${$t('לחפש התראה או note')}">`,$t('לחפש התראה או note'))+`<div id="found" aria-live="polite">${found()}</div>`;
 function found(){const q=find.trim().toLowerCase();if(!q)return'';const has=a=>a.filter(Boolean).join(' ').toLowerCase().includes(q),d=soc(),nm=t=>((d.friends||[]).find(f=>f.topic==t)||{}).name||'';
  const mine=S.items.filter(r=>r.id!='bday'&&has([r.name,r.note,...r.msgs])),lb=LIB.filter(t=>!S.items.some(x=>x.id==t.id)&&has([$t(t.name),...t.msgs.map(m=>$t(m))])).slice(0,30),notes=(d.log||[]).filter(l=>has([l.text,nm(l.topic)])).sort((a,b)=>b.at-a.at).slice(0,20);
@@ -972,21 +982,27 @@ function budMount(){const hero=$('.hero');if(!hero)return;
 addEventListener('scroll',()=>budRun(),{passive:true});
 addEventListener('visibilitychange',()=>budRun());
 function catPage(){cur=null;view='cat';
- draw('cat',`<header class="hd"><button class="bk" id="back" aria-label="${$t('חזרה')}">${CHEV}</button><h1>${$t(CATS[catKey])}</h1></header><div class="sheet"><div class="free"><textarea id="free" class="inp" rows="1" maxlength="240" placeholder="${$t('התראה חופשית: לכתוב כאן')}" aria-label="${$t('התראה חופשית: לכתוב כאן')}">${esc(freeText)}</textarea><button class="go" data-free aria-label="${$t('מה לעשות עם זה?')}">${LEFT}</button></div>${notesOf(catKey).map((t,i)=>`<button class="pn" data-nx="${i}"><span>${esc(t)}</span><i class="go">${LEFT}</i></button>`).join('')}</div>`,catKey);
- const f=$('#free');if(f)f.oninput=()=>freeText=f.value}
+ draw('cat',`<header class="hd"><button class="bk" id="back" aria-label="${$t('חזרה')}">${CHEV}</button><h1>${$t(CATS[catKey])}</h1></header><div class="sheet">${noteFind('c'+catKey)}<div class="free"><textarea id="free" class="inp" rows="1" maxlength="240" placeholder="${$t('התראה חופשית: לכתוב כאן')}" aria-label="${$t('התראה חופשית: לכתוב כאן')}">${esc(freeText)}</textarea><button class="go" data-free aria-label="${$t('מה לעשות עם זה?')}">${LEFT}</button></div>${notesOf(catKey).map((t,i)=>`<button class="pn" data-nx="${i}"><span>${esc(t)}</span><i class="go">${LEFT}</i></button>`).join('')}</div>`,catKey);
+ const f=$('#free');if(f)f.oninput=()=>freeText=f.value;noteFilter()}
 let freeText='';
 // The 18+ notifications are shown only after the person says they are old enough.
 const grown=then=>{if(S.adult)return true;ask($t('תוכן למבוגרים'),$t('התראות שובבות, עם רמזים ושתייה. למי שמעל 18.'),[[$t('כן, אני מעל 18'),()=>{S.adult=1;save();then()}],[$t('לא עכשיו'),()=>{},'alt']]);return false};
 function toCat(k,from){if(k=='adult'&&!grown(()=>toCat(k,from)))return;catKey=k;freeText='';catFrom='home';catPage();scrollTo(0,0)}
 // The plus in the bar writes a note: a category, then one of its notes, then the friend it goes to.
 function compose(k){closeCard();$('#toast').hidden=true;const el=document.createElement('div');el.id='card';el.className='npk';el.setAttribute('role','dialog');el.setAttribute('aria-label',$t('לכתוב note'));
- el.innerHTML=`<form><div class="ch">${k?`<button type="button" data-pb aria-label="${$t('חזרה')}">${CHEV}</button>`:''}<h2>${k?$t(CATS[k]):$t('בוחרים קטגוריה')}</h2><button type="button" data-cx aria-label="${$t('סגירה')}">×</button></div>${k?notesOf(k).map((t,i)=>`<button type="button" class="pn" data-nt="${i}"><span>${esc(t)}</span><i class="go">${LEFT}</i></button>`).join(''):psCats().map(c=>`<button type="button" class="cr" data-pc="${c}"><span>${$t(CATS[c])}</span><small>${notesOf(c).length}</small>${LEFT}</button>`).join('')}</form>`;
+ noteKey='';el.innerHTML=`<form><div class="top-s"><div class="ch">${k?`<button type="button" data-pb aria-label="${$t('חזרה')}">${CHEV}</button>`:''}<h2>${k?$t(CATS[k]):$t('בוחרים קטגוריה')}</h2><button type="button" data-cx aria-label="${$t('סגירה')}">×</button></div>${k?noteFind('p'+k):''}</div>${k?notesOf(k).map((t,i)=>`<button type="button" class="pn" data-nt="${i}"><span>${esc(t)}</span><i class="go">${LEFT}</i></button>`).join(''):psCats().map(c=>`<button type="button" class="cr" data-pc="${c}"><span>${$t(CATS[c])}</span><small>${notesOf(c).length}</small>${LEFT}</button>`).join('')}</form>`;
  el.onclick=e=>{const b=e.target.closest('button');if(e.target==el)return closeCard();if(!b)return;const d=b.dataset;
   if('cx'in d)closeCard();else if('pb'in d)compose();
   else if(d.pc){if(d.pc=='adult'&&!grown(()=>compose(d.pc)))return;compose(d.pc)}
   else if(d.nt){const text=notesOf(k)[d.nt];card({id:'free',cat:k,name:text.slice(0,30),msgs:[text],note:'',times:[],days:[]});sending.to=null;fillCard()}};
- document.body.append(el)}
+ document.body.append(el);if(k)el.classList.add('long')}
 addEventListener('click',e=>{if(e.target.closest('.tb [data-new]'))compose()});
+// The 18+ notes are red wherever their words are shown.
+let hotLang='',hotSet=new Set(),hotDue=0;
+function hot(){hotDue=0;if(hotLang!=LANG){hotLang=LANG;hotSet=new Set(notesOf('adult').map(t=>t.trim()))}
+ document.querySelectorAll('.pn span,.log p,.rc small,#app strong,#app em,#card .clk-t,#ctext,#pops p,#pops strong').forEach(e=>e.classList.toggle('hot',hotSet.has((e.value??(e.matches('.pn span')?e.lastChild?.textContent:e.textContent)??'').trim())))}
+const hotSoon=()=>{hotDue=hotDue||requestAnimationFrame(hot)};
+new MutationObserver(hotSoon).observe(document.body,{subtree:true,childList:true,characterData:true});addEventListener('input',hotSoon);
 // Search beside the categories: the category names and every ready notification in them.
 let nsQ='',nsOpen=false;
 // The icon beside the heading opens a line that searches the notes.
