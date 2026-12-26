@@ -548,18 +548,15 @@ h1,h2,h3,.hd h1,.ps-h h2,.lh h2,[data-v=home] .lh h2,#card h2,.qz h1,.cg-h h2,.c
 /* in 18+ the search line is reddish */
 .emb.emb.red{--well:#f9e1df;--eink:#8c251f}
 [data-night] .emb.emb.red{--well:#47231f;--eink:#f6d5d2}
-/* the plant: it jumps and it blinks */
+/* the plant: it only blinks */
 #buddy .bst{display:flex;align-items:center;justify-content:center;container-type:size}
-.fig{position:relative;width:min(100cqw,66.3cqh);aspect-ratio:560/844;cursor:pointer;transform-origin:50% 100%;animation:jump 4.200s cubic-bezier(.3,0,.4,1) infinite;-webkit-tap-highlight-color:transparent}
+.fig{position:relative;width:min(100cqw,66.3cqh);aspect-ratio:560/844;}
 .fig::before{content:"";position:absolute;left:6%;right:-8%;bottom:-3%;height:10%;border-radius:50%;background:radial-gradient(closest-side,#6b5a4440,transparent);z-index:-1}
 .fig img{display:block;width:100%;height:100%;pointer-events:none}
 .fig i{position:absolute;pointer-events:none;translate:-50% -50%}
 .bulb{width:6%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 38%,#fff,#fff6d6 55%,#f3dc9c);box-shadow:0 0 8px 3px #ffdd8aa0,0 0 20px 8px #ffdd8a55}
 .eye{width:7.4%;aspect-ratio:1}
 .eye b{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 42% 40%,#fff,#fff7d0 55%,#efd785);box-shadow:0 0 9px 4px #ffe58aaa,0 0 24px 10px #d9f27055;animation:blink 3.100s infinite}
-.fig.hop{animation:hop .7s cubic-bezier(.3,0,.4,1)}
-@keyframes jump{0%,76%,100%{translate:0 0;scale:1}80%{translate:0 0;scale:1.05 .95}87%{translate:0 -8%;scale:.97 1.04}94%{translate:0 0;scale:1.04 .96}}
-@keyframes hop{20%{scale:1.05 .95}50%{translate:0 -10%;scale:.97 1.04}80%{translate:0 0;scale:1.05 .95}}
 @keyframes blink{0%,90%,98%,100%{transform:none}94%{transform:scaleY(.08)}}
 @media(prefers-reduced-motion:reduce){.fig,.fig *{animation:none!important}}
 /* activities: squares to invite a friend with */
@@ -782,7 +779,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='14.1',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='14.2',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -993,10 +990,9 @@ const ACTS=[["בוא נשתה קפה","Let's get coffee","On prend un café ?","
 const actText=a=>a[{he:0,en:1,fr:2,es:3}[LANG]||0];
 let toF=null,toM=null;
 function toG(t,g){if(LANG!='he')return t;if(!toF){toF=new Map;toM=new Map;for(const k in NOTES)for(const l of NOTES[k].trim().split('\n')){const p=l.split('|');if(p[2]){toF.set(p[0],p[2]);toM.set(p[2],p[0])}}}return(g=='f'?toF:toM).get(t)||t}
-// zanzullie on the first screen: a picture of the plant, with its own lights for eyes. It jumps and it blinks; a tap makes it jump.
+// zanzullie on the first screen: a picture of the plant, with its own lights for eyes. It only blinks.
 let bud=null;
 const budFace=()=>`<div class="fig"><img src="buddy.webp" width="560" height="844" alt=""><i class="bulb" style="left:12.99%;top:2.93%;--d:0s"></i><i class="bulb" style="left:4.55%;top:14.74%;--d:0.7s"></i><i class="bulb" style="left:75.45%;top:4.66%;--d:1.3s"></i><i class="bulb" style="left:94.29%;top:7.76%;--d:0.4s"></i><i class="eye" style="left:32.08%;top:43.36%"><b></b></i><i class="eye" style="left:68.70%;top:43.97%"><b></b></i></div>`;
-function budTap(fig){fig.classList.remove('hop');void fig.offsetWidth;fig.classList.add('hop')}
 // On a phone the page stops with the categories right under the headers: a swipe down from the plant ends there,
 // and so does a swipe up that would have left it halfway. Only a finger or a wheel is caught, never the app's own scrolls.
 // The keyboard shortens the window. The hero keeps its height while someone types, so the page does not move.
@@ -1021,7 +1017,7 @@ function budRun(){const o=bud;if(!o||o.raf||!o.draw)return;const step=now=>{o.ra
 function budMount(){const hero=$('.hero');if(!hero)return;
  if(!bud||bud.lang!=LANG){const el=document.createElement('div');el.id='buddy';
   el.innerHTML=`<h2 class="bname"></h2><div class="bst" role="img" aria-label="${$t('עציץ עם תאורה סולארית')}">${budFace()}</div><p class="babout">${$t('zanzullie היא אפליקציית תזכורות. בוחרים התראה מוכנה מהקטגוריות, שמים אותה כתזכורת לעצמכם, או שולחים אותה לחבר כ־note.')}</p>`;
-  bud={el,lang:LANG};const fig=el.querySelector('.fig');fig.onclick=()=>budTap(fig);fig.onanimationend=e=>{if(e.animationName=='hop')fig.classList.remove('hop')}}
+  bud={el,lang:LANG};}
  hero.append(bud.el);
  bud.el.querySelector('.bname').textContent=S.user&&S.user.name||''}
 function catPage(){cur=null;view='cat';
