@@ -579,16 +579,19 @@ h1,h2,h3,.hd h1,.ps-h h2,.lh h2,[data-v=home] .lh h2,#card h2,.qz h1,.cg-h h2,.c
 @keyframes ps-grow{from{scale:.86}}
 @media(prefers-reduced-motion:reduce){.ps-c.on{animation:none}}
 /* the leaves over each square (leaves.webp is cut from the mock-up he sent); in Hebrew they are mirrored, so the big bunch is away from the words */
-.ps-rail{padding-top:52px}
-.ps-c .lv{position:absolute;left:-5.7%;top:-12.9%;width:111.4%;height:120.8%;background:url(leaves.webp) center/100% 100% no-repeat;pointer-events:none;transform-origin:50% 50%}
+.ps-rail{padding-top:76px}
+.ps-c i,.ps-c.on i{background:none!important;box-shadow:none!important}
+.ps-c i::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:42px;background:url(tile.webp) center/100% 100% no-repeat;box-shadow:0 4px 8px #0000001f,0 22px 34px -8px #00000038}
+.ps-c.ps-c[data-art=adult] i::before{background-image:url(tile-red.webp)}
+.ps-c .lv{position:absolute;z-index:-2;left:-13%;top:-21%;width:126%;height:135%;background:url(leaves.webp) center/100% 100% no-repeat;pointer-events:none;transform-origin:50% 50%}
 [dir=rtl] .ps-c .lv{transform:scaleX(-1)}
 .ps-rail.lvwait .ps-c i{opacity:0!important}
 .ps-rail.lvgo .ps-c i{animation:ps-slide .6s ease-out both}
-.ps-rail.lvgo .ps-c .lv{animation:ps-leaves 1.5s ease-out .6s both}
+.ps-rail.lvgo .ps-c .lv{animation:ps-leaves 1.5s cubic-bezier(.3,.7,.3,1) .6s both}
 .ps-rail.lvgo .ps-c i>:not(.lv){animation:ps-fade .4s ease-out 1.8s both}
 .ps-rail.lvgo .ps-c.on .ps-art{animation:ps-fade .4s ease-out 1.8s both!important}
 @keyframes ps-slide{from{translate:100px 0;filter:opacity(0)}}
-@keyframes ps-leaves{0%{scale:0}70%{scale:1.08}100%{scale:1}}
+@keyframes ps-leaves{0%{scale:.55}70%{scale:1.06}100%{scale:1}}
 @keyframes ps-fade{from{filter:opacity(0)}}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
@@ -810,7 +813,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='15.1',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='15.2',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
