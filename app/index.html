@@ -877,7 +877,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='16.1',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='16.2',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -1186,7 +1186,7 @@ const petLook=()=>{if(!bud)return;const el=bud.el,p=pet(),asleep=S.lights===fals
  el.querySelector('.fig').style.setProperty('--dirt',Math.max(0,Math.min(1,(60-p.clean)/55)).toFixed(2));
  const m=el.querySelector('.mood');m.querySelector('b').textContent=['😢','😟','😐','🙂','😄'][Math.min(4,Math.floor(mood/20))];m.querySelector('i').style.setProperty('--v',mood+'%');m.querySelector('i').classList.toggle('low',mood<40);m.setAttribute('aria-label',`${$t('מצב רוח')}, ${mood}%`);
  const tell=el.querySelector('.ptell');tell.setAttribute('aria-checked',S.petTell!==false);tell.textContent=$t(S.petTell!==false?'התראות ממנו: פעיל':'התראות ממנו: כבוי');
- el.querySelector('.psay').textContent=said?$t(said):$t(asleep?'ששש… אני ישן':scrub?'עכשיו לשפשף אותי באצבע':low?low[4]:'כיף לי')};
+ el.querySelector('.psay').textContent=said?$t(said):(t=>t?$t(t):'')(asleep?'ששש… אני ישן':scrub?'עכשיו לשפשף אותי באצבע':low?low[4]:'')};
 const petSay=t=>{said=t;petLook();clearTimeout(sayTime);sayTime=setTimeout(()=>{said='';petLook()},2200)};
 // Drops, crumbs, hearts and foam over him.
 const petBit=(k,x,y,delay=0)=>{if(calm||!bud)return;const d=document.createElement('u');d.className='fx '+k;d.style.left=x+'%';d.style.top=y+'%';d.style.animationDelay=delay+'s';bud.el.querySelector('.fig').append(d);d.onanimationend=()=>d.remove()};
@@ -1199,10 +1199,9 @@ const care=k=>{const p=pet();
  if(k=='rest'){const asleep=S.lights===false;soap(false);tray(false);S.lights=asleep;lights();didCare();return petSay(asleep?'בוקר טוב':'לילה טוב')}
  if(!awake())return;
  if(k=='food'){soap(false);return tray(true)}
- if(k=='clean'){if(p.clean>96)return petSay('אני כבר נקי');soap(!scrub);said='';return petLook()}
- if(p[k]>96)return petSay(k=='love'?'כיף לי':'אני מלא, תודה');
+ if(k=='clean'){soap(!scrub);said='';return petLook()}
  p[k]=Math.min(100,p[k]+(k=='love'?12:25));petFx(k);if(feel)feel.push(0,90);didCare();petSay(k=='water'?'איזה כיף, מים':'עוד קצת')};
-const eat=i=>{if(!awake())return;const p=pet(),[,e,fx]=FOODS[i];if((fx.food||0)>0&&p.food>96)return petSay('אני מלא, תודה');
+const eat=i=>{if(!awake())return;const p=pet(),[,e,fx]=FOODS[i];
  for(const k in fx)p[k]=Math.max(0,Math.min(100,p[k]+fx[k]));
  if(!calm){const fig=bud.el.querySelector('.fig'),f=document.createElement('u');f.className='bite';f.textContent=e;fig.append(f);f.onanimationend=()=>{f.remove();petFx('food',7)};fig.classList.add('munch');setTimeout(()=>fig.classList.remove('munch'),1500)}
  if(feel)feel.push(0,60);didCare();petSay(k_taste(fx))};
@@ -1212,7 +1211,7 @@ let foamAt=0;
 const wash=e=>{if(!scrub||!(e.buttons||e.pointerType=='touch'))return;const now=Date.now();if(now-foamAt<60)return;foamAt=now;const p=pet(),box=bud.el.querySelector('.fig'),r=box.getBoundingClientRect();
  const d=document.createElement('u');d.className='foam';d.style.left=(e.clientX-r.left)/r.width*100+'%';d.style.top=(e.clientY-r.top)/r.height*100+'%';d.style.width=d.style.height=18+Math.random()*26+'px';box.append(d);
  p.clean=Math.min(100,p.clean+4);box.style.setProperty('--dirt',Math.max(0,Math.min(1,(60-p.clean)/55)).toFixed(2));
- if(p.clean>=100||box.querySelectorAll('.foam').length>=28)rinse()};
+ const n=box.querySelectorAll('.foam').length;if(n>=28||(p.clean>=100&&n>=12))rinse()};
 const rinse=()=>{soap(false);const p=pet(),box=bud.el.querySelector('.fig');p.clean=100;for(let i=0;i<36;i++)petBit('water',14+Math.random()*72,6+Math.random()*30,i*.04);
  box.querySelectorAll('.foam').forEach((d,i)=>{d.classList.add('gone');d.style.animationDelay=.5+i*.03+'s';if(calm)d.remove();else d.onanimationend=()=>d.remove()});didCare();petSay('אה, איזה נקי')};
 setInterval(()=>{if(view=='home'&&!document.hidden)petLook()},30000);
