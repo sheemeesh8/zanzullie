@@ -560,6 +560,16 @@ h1,h2,h3,.hd h1,.ps-h h2,.lh h2,[data-v=home] .lh h2,#card h2,.qz h1,.cg-h h2,.c
 @keyframes hop{20%{scale:1.05 .95}50%{translate:0 -10%;scale:.97 1.04}80%{translate:0 0;scale:1.05 .95}}
 @keyframes blink{0%,90%,98%,100%{transform:none}94%{transform:scaleY(.08)}}
 @media(prefers-reduced-motion:reduce){.fig,.fig *{animation:none!important}}
+/* activities: squares to invite a friend with */
+.acts{margin:0 -20px 18px}
+.acts h2{margin:0;padding:0 20px 12px}
+.acts-r{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:2px 20px 14px;scrollbar-width:none;overscroll-behavior-x:contain}
+.acts-r::-webkit-scrollbar{display:none}
+.act{flex:none;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:12px;width:132px;height:150px;padding:16px;border:0;border-radius:28px;background:#f2f2f2;color:var(--ink);text-align:start;scroll-snap-align:start;font-size:14px;font-weight:600;line-height:1.35}
+.act svg{width:52px;height:52px;color:#4f6b44}
+.act:active{scale:.96}
+[data-night] .act{background:#2b2b27}
+[data-night] .act svg{color:#a9c29d}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -769,7 +779,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='13.9',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='14.0',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -831,6 +841,7 @@ function home(){cur=null;view='home';const ok=!N||N.allowed();
  draw('home',`${hd()}${tabs()}<div class="hero"></div>
  <section class="ps" aria-label="${$t('קטגוריות')}"><div class="ps-h${nsOpen?' find':''}"><h2>${$t('קטגוריות')}</h2>${emb('end',nsOpen,`<input id="nsq" class="inp" type="search" enterkeyhint="search" autocomplete="off" value="${esc(nsQ)}" placeholder="${$t('חיפוש notes')}" aria-label="${$t('חיפוש notes')}">`,$t('חיפוש notes'))}</div><div id="nsr" ${nsOpen?'':'hidden'}><div id="nsout" aria-live="polite"></div></div><div class="ps-rail">${psCats().map(k=>`<button class="ps-c" data-art="${k}" aria-label="${$t(CATS[k])}"><i><svg class="ps-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k].replace(/<(path|circle|rect|ellipse|line)/g,'<$1 pathLength="1"')}</svg><b>${$t(CATS[k])}</b><small>${LIB.filter(x=>x.cat==k).slice(0,3).map(x=>$t(x.name)).join(', ')||CDESC(k)}</small><span class="ps-go">${LEFT}</span></i></button>`).join('')}</div></section>
  <div class="sheet">${ok?'':`<div class="warn">${$t('בלי אישור להתראות שום דבר לא יקפוץ.')}<br><button id="perm">${$t('לאשר התראות')}</button></div>`}
+ <section class="acts" aria-label="${$t('פעילויות')}"><h2>${$t('פעילויות')}</h2><div class="acts-r">${ACTS.map((a,i)=>`<button class="act" data-act="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${a[5]}</svg><span>${esc(actText(a))}</span></button>`).join('')}</div></section>
  ${mineBar()}<div class="browse"><div class="lh"><button class="nw" id="lib" style="margin-inline-start:auto">${$t('התראה חדשה')}</button></div>${list.map(post1).join('')||`<p class="none">${$t('עוד אין פה התראות.')}</p><button class="big" data-go="lib">${$t('לבחור מהקטגוריות')}</button>`}</div></div>`);if(guest)setTimeout(meet,900)}
 let picked=[];const invited=new Set,pkey=p=>String(p.tel).replace(/\D/g,'')||String(p.name).toLowerCase(),canPick=()=>!!(navigator.contacts&&navigator.contacts.select);
 const smsURL=tel=>`sms:${String(tel||'').replace(/[^\d+]/g,'')}?body=${encodeURIComponent($t('בוא/י נשלח התראות אחד לשני ב־zanzullie. פותחים את הקישור ומאשרים:\n')+link())}`;
@@ -966,8 +977,19 @@ let catKey='',catQ='',catFrom='home',editCat='';
 // Every note of the category: each reminder with all of its wordings, and each wording can be sent as it is.
 const allNotes=k=>(NOTES[k]||'').trim().split('\n').filter(Boolean).map(l=>{const p=l.split('|');return LANG=='he'?p[0]:p[1]||p[0]}),notesOf=k=>allNotes(k).slice(0,50).map(t=>toG(t,S.user&&S.user.g));
 // Hebrew speaks differently to a man and to a woman. A note's third column is how it is said to a woman.
+const ACTS=[["בוא נשתה קפה","בואי נשתה קפה","Let's get coffee","On prend un café ?","¿Tomamos un café?","<path d=\"M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z\"/><path d=\"M16 10h1.5a2.5 2.5 0 0 1 0 5H16\"/><path d=\"M8 3.5v2.5M12 3.5v2.5\"/>"],
+["בוא נאכל משהו","בואי נאכל משהו","Let's grab a bite","On mange un truc ?","¿Comemos algo?","<path d=\"M7 3v18M4.500 3v5a2.500 2.500 0 0 0 5 0V3\"/><path d=\"M17 21V3c-2 1-3.500 4-3.500 8h3.500\"/>"],
+["בוא לאימון","בואי לאימון","Come work out","Viens à l’entraînement","Ven a entrenar","<path d=\"M6.500 6.500v11M17.500 6.500v11M3 9.500v5M21 9.500v5M6.500 12h11\"/>"],
+["בוא לטייל","בואי לטייל","Let's take a walk","On va marcher ?","¿Damos un paseo?","<circle cx=\"13\" cy=\"4.500\" r=\"1.800\"/><path d=\"m9 21 2.500-6-2-3.500L12 8l3 3.500 3 1M11.500 15l3 2.500.5 3.500M9.500 11.500 8 13.500\"/>"],
+["בוא לסרט","בואי לסרט","Let's watch a movie","On regarde un film ?","¿Vemos una peli?","<rect x=\"3\" y=\"9\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"m3.500 9 16-5 1 3.500L6 12M8 7.500l2 3M13 6l2 3\"/>"],
+["בוא לבירה","בואי לבירה","Come for a beer","Viens boire une bière","Vamos por una cerveza","<path d=\"M6 8h9v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z\"/><path d=\"M15 11h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2M6 8c0-4 4-5 5-3 1-2 4-1 4 3M9 12v5M12 12v5\"/>"],
+["בוא לים","בואי לים","Let's hit the beach","On va à la plage ?","¿Vamos a la playa?","<circle cx=\"17\" cy=\"7\" r=\"3\"/><path d=\"M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 20c2-2 4-2 6 0s4 2 6 0 4-2 6 0\"/>"],
+["בוא נשחק","בואי נשחק","Let's play","On joue ?","¿Jugamos?","<rect x=\"3\" y=\"7\" width=\"18\" height=\"11\" rx=\"5.500\"/><path d=\"M8 10.500v4M6 12.500h4M15.500 11.500h.01M17.500 14h.01\"/>"],
+["בוא נדבר בטלפון","בואי נדבר בטלפון","Let's talk on the phone","On s’appelle ?","¿Hablamos por teléfono?","<path d=\"M6 3h3l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3C10 21 3 14 3 6a3 3 0 0 1 3-3z\"/>"],
+["בוא ללמוד ביחד","בואי ללמוד ביחד","Let's study together","On révise ensemble ?","¿Estudiamos juntos?","<path d=\"M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z\"/><path d=\"M12 6v14\"/>"]];
+const actText=a=>LANG=='he'?a[0]:a[{en:2,fr:3,es:4}[LANG]||2];
 let toF=null,toM=null;
-function toG(t,g){if(LANG!='he')return t;if(!toF){toF=new Map;toM=new Map;for(const k in NOTES)for(const l of NOTES[k].trim().split('\n')){const p=l.split('|');if(p[2]){toF.set(p[0],p[2]);toM.set(p[2],p[0])}}}return(g=='f'?toF:toM).get(t)||t}
+function toG(t,g){if(LANG!='he')return t;if(!toF){toF=new Map;toM=new Map;for(const a of ACTS){toF.set(a[0],a[1]);toM.set(a[1],a[0])}for(const k in NOTES)for(const l of NOTES[k].trim().split('\n')){const p=l.split('|');if(p[2]){toF.set(p[0],p[2]);toM.set(p[2],p[0])}}}return(g=='f'?toF:toM).get(t)||t}
 // zanzullie on the first screen: a picture of the plant, with its own lights for eyes. It jumps and it blinks; a tap makes it jump.
 let bud=null;
 const budFace=()=>`<div class="fig"><img src="buddy.webp" width="560" height="844" alt=""><i class="bulb" style="left:12.99%;top:2.93%;--d:0s"></i><i class="bulb" style="left:4.55%;top:14.74%;--d:0.7s"></i><i class="bulb" style="left:75.45%;top:4.66%;--d:1.3s"></i><i class="bulb" style="left:94.29%;top:7.76%;--d:0.4s"></i><i class="eye" style="left:32.08%;top:43.36%"><b></b></i><i class="eye" style="left:68.70%;top:43.97%"><b></b></i></div>`;
@@ -1015,6 +1037,8 @@ function compose(k){closeCard();$('#toast').hidden=true;const el=document.create
   else if(d.nt){const text=notesOf(k)[d.nt];card({id:'free',cat:k,name:text.slice(0,30),msgs:[text],note:'',times:[],days:[]});sending.to=null;fillCard()}};
  document.body.append(el);if(k)el.classList.add('long')}
 addEventListener('click',e=>{if(e.target.closest('.tb [data-new]'))compose()});
+// An activity is an invitation: tap it and choose who to ask.
+addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const text=actText(ACTS[b.dataset.act]);card({id:'free',cat:'friends',name:text.slice(0,30),msgs:[text],note:'',times:[],days:[]});sending.to=null;fillCard()});
 // Search beside the categories: the category names and every ready notification in them.
 let nsQ='',nsOpen=false;
 // The icon beside the heading opens a line that searches the notes.
