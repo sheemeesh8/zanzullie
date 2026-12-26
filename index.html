@@ -576,12 +576,10 @@ h1,h2,h3,.hd h1,.ps-h h2,.lh h2,[data-v=home] .lh h2,#card h2,.qz h1,.cg-h h2,.c
 .cg~.big::after,.cg~.cd-h~.big::after{background:var(--ink)!important}
 .sheet:has(>.cg) .ftabs button::after,.sheet:has(>.cg) .ftabs .tl{background:var(--ink)!important}
 .sheet:has(>.cg) .ftabs [aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
-/* the card that arrives: its drawing, name and words come up one after the other */
-.ps-c.on :is(.ps-art,b,small){animation:ps-in .5s cubic-bezier(.2,.8,.3,1) both}
-.ps-c.ps-c.on .ps-art{animation:ps-in .5s cubic-bezier(.2,.8,.3,1) both!important}
-.ps-c.on b{animation-delay:.07s}.ps-c.on small{animation-delay:.14s}
-@keyframes ps-in{from{translate:0 16px;filter:opacity(0)}}
-@media(prefers-reduced-motion:reduce){.ps-c.on :is(.ps-art,b,small){animation:none!important}}
+/* the card that arrives grows into its place */
+.ps-c.on{animation:ps-grow .55s cubic-bezier(.25,1.5,.4,1)}
+@keyframes ps-grow{from{scale:.86}}
+@media(prefers-reduced-motion:reduce){.ps-c.on{animation:none}}
 </style></head><body>
 <div id="prog"></div><div id="st"></div><div id="sb"></div>
 <main id="app"></main>
@@ -803,7 +801,7 @@ window.onSocial=(op,res)=>{const y=scrollY;if(op!='poll')busy=false;if(op=='send
  else if(op=='send'){typing.msg='';if($('#msg'))$('#msg').value='';const w=when;when='';toast(w?$t('תוזמן ל{0}',day(new Date(w))):res==1?$t('נשלח'):$t('נשלח ל־{0} חברים',res))}else if(op=='unsend')toast($t('בוטל'));else if(op=='accept')toast($t('אתם חברים'));
  if((view=='friends'||view=='talk')&&!(op=='poll'&&/myname/.test(document.activeElement.id))){const f=document.activeElement.id;again();if(op=='poll'&&f&&$('#'+f))$('#'+f).focus();scrollTo(0,y)}else if(view=='home')home()};
 const go=(op,a,b)=>{if(busy)return;if(!N)return toast($t('עובד רק באפליקציה'));busy=true;toast($t('שולח…'));N.socialDo(op,a||'',b||'')};
-const VER='14.9',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
+const VER='15.0',SITE='https://sheemeesh8.github.io/zanzullie/',UA=navigator.userAgent,DROID=/Android/.test(UA),IOS=/iPhone|iPad/.test(UA);
 // On the open web: the Android file, the browser's own install, or how to do it on an iPhone.
 const offer=()=>N&&N.web&&!N.inClaude&&(DROID||!N.installed());
 const getApp=()=>offer()?`<div class="cal get"><div><strong>${$t('להוריד את האפליקציה')}</strong><p>${DROID?$t('באפליקציה ההתראות קופצות גם כשהכול סגור. אחרי ההורדה פותחים את הקובץ ומאשרים התקנה.'):IOS?$t('בספארי: לוחצים על כפתור השיתוף, ואז ״הוספה למסך הבית״.'):$t('במחשב מתקינים ישר מהדפדפן. לטלפון אנדרואיד יש קובץ להורדה.')}</p></div>${IOS?'':`<a class="big" href="download.html">${$t('להוריד לאנדרואיד')}</a>`}${N.canInstall()?`<button class="big alt" id="inst">${$t('להתקין מהדפדפן')}</button>`:''}</div>`:'';
@@ -835,7 +833,7 @@ function slider(){const el=$('.ps'),rail=el.querySelector('.ps-rail'),cs=[...rai
  // on a phone the card at rest sits by the starting edge, with more of the next one showing
  const rest=()=>innerWidth<900?(LANG=='he'?RW-16-W[0]/2:16+W[0]/2):RW/2;
  const frame=()=>{raf=0;if(!el.isConnected)return;if(!RW)return;const mid=rail.scrollLeft+rest(),top=el.getBoundingClientRect().top,p=calm?1:Math.max(0,Math.min(1,(innerHeight*.98-top)/(innerHeight*.62))),un=(1-p)**3;let best=0,bd=1e9;
-  cs.forEach((c,i)=>{const sd=(X[i]-mid)/(W[i]+gap),d=Math.abs(sd),sc=1-Math.min(d,1.2)*.14,dd=Math.min(d,2);c.firstChild.style.transform=`${calm?'':'perspective(900px) '}translate(${(-Math.sign(sd)*W[i]*(1-sc)/2).toFixed(1)}px,${(un*(34+26*dd)).toFixed(1)}px) ${calm?'':`rotateY(${(Math.max(-1,Math.min(1,sd))*38).toFixed(1)}deg) `}scale(${(sc*(1+un*(.12+.1*dd))).toFixed(3)})`;c.firstChild.style.opacity=(1-.8*un).toFixed(3);if(d<bd){bd=d;best=i}});
+  cs.forEach((c,i)=>{const sd=(X[i]-mid)/(W[i]+gap),d=Math.abs(sd),sc=1-Math.min(d,1.2)*.22,dd=Math.min(d,2);c.firstChild.style.transform=`translate(${(-Math.sign(sd)*W[i]*(1-sc)/2).toFixed(1)}px,${(un*(34+26*dd)).toFixed(1)}px) scale(${(sc*(1+un*(.12+.1*dd))).toFixed(3)})`;c.firstChild.style.opacity=(1-.8*un).toFixed(3);if(d<bd){bd=d;best=i}});
   cs.forEach((c,i)=>{c.tabIndex=i==best?0:-1;c.classList.toggle('on',i==best)});want=cur=psAt=best;};
  const ask=()=>{if(!raf)raf=requestAnimationFrame(frame)},to=(i,how)=>rail.scrollTo({left:X[i]-rest(),behavior:how});
  rail.addEventListener('scroll',ask,{passive:true});psAsk=ask;
