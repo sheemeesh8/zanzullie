@@ -972,5 +972,6 @@ const WORDS={
 "כך זה נשמע":["This is how it sounds", "Voilà ce que ça donne", "Así suena"],
 "ההודעות מגיעות כהתראות, בין שעת הקימה לשעת השינה.":["The messages arrive as notifications, between wake-up and bedtime.", "Les messages arrivent en notifications, entre le réveil et le coucher.", "Los mensajes llegan como notificaciones, entre la hora de despertar y la de dormir."],
 "הגדרות שיחה":["Chat settings", "Réglages de la discussion", "Ajustes del chat"],
-"האופי וכמה פעמים הוא כותב":["Personality and how often he writes", "Caractère et fréquence", "Carácter y frecuencia"]
+"האופי וכמה פעמים הוא כותב":["Personality and how often he writes", "Caractère et fréquence", "Carácter y frecuencia"],
+"אורות":["Lights", "Lumières", "Luces"]
 };
