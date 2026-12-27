@@ -1008,5 +1008,6 @@ const WORDS={
 "עוגה":["Cake", "Gâteau", "Tarta"],
 "קפה":["Coffee", "Café", "Café"],
 "דשן":["Plant food", "Engrais", "Abono"],
-"לנסות התראה":["Try a notification","Essayer une notification","Probar un aviso"]
+"לנסות התראה":["Try a notification","Essayer une notification","Probar un aviso"],
+"מילים מהלב":["Words from the heart","Des mots du cœur","Palabras del corazón"]
 };

@@ -106,106 +106,56 @@ const zanSuits=(t,l)=>{const h=t.getHours(),n=h<5?h+24:h,day=new Date(t-(h<5?864
 let zanLast=[];
 const zanLine=(t,set=zanSet(typeof S!='undefined'&&S.zan&&S.zan.vibe))=>{const fit=set.filter(l=>zanSuits(t,l)).map(l=>$t(l[2])),f=fit.filter(s=>!zanLast.includes(s)),p=f.length?f:fit.length?fit:set.slice(1,4).map(l=>$t(l[2])),s=p[Math.floor(Math.random()*p.length)];zanLast=[...zanLast,s].slice(-10);return s};
 // Ready notifications by category, one a line: Hebrew|English.
-const NOTES={romance:`תגיד ״אני אוהב אותך״ בלי סיבה|Say “I love you” for no reason
-תשלח הודעת בוקר טוב מתוקה|Send a sweet good morning
-תשאל איך היה היום, ותקשיב|Ask about their day and listen
-תביא פרחים בלי אירוע|Bring flowers, no occasion
-חיבוק ארוך כשנכנסים הביתה|A long hug at the door
-תכין להם קפה במיטה|Coffee in bed for them
-תשאיר פתק אהבה על המראה|Leave a love note on the mirror
-תקבע דייט לשבוע הזה|Set a date this week
-תחזיק ידיים בהליכה|Hold hands on the walk
-תגיד תודה על משהו קטן|Say thanks for a small thing
-תספר להם מה אתם אוהבים בהם|Tell them what you love in them
-תניח את הטלפון ותסתכל בעיניים|Phone down, eyes up
-תשלח שיר שמזכיר אותם|Send a song that reminds you of them
-תיזכר בדייט הראשון|Remember the first date
-תחדש תמונה משותפת|Take a new photo together
-תזמין את האוכל שהם אוהבים|Order their favorite food
-תקנה את החטיף שלהם|Get their favorite snack
-תפנק בעיסוי כתפיים|A shoulder rub
-תפתיע בארוחת ערב|Surprise them with dinner
-תשטוף כלים במקומם|Do their dishes
-תמלא דלק ברכב שלהם|Fill up their car
-תשאל מה יקל עליהם היום|Ask what would ease their day
-תתקשר רק כדי לשמוע קול|Call just to hear them
-תשלח ״חושב עליך״|Send “thinking of you”
-תחמיא על איך שהם נראים|Compliment how they look
-תחמיא על משהו שעשו|Praise something they did
-תתנצל ראשונים|Apologize first
-תסלח על השטות הקטנה|Let the small thing go
-תדבר על זה בנחת, לא בהודעה|Talk calmly, not by text
-אל תלך לישון בכעס|Don’t sleep angry
-תתכנן סופ״ש זוגי|Plan a weekend for two
-תראה שקיעה ביחד|Watch a sunset together
-תצא להליכת ערב|An evening walk for two
-תבשל ביחד משהו חדש|Cook something new together
-תבחר סרט, והם מחליטים|Movie night, they choose
-תשחק משחק לשניים|Play a game for two
-תרקוד במטבח|Dance in the kitchen
-תשאל שאלה שלא שאלתם אף פעם|Ask a question you never asked
-תדבר על חלומות|Talk about dreams
-תתכנן את החופשה הבאה|Plan the next trip
-תזכיר את יום השנה|Remember the anniversary
-תתחיל לחשוב על מתנה|Start thinking about a gift
-תרשום רעיון למתנה כשאומרים|Note gift ideas when you hear them
-תגיע בזמן לדייט|Be on time for the date
-תתלבש יפה גם בבית|Dress up, even at home
-תשים את הבושם שהם אוהבים|Wear the scent they like
-נשיקה לפני שיוצאים|A kiss before leaving
-נשיקת לילה טוב|A goodnight kiss
-תשאל אם אכלו|Ask if they’ve eaten
-תאחל בהצלחה לפני יום גדול|Wish luck before a big day
-תשאל איך הלך|Ask how it went
-תחגוג הצלחה קטנה שלהם|Celebrate their small win
-תגיד ״אני גאה בך״|Say “I’m proud of you”
-תגיד ״אני איתך״|Say “I’m with you”
-תיתן להם זמן לעצמם|Give them time alone
-תיקח את הילדים, שינוחו|Take the kids, let them rest
-תשקה את הצמח שלהם|Water their plant
-תטעין להם את הטלפון|Charge their phone for them
-תכין להם סנדוויץ׳|Make them a sandwich
-תשלח תמונה ישנה ומצחיקה|Send an old funny photo
-תכתוב מכתב קצר ביד|Write a short letter by hand
-תחביא שוקולד בתיק|Hide chocolate in their bag
-תדליק נרות לארוחה|Candles at dinner
-תכין פלייליסט משותף|Make a shared playlist
-תקרא ביחד לפני השינה|Read together at bedtime
-תדבר עשר דקות בלי מסכים|Ten minutes, no screens
-תשאל מה חסר להם לאחרונה|Ask what they’ve been missing
-תזמין את ההורים שלהם|Invite their parents
-תהיה נחמדים לחברים שלהם|Be nice to their friends
-תזכור את מה שהם שונאים|Remember what they hate
-תשים להם שמיכה כשנרדמו|Cover them when they doze off
-תיתן להם את החתיכה האחרונה|Give them the last bite
-תחמם את הצד שלהם במיטה|Warm their side of the bed
-תפתח להם את הדלת|Hold the door for them
-תשלח מם שרק הם יבינו|Send a meme only they get
-תגיד ״התגעגעתי״|Say “I missed you”
-תמציא כינוי חדש|Invent a new pet name
-תתחיל מסורת קטנה שלכם|Start a little tradition
-ארוחת בוקר ארוכה בשבת|A long weekend breakfast
-פיקניק בסלון|A living room picnic
-תבקר במקום שבו נפגשתם|Visit where you met
-תצחק ביחד על משהו|Laugh about something together
-תגיד מה עשה לכם טוב היום|Share the best part of your day
-תבקש עזרה במקום לכעוס|Ask for help instead of fuming
-תשמע עד הסוף בלי לתקן|Hear it out without fixing
-תבדוק מה שלום הלב שלך|Check on your own heart
-תפנק גם את עצמך|Treat yourself too
-תאזור אומץ ותשלח הודעה|Be brave, text them
-תציע קפה למישהו שמוצא חן|Invite your crush for coffee
-תחייך אליהם|Smile at them
-תענה בלי משחקים|Reply, no games
-תגיד מה מרגישים|Say how you feel
-תבדוק שזה טוב גם לך|Make sure it’s good for you too
-תיתן צ׳אנס לדייט שני|Give date two a chance
-תאהב בקטן, כל יום|Love in small ways, daily
-תחזיק מעמד, אתם צוות|You’re a team, hang in there
-תנשום לפני שעונים|Breathe before answering
-חיבוק. עכשיו|Hug. Now
-תשלח לב. רק לב|Send a heart, just a heart
-תגיד להם שהם הבית שלך|Tell them they’re home`,
+const NOTES={romance:`אני אוהב{|ת} אותך|I love you
+אני מתגעגע{|ת} אליך|I miss you
+אני חושב{|ת} עליך|I’m thinking of you
+אין כמוך|There’s nobody like you
+אני מאוהב{|ת} בך|I’m in love with you
+איזה כיף שיש לי אותך|I’m so glad I have you
+אני גאה בך|I’m proud of you
+אני איתך|I’m with you
+בא לי חיבוק ממך|I want a hug from you
+בא לי נשיקה|I want a kiss
+אני מחכה לראות אותך|I can’t wait to see you
+הלב שלי אצלך|My heart is with you
+אתה עושה לי טוב|You’re good for me|את עושה לי טוב
+אתה הבית שלי|You’re my home|את הבית שלי
+אתה האדם שלי|You’re my person|את האדם שלי
+אתה כל העולם שלי|You’re my whole world|את כל העולם שלי
+אתה מהמם|You’re gorgeous|את מהממת
+אתה מצחיק אותי|You make me laugh|את מצחיקה אותי
+אתה חסר לי|I feel your absence|את חסרה לי
+אני לא מפסיק{|ה} לחשוב עליך|I can’t stop thinking about you
+בחיים לא נמאס לי ממך|I never get tired of you
+תודה שאתה בחיים שלי|Thank you for being in my life|תודה שאת בחיים שלי
+תודה על היום|Thank you for today
+תודה שאתה כזה|Thank you for being you|תודה שאת כזאת
+אני בוחר{|ת} בך כל יום מחדש|I choose you every day
+החיוך שלך עושה לי את היום|Your smile makes my day
+התגעגעתי לקול שלך|I’ve missed your voice
+בא לי להיות לידך עכשיו|I wish I were next to you now
+אני מת{|ה} עליך|I’m crazy about you
+אני סומך{|ת} עליך|I trust you
+אני מאמין{|ה} בך|I believe in you
+אני פה בשבילך|I’m here for you
+אני דואג{|ת} לך|I care about you
+סליחה, אני אוהב{|ת} אותך|I’m sorry, I love you
+טעיתי, סליחה|I was wrong, I’m sorry
+בוקר טוב, אהבה שלי|Good morning, my love
+לילה טוב, אהבה שלי|Good night, my love
+חלמתי עליך|I dreamt of you
+אני מחכה לך בבית|I’m waiting for you at home
+תחזור כבר|Come back already|תחזרי כבר
+שמור על עצמך, בשבילי|Take care of yourself, for me|שמרי על עצמך, בשבילי
+כיף לי איתך|I love being with you
+אני הכי שמח{|ה} איתך|I’m happiest with you
+אתה עדיין עושה לי פרפרים|You still give me butterflies|את עדיין עושה לי פרפרים
+התאהבתי בך שוב היום|I fell for you again today
+אין לי מילים כמה אני אוהב{|ת} אותך|I love you more than words
+אני לא יודע{|ת} מה הייתי עושה בלעדיך|I don’t know what I’d do without you
+אני צרי{ך|כה} אותך|I need you
+רק רציתי להגיד שאני אוהב{|ת} אותך|Just wanted to say I love you
+לתמיד איתך|Forever with you`,
 money:`תציץ בחשבון הבנק|Peek at your bank account|תציצי בחשבון הבנק
 תשלם את חשבון החשמל|Pay the electricity bill|תשלמי את חשבון החשמל
 תשלם את חשבון המים|Pay the water bill|תשלמי את חשבון המים
